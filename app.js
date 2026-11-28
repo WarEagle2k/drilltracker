@@ -381,10 +381,10 @@ function wireActions() {
       case 'sort': sortTable(el.dataset.field); break;
       case 'open-changes': openChanges(); break;
       case 'show-earlier': {
-        const table = el.nextElementSibling;
-        table.classList.add('show-earlier-rows');
-        table.tabIndex = -1; table.focus(); // the button goes; keep focus where the rows appeared
-        el.remove();
+        const table = el.nextElementSibling, on = !table.classList.contains('show-earlier-rows');
+        table.classList.toggle('show-earlier-rows', on);
+        el.setAttribute('aria-expanded', String(on));
+        el.textContent = (on ? 'Hide ' : 'Show ') + el.dataset.count + ' earlier contract' + (el.dataset.count === '1' ? '' : 's');
         break;
       }
       case 'close-changes': document.getElementById('changesDialog').close(); break;
@@ -1064,7 +1064,11 @@ function buildCheckboxGroup(group, items) {
     const cb = document.createElement('input');
     cb.type = 'checkbox';
     cb.value = item;
-    cb.addEventListener('change', applyFilters);
+    cb.addEventListener('change', function () {
+      applyFilters();
+      // a place filter says where to look: fit the map to the rigs it leaves
+      if ((group.key === 'region' || group.key === 'country') && currentView === 'map') fitToRigs(true);
+    });
     label.appendChild(cb);
 
     if (group.color) {
@@ -1489,7 +1493,7 @@ function contractsTable(rig) {
       '<td class="mono-cell">' + (x.k.dayRate != null ? fmtRateShort(x.k.dayRate) : '—') + '</td>' +
       '<td>' + firmTag(x.k.firmness) + '</td></tr>';
   }).join('');
-  return (folded.length ? '<button type="button" class="show-earlier" data-action="show-earlier">Show ' + folded.length + ' earlier contract' + (folded.length === 1 ? '' : 's') + '</button>' : '') +
+  return (folded.length ? '<button type="button" class="show-earlier" data-action="show-earlier" aria-expanded="false" data-count="' + folded.length + '">Show ' + folded.length + ' earlier contract' + (folded.length === 1 ? '' : 's') + '</button>' : '') +
     '<table class="contracts-table"><caption class="sr-only">Contracts for ' + escapeHtml(rig.name) + '</caption>' +
     '<thead><tr><th scope="col">Period</th><th scope="col">Customer</th><th scope="col">Rate</th><th scope="col">Terms</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>';
@@ -1636,6 +1640,7 @@ function openDetail(rig, opener, opts) {
     (rigChanges(rig.id) ? '<div class="detail-changes"><h3 class="detail-section-title">Since ' + escapeHtml(CHANGES.sinceLabel) + '</h3>' + changeLines(rigChanges(rig.id)) + '</div>' : '') +
     '<dl class="detail-grid">' +
       customerField + field('Booked to', d.bookedToLabel, !customerField) +
+      (d.backlog > 0 ? field('Disclosed backlog', fmtValue(d.backlog, 'compact'), true) : '') +
       field('Location', (rig.country ? rig.country + ' · ' : '') + rig.region, true, true) +
       field('Class', classLabel(rig), false, true) +
       field('Build year', rig.buildYear) +

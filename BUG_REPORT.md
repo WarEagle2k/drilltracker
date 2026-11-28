@@ -7,7 +7,7 @@
 
 ## Status (November 28, 2026)
 
-Every bug and cleanup below is fixed and live. The UI suggestions in section 3 are **not started**; they are the list for later. The original report follows unchanged under this status section.
+Every bug and cleanup below is fixed and live. Four of the UI suggestions in section 3 are done; the rest are the list for later. The original report follows unchanged under this status section.
 
 ### Bugs
 
@@ -28,12 +28,19 @@ All done in #72, except one item left on purpose: deduplicating the theme and co
 
 ### UI and UX suggestions (section 3)
 
-Not started; this is the list for later. The best fits for the tool's job are:
-- **#2:** the Availability / "Coming Free" filter.
-- **#5:** per-rig backlog in the Detail Panel.
-- **#3:** a zoom-to-fit button.
+Done:
+- **#3:** the map already had a fit button, so ticking a region or country now fits the map to its rigs instead of adding another one.
+- **#5:** the Detail Panel shows "Disclosed backlog" for rigs that have one.
+- **#8:** "Show earlier contracts" is now a show/hide toggle. Tooltips on the mini timeline were not done.
+- **#11:** History's empty state has a "Clear search and filters" button (the rig map's wording), and `/` jumps to its search.
 
-#4, #9 and #10 would grow Insights and History well beyond showing the fleet.
+Next, and needing a design pass:
+- **#2:** the Availability / "Coming Free" filter.
+
+Maybe later: #4, #6, #9, #12. Skipped:
+- **#1:** clickable map key rows would be a second set of filters beside the sidebar.
+- **#7:** the address bar already holds the `#rig=` link.
+- **#10:** the List view already sorts, and #10 would grow Insights beyond its job.
 
 ---
 
