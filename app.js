@@ -1917,16 +1917,18 @@ function focusRig(rigId) {
   const marker = markersById[rig.id], at = L.latLng(rig.lat, rig.lng);
   const deepest = marker && marker.__parent ? marker.__parent._zoom : null;
   const zoom = Math.min(map.getMaxZoom(), Math.max(7, deepest == null ? 7 : deepest + 1));
-  glideTo(centreBesidePanel(at, zoom) || at, zoom, function () { showMarkerThenOpen(rig, marker); });
+  glideTo(centreBesidePanel(at, zoom) || at, zoom, function () { showMarkerThenOpen(rig); });
 }
 
 /* Open a rig's details once its marker can be seen. Rigs at the same spot stay clustered even
    fully zoomed in, so fan the cluster out where it is (zoomToShowLayer would first re-centre the
    map on the cluster, a second pan). The cluster layer ignores that while it is still animating
-   the zoom the glide ended with, so wait for it. */
-function showMarkerThenOpen(rig, marker) {
-  if (!marker || marker.getElement() || !markerLayer.getVisibleParent) { openDetail(rig); return; }
-  if (markerLayer._inZoomAnimation) { markerLayer.once('animationend', function () { showMarkerThenOpen(rig, marker); }); return; }
+   the zoom the glide ended with, so wait for it. The marker is looked up afresh each time: a filter
+   change during the glide rebuilds every marker, and one that no longer matches has none. */
+function showMarkerThenOpen(rig) {
+  const marker = markersById[rig.id];
+  if (!marker || !markerLayer.hasLayer(marker) || marker.getElement() || !markerLayer.getVisibleParent) { openDetail(rig); return; }
+  if (markerLayer._inZoomAnimation) { markerLayer.once('animationend', function () { showMarkerThenOpen(rig); }); return; }
   const cluster = markerLayer.getVisibleParent(marker);
   if (cluster && cluster !== marker && cluster.spiderfy && cluster.getElement && cluster.getElement()) {
     markerLayer.once('spiderfied', function () { openDetail(rig); });
