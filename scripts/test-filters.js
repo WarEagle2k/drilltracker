@@ -23,6 +23,17 @@ check('groups combine with AND', match({ type: ['Drillship'], country: ['Brazil'
 check('search applies with filters', match({ country: ['Brazil'] }, 'petrobras').every(r => r.country === 'Brazil'), true);
 check('search matches contract customers', match({}, 'talos').map(r => r.name).join(), 'West Vela');
 
+// availability: the map's colours as a filter
+const avail = app.FILTER_GROUPS.find(g => g.key === 'availability');
+check('availability puts every rig in exactly one of open, near or booked',
+  ['open', 'near', 'booked'].reduce((n, v) => n + count('availability', v), 0), R.length);
+check('availability names its values as the map key does', ['open', 'near', 'booked'].map(avail.label), ['Open now', 'Free within 9 months', 'Booked 9+ months']);
+check('open now is the rigs with nothing booked', match({ availability: ['open'] }).every(r => r.derived.available), true);
+check('free within 9 months is booked work ending soon, not open',
+  match({ availability: ['near'] }).every(r => !r.derived.available && r.derived.nearTerm), true);
+check('open now and free within 9 months together are the rigs coming free',
+  match({ availability: ['open', 'near'] }).length, R.filter(r => r.derived.nearTerm).length);
+
 // facet counts: each option counts rigs under the OTHER groups' selections
 const sel = { type: ['Jackup'] };
 const f = app.facetCounts(R, sel, '');

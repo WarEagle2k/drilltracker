@@ -7,7 +7,7 @@
 
 ## Status (November 28, 2026)
 
-Every bug and cleanup below is fixed and live. Four of the UI suggestions in section 3 are done; the rest are the list for later. The original report follows unchanged under this status section.
+Every bug and cleanup below is fixed and live. Five of the UI suggestions in section 3 are done; the rest are the list for later. The original report follows unchanged under this status section.
 
 ### Bugs
 
@@ -34,8 +34,7 @@ Done:
 - **#8:** "Show earlier contracts" is now a show/hide toggle. Tooltips on the mini timeline were not done.
 - **#11:** History's empty state has a "Clear search and filters" button (the rig map's wording), and `/` jumps to its search.
 
-Next, and needing a design pass:
-- **#2:** the Availability / "Coming Free" filter.
+- **#2:** an **Availability** filter section heads the sidebar (open now, free within 9 months, booked 9+ months, in the map's colours), so the list and Insights can show the rigs the map highlights. This was option A of three mockups; the Coming Free tile shortcut and map key toggles were not built.
 
 Maybe later: #4, #6, #9, #12. Skipped:
 - **#1:** clickable map key rows would be a second set of filters beside the sidebar.

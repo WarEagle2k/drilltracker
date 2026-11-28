@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" />
 <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" />
 <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" />
-<link rel="stylesheet" href="styles.css?v=71186167">
+<link rel="stylesheet" href="styles.css?v=26aa5068">
 </head>
 <body>
 
@@ -191,6 +191,15 @@
         </div>
         <p class="filter-hint">Tick options to narrow the rigs shown. Each number is how many rigs that option has within your other choices.</p>
 
+        <div class="filter-section filter-group" data-group="availability">
+          <div class="filter-section-head">
+            <button type="button" class="filter-section-toggle" aria-expanded="true" aria-controls="availabilityFilters">
+              <span class="filter-section-title">Availability</span><span class="filter-summary-note" aria-live="polite"></span>
+            </button>
+            <button type="button" class="filter-group-clear" data-action="clear-group" data-group="availabilityFilters" aria-label="Clear availability filters" hidden>Clear</button>
+          </div>
+          <div id="availabilityFilters" class="filter-options" role="group" aria-label="Availability"></div>
+        </div>
         <div class="filter-section filter-group" data-group="status">
           <div class="filter-section-head">
             <button type="button" class="filter-section-toggle" aria-expanded="true" aria-controls="statusFilters">
@@ -419,7 +428,7 @@
 <script src="basemap.js?v=5385baf5"></script>
 <script src="rigs.js?v=82775dc0"></script>
 <script src="changes.js?v=c6e7aa5c"></script>
-<script src="app.js?v=d25d2928"></script>
+<script src="app.js?v=71f66e16"></script>
 <script src="insights.js?v=ebfaccbe"></script>
 <script src="tour.js?v=f5a6dda8"></script>
 </body>

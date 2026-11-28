@@ -286,8 +286,11 @@ const markersById = {};
 const kpiFrames = {};
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Each filter group: its container, URL key and how to read the value from a rig */
+/* Each filter group: its container, URL key and how to read the value from a rig. `label`
+   names a value where it isn't shown as stored; `dot` gives it a colour dot that always shows. */
 const FILTER_GROUPS = [
+  { id: 'availabilityFilters', key: 'availability', get: r => availabilityOf(r), order: ['open', 'near', 'booked'],
+    label: v => AVAILABILITY[v], dot: v => 'var(--avail-' + v + ')' },
   { id: 'contractorFilters', key: 'contractor', get: r => r.contractor, color: true },
   { id: 'typeFilters',       key: 'type',       get: r => r.type, order: ['Drillship', 'Semisubmersible', 'Jackup'] },
   { id: 'regionFilters',     key: 'region',     get: r => r.region, order: REGIONS },
@@ -1071,18 +1074,19 @@ function buildCheckboxGroup(group, items) {
     });
     label.appendChild(cb);
 
-    if (group.color) {
+    if (group.color || group.dot) {
       const dot = document.createElement('span');
-      dot.className = 'filter-color-dot';
-      dot.style.background = getContractorColor(item);
+      dot.className = 'filter-color-dot' + (group.dot ? ' filter-color-dot--always' : '');
+      dot.style.background = group.dot ? group.dot(item) : getContractorColor(item);
       dot.setAttribute('aria-hidden', 'true');
       label.appendChild(dot);
     }
 
+    const name = group.label ? group.label(item) : item;
     const textSpan = document.createElement('span');
     textSpan.className = 'filter-checkbox-text';
-    textSpan.textContent = item;
-    textSpan.title = item;
+    textSpan.textContent = name;
+    textSpan.title = name;
     label.appendChild(textSpan);
 
     const cnt = document.createElement('span');
@@ -1156,8 +1160,9 @@ function renderActiveFilters(selections) {
   if (q) chips.push('<button type="button" class="filter-chip" data-action="remove-search" aria-label="Remove search ' + escapeHtml(q) + '">“' + escapeHtml(q) + '” <span aria-hidden="true">×</span></button>');
   FILTER_GROUPS.forEach(function (g) {
     selections[g.key].forEach(function (v) {
+      const name = g.label ? g.label(v) : v;
       chips.push('<button type="button" class="filter-chip" data-action="remove-filter" data-group="' + escapeHtml(g.id) + '" data-value="' + escapeHtml(v) +
-        '" aria-label="Remove filter ' + escapeHtml(v) + '">' + escapeHtml(v) + ' <span aria-hidden="true">×</span></button>');
+        '" aria-label="Remove filter ' + escapeHtml(name) + '">' + escapeHtml(name) + ' <span aria-hidden="true">×</span></button>');
     });
   });
   const active = chips.length > 0;
