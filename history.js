@@ -1413,6 +1413,16 @@ function openPanel(e, from) {
   for (const g of document.querySelectorAll('[data-ev].is-open')) g.classList.remove('is-open');
   for (const g of document.querySelectorAll('[data-ev="' + CSS.escape(e.id) + '"]')) g.classList.add('is-open');
 }
+/* Back to every driller, event type and era with no search; the view stays unless given */
+function resetFilters(view) {
+  Object.assign(state, { families: new Set(MODEL.families.map(f => f.key)), type: 'all', era: 'all', q: '', view: view || state.view, ev: null });
+}
+function syncControls() {
+  document.getElementById('hxType').value = state.type;
+  document.getElementById('hxEra').value = state.era;
+  document.getElementById('hxSearch').value = state.q;
+}
+
 /* Search for a company from the details panel. Its driller is switched on so the search
    can't land on an empty chart, and where the panel covers the chart it closes to show it. */
 function showCompany(c, fam) {
@@ -1522,17 +1532,30 @@ function init() {
   renderLegend();
   document.getElementById('hxAsOf').textContent = DATA.asOf ? 'History as of ' + formatDate(DATA.asOf) : '';
   document.getElementById('hxPanelClose').addEventListener('click', closePanel);
+  document.getElementById('hxReset').addEventListener('click', () => {
+    resetFilters(); syncControls(); update(true);
+    document.getElementById('hxSearch').focus();
+  });
   window.addEventListener('hashchange', () => {
-    Object.assign(state, { families: new Set(MODEL.families.map(f => f.key)), type: 'all', era: 'all', q: '', view: 'chart', ev: null });
+    resetFilters('chart');
     readHash();
-    document.getElementById('hxType').value = state.type;
-    document.getElementById('hxEra').value = state.era;
-    document.getElementById('hxSearch').value = state.q;
+    syncControls();
     update(true);
     const e = state.ev && EVENTS.find(x => x.id === state.ev);
     if (e) openPanel(e, null); else closePanel();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePanel();
+    // "/" jumps to the search, as on the rig map (not while typing in a field)
+    const el = document.activeElement;
+    const typing = el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable ||
+      (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset)$/i.test(el.type)));
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing) {
+      e.preventDefault();
+      const q = document.getElementById('hxSearch');
+      q.focus(); q.select();
+    }
+  });
   let rt;
   const scroller = document.getElementById('hxScroll'), track = document.getElementById('hxAxisTrack');
   scroller.addEventListener('scroll', () => { track.style.transform = 'translateX(' + (-scroller.scrollLeft) + 'px)'; }, { passive: true });
