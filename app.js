@@ -766,22 +766,6 @@ function initMap() {
   });
 }
 
-/* During a flight the canvas basemap is only stretched, so the coast turns blocky until it
-   lands; redraw it a few times a second on the way (each redraw takes ~6-13 ms) */
-function keepBasemapSharp() {
-  const renderer = basemapLayer && basemapLayer.options.renderer;
-  if (!renderer) return;
-  let last = 0;
-  const redraw = function () {
-    const now = performance.now();
-    if (now - last < 80) return;
-    last = now;
-    renderer._reset(); // Leaflet's own full redraw at the current view (what a view reset does)
-  };
-  map.on('zoom', redraw);
-  map.once('moveend', () => map.off('zoom', redraw));
-}
-
 /* Zoom to the rigs currently shown; the default world view leaves some regions off-screen.
    A map with no size yet (the page opened in a hidden tab or pane) can't be fitted, so the
    fit waits until the map is laid out (see initMap). */
@@ -1302,7 +1286,7 @@ function readHash() {
     document.querySelectorAll('[data-action="color-mode"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
   }
   const sort = p.get('sort');
-  if (sort) currentSort = { field: sort.replace(/^-/, ''), asc: sort[0] !== '-' };
+  if (sort && SORT_KEYS[sort.replace(/^-/, '')]) currentSort = { field: sort.replace(/^-/, ''), asc: sort[0] !== '-' };
   else currentSort = { field: 'name', asc: true };
   const view = p.get('view');
   setView(view === 'list' || view === 'insights' ? view : 'map', true);

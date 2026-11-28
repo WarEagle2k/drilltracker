@@ -1,5 +1,5 @@
 /* Art direction: Maritime Operations Center → Industrial, authoritative, dark-first
-   Palette: Dark navy/charcoal, amber/gold accent (#d4910a), white text
+   Palette: Dark navy/charcoal, CSI Yellow accent (--brand-yellow), white text
    Typography: Inter (body/UI) + JetBrains Mono (data values)
    Density: Dense — command-center dashboard */
 
@@ -223,7 +223,7 @@ a { color: var(--color-primary); text-decoration: none; }
 a:hover { color: var(--color-primary-hover); }
 
 ::selection {
-  background: rgba(212, 145, 10, 0.3);
+  background: color-mix(in srgb, var(--brand-yellow) 30%, transparent);
   color: var(--color-text);
 }
 
@@ -1214,7 +1214,7 @@ abbr.cell-muted { text-decoration: none; cursor: help; }
 .viz-hero, .viz-tile { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-4); }
 .viz-tile-label { font-size: var(--text-xs); color: var(--color-text-muted); }
 .viz-hero-value { font-size: 52px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 4px; }
-.viz-tile-value { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; margin: 6px 0 4px; }
+.viz-tile-value { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
 .viz-unit { font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); letter-spacing: 0; }
 .viz-delta { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); letter-spacing: 0; }
 .viz-tile-sub { font-size: 11px; line-height: 1.4; color: var(--color-text-faint); }
