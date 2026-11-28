@@ -354,8 +354,7 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', function () {
     clearTimeout(rt);
     rt = setTimeout(function () {
-      if (map && currentView === 'map') map.invalidateSize();
-      if (currentView === 'insights') renderInsights(); // the SVG charts are drawn to the card width
+      if (map && currentView === 'map') map.invalidateSize(); // Insights redraws itself (see wireInsightsResize)
     }, 200);
   });
 });

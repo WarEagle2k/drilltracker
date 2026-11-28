@@ -16,6 +16,8 @@ const HEAT_QUARTERS = 12;
 const SCATTER_FROM = new Date(2022, 0, 1);
 
 let vizTips = [];            // tooltip content for the marks of the current render
+const vizTableOn = new Set(); // cards switched to their table, kept across redraws
+let insightsDrawnW = 0;       // width the charts were last drawn to
 let tipSource = null;        // 'pointer' or 'focus': what opened the tooltip
 
 /* ============================================
@@ -699,6 +701,8 @@ function renderInsights() {
   drawCustomers('vizCustomers', rigs);
   drawMix('vizMix', rigs);
   drawTimeline('vizTimeline', rigs);
+  vizTableOn.forEach(id => showCardTable(id, true));
+  insightsDrawnW = host.clientWidth;
 
   if (!host.dataset.wired) {
     host.dataset.wired = '1';
@@ -708,13 +712,38 @@ function renderInsights() {
       if (mix) return toggleMixFilter(mix.dataset.mixGroup, mix.dataset.mixValue);
       const b = e.target.closest('[data-viz-toggle]');
       if (!b) return;
-      const c = document.getElementById(b.dataset.vizToggle), on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? 'Chart' : 'Table';
-      c.querySelector('.viz-plot').hidden = on;
-      const legendEl = c.querySelector('.viz-legend, .viz-scale');
-      if (legendEl) legendEl.hidden = on;
-      c.querySelector('.viz-table').hidden = !on;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      if (on) vizTableOn.add(b.dataset.vizToggle); else vizTableOn.delete(b.dataset.vizToggle);
+      showCardTable(b.dataset.vizToggle, on);
     });
   }
 }
+
+/* Show a card's data table in place of its chart, or the chart again */
+function showCardTable(id, on) {
+  const c = document.getElementById(id), b = c && c.querySelector('[data-viz-toggle]');
+  if (!b) return;
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.textContent = on ? 'Chart' : 'Table';
+  c.querySelector('.viz-plot').hidden = on;
+  const legendEl = c.querySelector('.viz-legend, .viz-scale');
+  if (legendEl) legendEl.hidden = on;
+  c.querySelector('.viz-table').hidden = !on;
+}
+
+/* The charts are drawn to their card's width, so redraw them when that width changes:
+   the window resizing, the filters sidebar toggling, or the details panel opening beside them.
+   A height-only change (a phone's browser bar hiding on scroll) leaves them alone. */
+function wireInsightsResize() {
+  const host = document.getElementById('insightsScroll');
+  if (!host || !window.ResizeObserver) return;
+  let t;
+  new ResizeObserver(function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      const w = host.clientWidth;
+      if (currentView === 'insights' && w && w !== insightsDrawnW) renderInsights();
+    }, 150);
+  }).observe(host);
+}
+document.addEventListener('DOMContentLoaded', wireInsightsResize);
