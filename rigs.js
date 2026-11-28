@@ -1318,9 +1318,9 @@ const RIG_DATA = [
     contracts: [
       { customer: "Aker BP", start: "Sep 2026", end: "Jan 2027", dayRate: null, firmness: "firm", note: "Valhall accommodation, 150 days, $38.7M incl. mob/demob; plus up to 90 days of options" },
       { customer: "DNO", start: "Q3 2027", end: "Q3 2027", dayRate: null, firmness: "firm", note: "Norway, one well (50-90 days)" },
-      { customer: "ConocoPhillips", start: "Q3 2027", end: "Q3 2029", dayRate: null, firmness: "firm", note: "Greater Ekofisk P&A, ~670 days (26 wells), in direct continuation of the DNO well" }
+      { customer: "ConocoPhillips", start: "Q3 2027", end: "Q3 2029", dayRate: null, firmness: "firm", note: "Greater Ekofisk P&A, ~670 days, in direct continuation of the DNO well" }
     ],
-    note: "Aker BP 150-day accommodation scope ($38.7M incl. mob/demob, up to 90 days of options) at Valhall supporting the PWP-Fenris offshore completion, Sep 2026 to Jan 2027 (Oct 26, 2026 FSR; was Feb 2027). Next: a one-well DNO contract in Norway from Q3 2027 (50-90 days), followed in direct continuation by a ~670-day, 26-well ConocoPhillips P&A campaign on Ekofisk running to Q3 2029. Day rates not disclosed."
+    note: "Aker BP 150-day accommodation scope ($38.7M incl. mob/demob, up to 90 days of options) at Valhall supporting the PWP-Fenris offshore completion, Sep 2026 to Jan 2027 (Oct 26, 2026 FSR; was Feb 2027). Next: a one-well DNO contract in Norway from Q3 2027 (50-90 days), followed in direct continuation by a ~670-day ConocoPhillips P&A campaign on Ekofisk running to Q3 2029. Day rates not disclosed."
   },
   {
     id: "rig-051",
@@ -1627,8 +1627,8 @@ const RIG_DATA = [
     source: "Odfjell Drilling Q3 2026 report, Nov 3, 2026",
     asOf: "2026-11-03",
     contracts: [
-      { customer: "Equinor", start: "Dec 2025", end: "Q1 2028", dayRate: null, firmness: "firm" },
-      { customer: "Vår Energi", start: "Early 2028", end: "Q1 2031", dayRate: null, firmness: "firm", note: "3-year contract, ~$518M incl. mob; letter of award Sep 10, 2026, called a firm contract in Odfjell's Q3 2026 report" },
+      { customer: "Equinor", start: "Dec 2025", end: "Mar 2028", dayRate: null, firmness: "firm", note: "end month estimated from the backlog chart in Odfjell's Q3 2026 presentation (the text says only \"early 2028\")" },
+      { customer: "Vår Energi", start: "Mar 2028", end: "Q1 2031", dayRate: null, firmness: "firm", note: "3-year contract, ~$518M incl. mob, starting on completion of the Equinor contract (start month estimated from Odfjell's Q3 2026 backlog chart); letter of award Sep 10, 2026, contract signed (Odfjell, Nov 10, 2026)" },
       { customer: "Vår Energi", start: "Q1 2031", end: "Q1 2035", dayRate: null, firmness: "option", note: "four one-year priced options after the firm period (Odfjell Q3 2026 report)" }
     ],
     note: "Renamed Deepsea Bergen after Odfjell's USD 480M purchase from Northern Ocean (Dec 2025). Novated Equinor NCS contract firm to Q1 2028 (~USD 355M); drilling Johan Sverdrup Phase III production wells in Q3 2026 (94% financial utilization, hit by a third-party labour dispute). Vår Energi: a 3-year contract from early 2028 in direct continuation (~USD 518M incl. mob; letter of award Sep 10, 2026, a firm contract per Odfjell's Q3 2026 report), extending firm backlog to Q1 2031; Odfjell's Q3 2026 report (Nov 3, 2026) adds four one-year priced options running to Q1 2035. Day rates undisclosed."
@@ -2855,11 +2855,11 @@ const RIG_DATA = [
     source: "Sodir (25/8-24 S Jotun Deep), Nov 3, 2026",
     asOf: "2026-11-03",
     contracts: [
-      { customer: "Vår Energi", start: "2025", end: "Late 2026", dayRate: null, firmness: "firm", note: "18-month firm term; start and end estimated" },
-      { customer: "Vår Energi", start: "Late 2026", end: "Early 2028", dayRate: null, firmness: "firm", note: "6-month options exercised Dec 18, 2025 and May 5, 2026; end estimated from COSL Drilling Europe's booking timeline (2027 fully booked, ~5% of 2028)" },
-      { customer: "Vår Energi", start: "Early 2028", end: "Mid 2030", dayRate: null, firmness: "option", note: "remaining 6-month options (five per trade press); dates estimated" }
+      { customer: "Vår Energi", start: "Jan 2025", end: "Jul 2026", dayRate: null, firmness: "firm", note: "18-month firm term; started Jan 2025 (Havtil audit report, Jun 26, 2025), end estimated as 18 months on" },
+      { customer: "Vår Energi", start: "Jul 2026", end: "Early 2028", dayRate: null, firmness: "firm", note: "three 6-month options, exercised Dec 18, 2025, May 5, 2026 and Jul 10, 2026 (COSL Drilling Europe); end estimated from COSL's booking timeline (2027 fully booked, ~5% of 2028), though COSL's CEO said option 3 runs \"well into 2028\"" },
+      { customer: "Vår Energi", start: "Early 2028", end: "Early 2030", dayRate: null, firmness: "option", note: "remaining four 6-month options (seven in all per trade press); dates estimated" }
     ],
-    note: "Operated by COSL Drilling Europe for Vår Energi on the NCS: an 18-month firm term from 2025 plus up to 3.5 years of 6-month options. Vår Energi exercised options on Dec 18, 2025 and May 5, 2026 (COSL calls the May one its second; Drilling Contractor, Jul 14, 2026, called it the third), and COSL's timeline shows it booked into early 2028. It drilled the Jotun Deep wildcat in PL1203 (Havtil consent Sep 7, 2026, as 25/7-14 S; Sodir reports it as 25/8-24 S), which Sodir announced as dry and permanently plugged on Nov 3, 2026; its next well is unconfirmed. Plotted at Jotun Deep. Day rate undisclosed."
+    note: "Operated by COSL Drilling Europe for Vår Energi on the NCS: an 18-month firm term from 2025 plus up to 3.5 years of 6-month options. It started for Vår Energi in Jan 2025 (Havtil). Vår Energi exercised options on Dec 18, 2025, May 5, 2026 (COSL's second) and Jul 10, 2026 (option 3, which COSL Drilling Europe's CEO said runs well into 2028), and COSL's timeline shows it booked into early 2028. It drilled the Jotun Deep wildcat in PL1203 (Havtil consent Sep 7, 2026, as 25/7-14 S; Sodir reports it as 25/8-24 S), which Sodir announced as dry and permanently plugged on Nov 3, 2026; its next well is unconfirmed. Plotted at Jotun Deep. Day rate undisclosed."
   },
   {
     id: "rig-111",
@@ -3143,9 +3143,9 @@ const RIG_DATA = [
     source: "Ventura Offshore presentation, Sep 16, 2026",
     asOf: "2026-09-16",
     contracts: [
-      { customer: "Petrobras", start: "Apr 2025", end: "Q2 2028", dayRate: null, firmness: "firm", note: "three-year firm term; reduced day rate from the Apr 2, 2026 extension deal applies until Q2 2028" },
-      { customer: "Petrobras", start: "Q2 2028", end: "Q2 2029", dayRate: null, firmness: "firm", note: "365-day extension (Apr 2, 2026); original rate restored from Q2 2028" },
-      { customer: "Petrobras", start: "Q2 2029", end: "Q2 2031", dayRate: null, firmness: "option", note: "up to two years by mutual agreement" }
+      { customer: "Petrobras", start: "Apr 2025", end: "Apr 2028", dayRate: null, firmness: "firm", note: "three-year firm term from Apr 18, 2025 (Ventura Q2 2025 report), so end estimated Apr 2028; reduced day rate from the Apr 2, 2026 extension deal applies until Q2 2028" },
+      { customer: "Petrobras", start: "Apr 2028", end: "Apr 2029", dayRate: null, firmness: "firm", note: "365-day extension (Apr 2, 2026), \"until April 2029\" (Ventura presentation, Apr 15, 2026); original rate restored from Q2 2028" },
+      { customer: "Petrobras", start: "Apr 2029", end: "Q2 2031", dayRate: null, firmness: "option", note: "up to two years by mutual agreement" }
     ],
     note: "Samsung 96K drillship (ex-Pacific Zonda; hull built 2014, delivered 2024, like Tidal Action) owned by Eldorado Drilling (Eldorado release, Jun 26, 2026) and managed by Ventura. Working for Petrobras at Búzios since Apr 2025; a 365-day extension (Apr 2, 2026) takes it to Q2 2029 at a reduced rate until Q2 2028, plus up to two years by mutual agreement to Q2 2031 (Ventura presentation, Sep 16, 2026). Ventura earns management fees only; day rate undisclosed."
   },
