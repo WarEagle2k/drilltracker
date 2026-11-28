@@ -1661,6 +1661,14 @@ function openDetail(rig, opener, opts) {
   writeHash();
 }
 
+/* The map centre that puts a rig in the middle of the part the details panel leaves clear
+   (the panel covers the map's right edge), or null where the panel covers it all (phones) */
+function centreBesidePanel(latlng, zoom) {
+  const panelW = document.getElementById('detailPanel').offsetWidth; // its width even while closed
+  if (panelW >= map.getSize().x - 80) return null;
+  return map.unproject(map.project(latlng, zoom).add([panelW / 2, 0]), zoom);
+}
+
 /* On the map, pan if the panel would cover the selected rig */
 function revealBesidePanel(rig) {
   if (!map || currentView !== 'map') return;
@@ -1668,10 +1676,9 @@ function revealBesidePanel(rig) {
   if (panelW >= size.x - 80) return; // full-width panel on phones
   const pt = map.latLngToContainerPoint([rig.lat, rig.lng]);
   if (pt.x <= size.x - panelW - 40 && pt.x >= 40) return;
-  // centre the rig in the uncovered part; zoomed right out, the world edge may block the pan, so zoom in a step
+  // zoomed right out, the world edge may block the pan, so zoom in a step
   const z = Math.max(map.getZoom(), 4);
-  const centre = map.unproject(map.project([rig.lat, rig.lng], z).add([panelW / 2, 0]), z);
-  map.setView(centre, z, { animate: !prefersReduced });
+  map.setView(centreBesidePanel(L.latLng(rig.lat, rig.lng), z), z, { animate: !prefersReduced });
 }
 
 /* Names and places read as text; figures and dates keep the mono face */
@@ -1904,12 +1911,27 @@ function focusRig(rigId) {
   setView('map');
   if (!map) { openDetail(rig); return; }
   map.invalidateSize();
-  glideTo(L.latLng(rig.lat, rig.lng), 7, function () {
-    const marker = markersById[rig.id];
-    // Nearby rigs can still be clustered at this zoom: zoom/spiderfy until the marker is visible
-    if (marker && !marker.getElement() && markerLayer.zoomToShowLayer) markerLayer.zoomToShowLayer(marker, function () { openDetail(rig); });
-    else openDetail(rig);
-  });
+  // One glide straight to the final view: deep enough that the rig is out of its cluster
+  // (markercluster's __parent is the deepest cluster holding it, drawn up to its _zoom), and
+  // centred in the part of the map the details panel leaves clear, so nothing moves after landing
+  const marker = markersById[rig.id], at = L.latLng(rig.lat, rig.lng);
+  const deepest = marker && marker.__parent ? marker.__parent._zoom : null;
+  const zoom = Math.min(map.getMaxZoom(), Math.max(7, deepest == null ? 7 : deepest + 1));
+  glideTo(centreBesidePanel(at, zoom) || at, zoom, function () { showMarkerThenOpen(rig, marker); });
+}
+
+/* Open a rig's details once its marker can be seen. Rigs at the same spot stay clustered even
+   fully zoomed in, so fan the cluster out where it is (zoomToShowLayer would first re-centre the
+   map on the cluster, a second pan). The cluster layer ignores that while it is still animating
+   the zoom the glide ended with, so wait for it. */
+function showMarkerThenOpen(rig, marker) {
+  if (!marker || marker.getElement() || !markerLayer.getVisibleParent) { openDetail(rig); return; }
+  if (markerLayer._inZoomAnimation) { markerLayer.once('animationend', function () { showMarkerThenOpen(rig, marker); }); return; }
+  const cluster = markerLayer.getVisibleParent(marker);
+  if (cluster && cluster !== marker && cluster.spiderfy && cluster.getElement && cluster.getElement()) {
+    markerLayer.once('spiderfied', function () { openDetail(rig); });
+    cluster.spiderfy();
+  } else markerLayer.zoomToShowLayer(marker, function () { openDetail(rig); });
 }
 
 /* ============================================
