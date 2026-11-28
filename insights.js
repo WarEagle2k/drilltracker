@@ -8,7 +8,6 @@
    sequential (one ramp); highlights use the brand accent against a grey. */
 
 const FIRM_ORDER = ['firm', 'loi', 'conditional', 'option'];
-const AWARDED = ['firm', 'loi', 'conditional'];
 const TYPE_ORDER = ['Drillship', 'Semisubmersible', 'Jackup'];
 const TYPE_KEY = { Drillship: 'drillship', Semisubmersible: 'semisub', Jackup: 'jackup' };
 const COVERAGE_MONTHS = 36;
@@ -101,15 +100,12 @@ function forwardRates(rigs) {
   return { now: median(now), nowN: now.length, fwd: median(fwd), fwdN: fwd.length };
 }
 
-/* Rig-years of awarded work after the data date (open-ended contracts excluded) */
-function rigYears(x) {
-  if (!x.s || !x.e || !AWARDED.includes(x.k.firmness)) return 0;
-  const from = x.s > AS_OF ? x.s : AS_OF;
-  return Math.max(0, (x.e - from) / DAY_MS / 365.25);
-}
+/* Rig-years of awarded work after the data date (open-ended contracts excluded; overlapping
+   contracts on one rig counted once, see deriveRig) */
+function rigYears(x) { return x.awardedDays / 365.25; }
 
 function firmRigYears(rigs) {
-  return rigs.reduce((sum, r) => sum + r.derived.contracts.reduce((s, x) => s + (x.k.firmness === 'firm' ? rigYears(x) : 0), 0), 0);
+  return rigs.reduce((sum, r) => sum + r.derived.contracts.reduce((s, x) => s + x.firmDays / 365.25, 0), 0);
 }
 
 function customerExposure(rigs) {

@@ -98,6 +98,21 @@ d = rig([k('Petrobras', 'Jun 2024', 'Dec 2026', 435000), k('Petrobras', 'Jan 202
 check('rate step: current rate is the first step', d.dayRate, 435000);
 check('rate step: booked to the last step', d.bookedToLabel, 'Jun 2028');
 
+d = rig([k('Petrobras', 'Jun 2024', 'Mar 2027', 400000), k('Petrobras', 'Mar 2027', 'Jun 2028', 400000)]);
+const solo = rig([k('Petrobras', 'Jun 2024', 'Jun 2028', 400000)]);
+check('shared month: backlog counts the handover month once', Math.round(d.backlog), Math.round(solo.backlog));
+check('shared month: firm days count once', Math.round(d.contracts.reduce((s, x) => s + x.firmDays, 0)),
+  Math.round(solo.contracts[0].firmDays));
+
+d = rig([k('Shell', 'Jan 2025', 'Dec 2028', 400000), k('Shell', 'Jan 2027', 'Jun 2027', 500000)]);
+check('a contract inside an earlier one adds no days', d.contracts[1].firmDays, 0);
+check('a contract inside an earlier one adds no backlog', Math.round(d.backlog / 400000), 819);
+
+d = rig([k('Equinor', 'Jan 2026', 'Mar 2027', 495000), k('Equinor', 'Mar 2027', 'Mar 2029', 399000, 'loi')]);
+check('an LOI after a firm contract: firm backlog unchanged', Math.round(d.backlog / 495000), 178);
+check('an LOI after a firm contract: awarded days start where the firm one ends',
+  Math.round(d.contracts[1].awardedDays), Math.round((d.contracts[1].e - d.contracts[0].e) / 864e5));
+
 d = rig([k('Eni', 'Q4 2026', '2028', null)]);
 check('start quarter not over yet: Committed', d.status, 'Committed');
 check('committed: chain starts at the commitment', d.bookedToLabel, '2028');
