@@ -98,6 +98,8 @@ const bookedLabel = d => d.bookedOpen ? 'no published end' : d.bookedToLabel;
 const span = l => [B.parseFlexDate(l), B.parseFlexDate(l, true)];
 const narrows = (a, b) => { const x = span(a), y = span(b); return x[0] && y[0] &&
   ((x[0] <= y[0] && y[1] <= x[1]) || (y[0] <= x[0] && x[1] <= y[1])); };
+// the new date falls inside the old one ("Apr 2028" inside "Q2 2028"): a more precise date, not a move
+const within = (b, a) => { const x = span(a), y = span(b); return x[0] && y[0] && x[0] <= y[0] && y[1] <= x[1]; };
 // rate steps of a few percent are escalations, not news
 const rateMoved = (a, b) => a != null && b != null && Math.abs(b - a) / a >= 0.03;
 
@@ -115,7 +117,8 @@ function contractChanges(o, n, asOf) {
       return;
     }
     const x = left.splice(i, 1)[0], name = who(y.k.customer);
-    if ((y.e || Infinity) > (x.e || Infinity)) lines.push({ kind: 'more', text: name + ' contract extended to ' + (y.k.end || 'an undisclosed end') + ' (was ' + x.k.end + ')' });
+    if (x.k.end && y.k.end && within(y.k.end, x.k.end)) { /* a more precise end ("Apr 2028" for "Q2 2028") is not news */ }
+    else if ((y.e || Infinity) > (x.e || Infinity)) lines.push({ kind: 'more', text: name + ' contract extended to ' + (y.k.end || 'an undisclosed end') + ' (was ' + x.k.end + ')' });
     else if ((y.e || Infinity) < (x.e || Infinity)) lines.push({ kind: 'less', text: name + ' contract now ends ' + y.k.end + ' (was ' + (x.k.end || 'undisclosed') + ')' });
     if (FIRMER[y.k.firmness] > FIRMER[x.k.firmness]) lines.push({ kind: 'more', text: (x.k.firmness === 'option' ? 'Option exercised: ' : 'Firmed up: ') + name + ', ' + period(y.k) });
     else if (FIRMER[y.k.firmness] < FIRMER[x.k.firmness]) lines.push({ kind: 'less', text: name + ', ' + period(y.k) + ' is now ' + firmName(y.k.firmness) + ' (was ' + firmName(x.k.firmness) + ')' });
