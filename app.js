@@ -40,6 +40,7 @@ const FIRMNESS = {
   conditional: 'Conditional',
   option:      'Option'
 };
+const AWARDED = ['firm', 'loi', 'conditional']; // work the customer has committed to (not options)
 
 const REGIONS = ['Gulf of America', 'South America', 'North Sea', 'West Africa', 'Mediterranean & Black Sea', 'Asia Pacific'];
 const POSITIONS = { ais: 'Reported by AIS', field: 'At the named field', area: 'Approximate: placed in the operating area' };
@@ -168,11 +169,24 @@ function deriveRig(rig) {
   const nearTerm = status === 'Available' || status === 'Unconfirmed' ||
     (!bookedOpen && (available || booked <= addMonths(AS_OF, NEAR_TERM_MONTHS)));
 
+  // Days of work each contract adds after the data date. A rig works one contract at a time, so
+  // where contracts overlap (one ending "Nov 2026" reads as running to Nov 30, the next starting
+  // "Nov 2026" as from Nov 1) the later one counts only from where the earlier ones stop.
+  function daysAhead(kinds) {
+    let covered = AS_OF;
+    return contracts.map(function (x) {
+      if (!kinds.includes(x.k.firmness) || !x.s || !x.e) return 0;
+      const from = x.s > covered ? x.s : covered;
+      if (x.e > covered) covered = x.e;
+      return Math.max(0, (x.e - from) / DAY_MS);
+    });
+  }
+  const firmDays = daysAhead(['firm']), awardedDays = daysAhead(AWARDED);
   let backlog = 0;
-  contracts.forEach(function (x) {
-    if (x.k.firmness !== 'firm' || x.k.dayRate == null || !x.s || !x.e) return;
-    const from = x.s > AS_OF ? x.s : AS_OF;
-    backlog += x.k.dayRate * Math.max(0, (x.e - from) / DAY_MS);
+  contracts.forEach(function (x, i) {
+    x.firmDays = firmDays[i];
+    x.awardedDays = awardedDays[i];
+    if (x.k.firmness === 'firm' && x.k.dayRate != null) backlog += x.k.dayRate * x.firmDays;
   });
 
   const sourceDate = parseIsoDate(rig.asOf);
