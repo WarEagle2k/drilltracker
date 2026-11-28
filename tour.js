@@ -67,7 +67,7 @@ const TOUR_STEPS = [
   }
 ];
 
-let tourStep = 0, tourReturnFocus = null, tourViewBefore = null, tourDetailBefore = null, tourOpenedLegend = false, tourSettle = 0;
+let tourShown = null, tourShownOf = 0, tourStep = 0, tourReturnFocus = null, tourViewBefore = null, tourDetailBefore = null, tourOpenedLegend = false, tourSettle = 0;
 
 function tourVisible(el) {
   if (!el || el.closest('[hidden]') || el.closest('[inert]')) return false;
@@ -132,6 +132,7 @@ function renderTourStep() {
   const steps = tourSteps();
   tourStep = Math.max(0, Math.min(tourStep, steps.length - 1));
   const step = steps[tourStep];
+  tourShown = step; tourShownOf = steps.length;
   const last = tourStep === steps.length - 1;
 
   document.getElementById('tourTitle').textContent = step.title;
@@ -217,7 +218,14 @@ function wireTour() {
   let rt;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
-    rt = setTimeout(function () { if (dialog.open) placeTour(tourSteps()[tourStep]); }, 100);
+    rt = setTimeout(function () {
+      if (!dialog.open) return;
+      // crossing a breakpoint can hide or show a step's target, which changes the step list
+      const steps = tourSteps(), i = steps.indexOf(tourShown);
+      if (i >= 0 && steps.length === tourShownOf) { placeTour(tourShown); return; }
+      if (i >= 0) tourStep = i;
+      renderTourStep();
+    }, 100);
   });
 
   // first visit only, and not when the link opens a particular rig

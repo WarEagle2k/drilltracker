@@ -662,7 +662,7 @@ function renderConsolidation() {
   s.append(g);
   // deal rug: one tick per merger or takeover that ended a company's independence
   const rug = svg('g', { class: 'hx-consol-rug', 'aria-hidden': 'true' });
-  for (const r of S) if (r.y >= xmin) r.deals.forEach((e, k) => rug.append(svg('line', { x1: X(e._x), x2: X(e._x), y1: H - m.b - 1 - k * 0, y2: H - m.b - 7 })));
+  for (const r of S) if (r.y >= xmin) r.deals.forEach(e => rug.append(svg('line', { x1: X(e._x), x2: X(e._x), y1: H - m.b - 1, y2: H - m.b - 7 })));
   s.append(rug);
   // the line steps at the moment of each founding or deal (a company count changes at a deal, not gradually),
   // with a light wash under it; the points the labels, readout and table use are each year's end
@@ -687,7 +687,7 @@ function renderConsolidation() {
     const lines = text.split('\n');
     const near = pts.filter(p => Math.abs(p.y - r.y) <= 4).map(p => Y(p.n));
     const ty = above ? m.t - 8 - (lines.length - 1) * 13 : Math.max(...near) + 22;
-    ann.append(svg('line', { x1: x, x2: x, y1: above ? m.t - 3 + 0 : y + 6, y2: above ? y - 6 : ty - 12, class: 'hx-consol-leader' }));
+    ann.append(svg('line', { x1: x, x2: x, y1: above ? m.t - 3 : y + 6, y2: above ? y - 6 : ty - 12, class: 'hx-consol-leader' }));
     ann.append(svg('circle', { cx: x, cy: y, r: 4.5, class: 'hx-consol-dot' }));
     const tx = anchor === 'end' ? x + 4 : anchor === 'start' ? x - 4 : x;
     const t = svg('text', { x: tx, y: ty, 'text-anchor': anchor || 'middle', class: 'hx-consol-label' });
@@ -815,17 +815,23 @@ function renderGlance() {
   }
 }
 
+/* Built once and then only re-pressed, so a chip keeps keyboard focus when it is toggled */
 function renderFamilyChips() {
   const box = document.getElementById('hxFamilies');
-  box.textContent = '';
-  const all = el('button', { type: 'button', class: 'hx-chip hx-chip-all', 'aria-pressed': String(state.families.size === MODEL.families.length) }, 'All');
+  if (!box.childElementCount) buildFamilyChips(box);
+  for (const b of box.children) {
+    b.setAttribute('aria-pressed', String(b.dataset.fam ? state.families.has(b.dataset.fam) : state.families.size === MODEL.families.length));
+  }
+}
+function buildFamilyChips(box) {
+  const all = el('button', { type: 'button', class: 'hx-chip hx-chip-all' }, 'All');
   all.addEventListener('click', () => {
     state.families = state.families.size === MODEL.families.length ? new Set() : new Set(MODEL.families.map(f => f.key));
     update();
   });
   box.append(all);
   for (const f of MODEL.families) {
-    const b = el('button', { type: 'button', class: 'hx-chip', 'aria-pressed': String(state.families.has(f.key)) });
+    const b = el('button', { type: 'button', class: 'hx-chip', 'data-fam': f.key });
     const sw = el('span', { class: 'hx-swatch', 'aria-hidden': 'true' });
     sw.style.background = 'var(' + f.color + ')';
     b.append(sw, document.createTextNode(f.name));
@@ -1294,8 +1300,7 @@ function planBand(fam) {
 }
 
 function markerLane(e, inFam) {
-  const ids = (e.type === 'divestment') ? e.from : (e.type === 'restructuring' || e.type === 'founded' || e.type === 'listing') ? e.to.concat(e.from)
-    : (e.type === 'spin-off' || e.type === 'jv') ? e.to.concat(e.from) : e.to.concat(e.from);
+  const ids = e.type === 'divestment' ? e.from : e.to.concat(e.from);
   for (const id of ids) { const l = MODEL.laneOf[id]; if (l && inFam.has(l)) return l; }
   return null;
 }
@@ -1367,7 +1372,7 @@ function openPanel(e, from) {
       const sw = el('span', { class: 'hx-swatch', 'aria-hidden': 'true' });
       sw.style.background = 'var(' + (fam ? fam.color : '--contractor-other') + ')';
       b.append(sw, el('span', null, c.name), el('span', { class: 'hx-co-years' }, lifeSpan(c)));
-      b.addEventListener('click', () => { const s = document.getElementById('hxSearch'); s.value = c.name; state.q = c.name; update(); });
+      b.addEventListener('click', () => showCompany(c, fam));
       li.append(b); ul.append(li);
     }
     who.append(ul);
@@ -1405,8 +1410,17 @@ function openPanel(e, from) {
   panel.hidden = false;
   document.body.classList.add('hx-panel-open');
   panel.focus();
-  for (const g of document.querySelectorAll('.hx-ev.is-open')) g.classList.remove('is-open');
+  for (const g of document.querySelectorAll('[data-ev].is-open')) g.classList.remove('is-open');
   for (const g of document.querySelectorAll('[data-ev="' + CSS.escape(e.id) + '"]')) g.classList.add('is-open');
+}
+/* Search for a company from the details panel. Its driller is switched on so the search
+   can't land on an empty chart, and where the panel covers the chart it closes to show it. */
+function showCompany(c, fam) {
+  if (fam) state.families.add(fam.key);
+  state.q = c.name;
+  document.getElementById('hxSearch').value = c.name;
+  if (window.matchMedia('(max-width: 700px)').matches) closePanel();
+  update();
 }
 function closePanel() {
   const panel = document.getElementById('hxPanel');
@@ -1414,7 +1428,7 @@ function closePanel() {
   panel.hidden = true;
   document.body.classList.remove('hx-panel-open');
   state.ev = null; writeHash();
-  for (const g of document.querySelectorAll('.hx-ev.is-open')) g.classList.remove('is-open');
+  for (const g of document.querySelectorAll('[data-ev].is-open')) g.classList.remove('is-open');
   if (panelReturn && document.contains(panelReturn)) panelReturn.focus();
 }
 function lifeSpan(c) {
@@ -1508,6 +1522,16 @@ function init() {
   renderLegend();
   document.getElementById('hxAsOf').textContent = DATA.asOf ? 'History as of ' + formatDate(DATA.asOf) : '';
   document.getElementById('hxPanelClose').addEventListener('click', closePanel);
+  window.addEventListener('hashchange', () => {
+    Object.assign(state, { families: new Set(MODEL.families.map(f => f.key)), type: 'all', era: 'all', q: '', view: 'chart', ev: null });
+    readHash();
+    document.getElementById('hxType').value = state.type;
+    document.getElementById('hxEra').value = state.era;
+    document.getElementById('hxSearch').value = state.q;
+    update(true);
+    const e = state.ev && EVENTS.find(x => x.id === state.ev);
+    if (e) openPanel(e, null); else closePanel();
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
   let rt;
   const scroller = document.getElementById('hxScroll'), track = document.getElementById('hxAxisTrack');
