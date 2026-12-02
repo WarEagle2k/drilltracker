@@ -1146,6 +1146,7 @@ a:hover { color: var(--color-primary-hover); }
 .row-link { font: inherit; font-weight: 600; color: inherit; text-align: left; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 abbr.cell-muted { text-decoration: none; cursor: help; }
+.list-table tbody tr.is-selected :is(.cell-muted, .cell-rel) { color: var(--color-text-muted); }
 
 /* on wide screens the open panel pushes the list and insights aside instead of covering them */
 @media (min-width: 1200px) {
