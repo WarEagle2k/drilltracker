@@ -26,6 +26,11 @@ const CHROME = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/goo
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && fs.existsSync(p));
 if (!CHROME) { console.error('Chrome not found. Set CHROME_PATH.'); process.exit(1); }
 
+// the Unconfirmed rig changes as rigs are confirmed, so it is looked up in the data
+const { loadApp } = require('./load-app');
+const unconfirmed = loadApp().RIG_DATA.find(r => r.derived.status === 'Unconfirmed');
+if (!unconfirmed) console.log('SKIP   details: unconfirmed (no Unconfirmed rig in the data)');
+
 const STATES = [
   { name: 'map', hash: '#view=map' },
   { name: 'map, dark', hash: '#view=map', theme: 'dark' },
@@ -35,8 +40,10 @@ const STATES = [
   { name: 'insights, dark', hash: '#view=insights', theme: 'dark' },
   { name: 'details: working', hash: '#view=list&rig=rig-018' },
   { name: 'details: working, dark', hash: '#view=map&rig=rig-002', theme: 'dark' },
-  { name: 'details: unconfirmed', hash: '#view=list&rig=rig-074' },
-  { name: 'details: unconfirmed, dark', hash: '#view=list&rig=rig-074', theme: 'dark' },
+  ...(unconfirmed ? [
+    { name: 'details: unconfirmed', hash: '#view=list&rig=' + unconfirmed.id },
+    { name: 'details: unconfirmed, dark', hash: '#view=list&rig=' + unconfirmed.id, theme: 'dark' }
+  ] : []),
   { name: 'details: committed, dark', hash: '#view=list&rig=rig-047', theme: 'dark' },
   { name: 'changes dialog', hash: '#view=map', run: "document.getElementById('changesBtn').click()" },
   { name: 'changes dialog, dark', hash: '#view=map', theme: 'dark', run: "document.getElementById('changesBtn').click()" },

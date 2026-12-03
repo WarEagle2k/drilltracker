@@ -118,6 +118,7 @@ function contractChanges(o, n, asOf) {
     }
     const x = left.splice(i, 1)[0], name = who(y.k.customer);
     if (x.k.end && y.k.end && within(y.k.end, x.k.end)) { /* a more precise end ("Apr 2028" for "Q2 2028") is not news */ }
+    else if (x.k.end === null && y.k.end) lines.push({ kind: 'other', text: name + ' contract now has an end date: ' + y.k.end });
     else if ((y.e || Infinity) > (x.e || Infinity)) lines.push({ kind: 'more', text: name + ' contract extended to ' + (y.k.end || 'an undisclosed end') + ' (was ' + x.k.end + ')' });
     else if ((y.e || Infinity) < (x.e || Infinity)) lines.push({ kind: 'less', text: name + ' contract now ends ' + y.k.end + ' (was ' + (x.k.end || 'undisclosed') + ')' });
     if (FIRMER[y.k.firmness] > FIRMER[x.k.firmness]) lines.push({ kind: 'more', text: (x.k.firmness === 'option' ? 'Option exercised: ' : 'Firmed up: ') + name + ', ' + period(y.k) });
@@ -145,7 +146,9 @@ B.RIG_DATA.forEach(function (n) {
   let ra = reach(od), rb = reach(d);
   if (od.bookedToLabel !== d.bookedToLabel || ra !== rb) {
     const text = 'Booked to: ' + bookedLabel(d) + ' (was ' + (od.available ? od.bookedToLabel.toLowerCase() : bookedLabel(od)) + ')';
-    if (!od.available && !d.available && !od.bookedOpen && !d.bookedOpen && narrows(od.bookedToLabel, d.bookedToLabel)) {
+    // a published end where there was none says when the work ends, not that there is less of it
+    const endPublished = od.bookedOpen && !d.bookedOpen && !d.available;
+    if (endPublished || (!od.available && !d.available && !od.bookedOpen && !d.bookedOpen && narrows(od.bookedToLabel, d.bookedToLabel))) {
       lines.push({ kind: 'other', text: text });
       ra = rb;
     } else lines.push({ kind: rb > ra ? 'more' : 'less', text: text });
