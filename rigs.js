@@ -208,12 +208,12 @@ const RIG_DATA = [
     lng: 34.5,
     position: "area",
     statusOverride: null,
-    source: "Transocean fleet status report, Nov 2, 2026",
-    asOf: "2026-11-02",
+    source: "Transocean fleet status report, Nov 2, 2026; AIS (VesselFinder), Nov 29, 2026",
+    asOf: "2026-11-29",
     contracts: [
       { customer: null, start: "Dec 2026", end: "Dec 2027", dayRate: 405000, firmness: "firm", note: "Eastern Mediterranean, five wells, ~$158M" }
     ],
-    note: "US Gulf work for an undisclosed operator ended ~Jun 2026. Next: five-well Eastern Mediterranean campaign (~$158M, ~390 days, undisclosed operator), Dec 2026-Dec 2027 at $405k/day after ~20 days of contract preparation (Nov 2, 2026 FSR, unchanged). AIS (VesselFinder, Nov 2026): left Las Palmas on Nov 1 and was in the western Mediterranean about Nov 7, bound for Limassol, Cyprus (ETA Nov 15). Plotted at its Eastern Mediterranean contract area (approximate)."
+    note: "US Gulf work for an undisclosed operator ended ~Jun 2026. Next: five-well Eastern Mediterranean campaign (~$158M, ~390 days, undisclosed operator), Dec 2026-Dec 2027 at $405k/day after ~20 days of contract preparation (Nov 2, 2026 FSR, unchanged). AIS (VesselFinder, Nov 2026): left Las Palmas on Nov 1 and was in the western Mediterranean about Nov 7, bound for Limassol, Cyprus (ETA Nov 15); it left the Limassol anchorage on Nov 23 and was stationary at about 33°N 34°E on Nov 29. The start of drilling is unconfirmed. Plotted at its Eastern Mediterranean contract area (approximate)."
   },
   {
     id: "rig-009",
@@ -1347,7 +1347,7 @@ const RIG_DATA = [
       { customer: "Azule Energy", start: "Jun 2024", end: "Oct 2026", dayRate: null, firmness: "firm", note: "~850 days, ~$364M" },
       { customer: "Azule Energy", start: "Oct 2026", end: "Jul 2027", dayRate: null, firmness: "firm", note: "~325 days, ~$125M" }
     ],
-    note: "Azule Energy, Angola. The program from Jun 2024 (~$364M over ~850 days) ran to Oct 2026, followed by a firm extension now shown to Jul 2027 (was Sep 2027; still ~325 days, ~$125M). The Nov 2, 2026 FSR shows no options after it. Day rate undisclosed."
+    note: "Azule Energy, Angola. The program from Jun 2024 (~$364M over ~850 days) ran to Oct 2026, followed by a firm extension now shown to Jul 2027 (was Sep 2027; still ~325 days, ~$125M). The Nov 2, 2026 FSR shows no options after it. It may have moved south: AIS (MarineTraffic, read Dec 3, 2026) shows it stationary with its destination set to Block 28, with no coordinates given, and no company statement was found. Plotted at its earlier area. Day rate undisclosed."
   },
   {
     id: "rig-052",
@@ -1414,17 +1414,17 @@ const RIG_DATA = [
     buildYear: 2014,
     region: "North Sea",
     country: "United Kingdom",
-    lat: 57.5,
-    lng: 1.2,
-    position: "area",
+    lat: 53.54,
+    lng: -3.58,
+    position: "field",
     statusOverride: null,
-    source: "Valaris fleet status report, Nov 2, 2026",
-    asOf: "2026-11-02",
+    source: "Valaris fleet status report, Nov 2, 2026; AIS (MarineTraffic), arrived Douglas platform Nov 16, 2026",
+    asOf: "2026-11-16",
     contracts: [
       { customer: "Adura", start: "Feb 2026", end: "Nov 2026", dayRate: null, firmness: "firm", note: "~194 days, >$25M" },
       { customer: "Eni", start: "Nov 2026", end: "Aug 2027", dayRate: null, firmness: "firm", note: "East Irish Sea; ~8.5 months of VALARIS 72's Eni program reassigned; direct continuation" }
     ],
-    note: "Adura (Shell/Equinor UK JV); firm term Feb 2026-Nov 2026 (>$25M on ~194 days). Next, in direct continuation from Nov 2026 to Aug 2027: about eight and a half months of Eni's East Irish Sea (UK) program, reassigned from VALARIS 72 by a contract amendment that added ~$17M of backlog overall (Valaris release Oct 7, 2026; Nov 2, 2026 FSR). Prior term Jan 2025-Jan 2026 (~$55M). Day rates undisclosed."
+    note: "Adura (Shell/Equinor UK JV); firm term Feb 2026-Nov 2026 (>$25M on ~194 days). Then, in direct continuation from Nov 2026 to Aug 2027: about eight and a half months of Eni's East Irish Sea (UK) program, reassigned from VALARIS 72 by a contract amendment that added ~$17M of backlog overall (Valaris release Oct 7, 2026; Nov 2, 2026 FSR). AIS shows it arrived at the Douglas platform, Liverpool Bay, on Nov 16, 2026; plotted there. Prior term Jan 2025-Jan 2026 (~$55M). Day rates undisclosed."
   },
   {
     id: "rig-055",
@@ -1754,12 +1754,12 @@ const RIG_DATA = [
     buildYear: 2007,
     region: "West Africa",
     country: "Namibia",
-    lat: -27.3,
-    lng: 14.3,
+    lat: -29.8,
+    lng: 14,
     position: "area",
     statusOverride: null,
-    source: "Stena Drilling fleet schedule, Oct 27, 2026; Stena Drilling release, Apr 15, 2026; AIS, Nov 2026",
-    asOf: "2026-11-08",
+    source: "Stena Drilling fleet schedule, Oct 27, 2026; Stena Drilling release, Apr 15, 2026; Future Media News, Nov 4, 2026 (Shell); AIS (VesselFinder), Dec 2, 2026",
+    asOf: "2026-12-02",
     contracts: [
       { customer: "TotalEnergies / Shell", start: "2025", end: "End 2025", dayRate: null, firmness: "firm", note: "Suriname: TotalEnergies one well (Macaw-1), Shell two wells" },
       { customer: "TotalEnergies / Shell", start: "Jan 2026", end: "2026", dayRate: null, firmness: "option", note: "options into 2026; exercise not confirmed" },
@@ -1767,7 +1767,7 @@ const RIG_DATA = [
       { customer: "Energean", start: "Early 2027", end: null, dayRate: null, firmness: "firm", note: "Greece, Block 2, one well with MPD" },
       { customer: null, start: "Mar 2028", end: "Mar 2028", dayRate: null, firmness: "option", note: "Stena schedule shows an option in Mar 2028, where the chart ends; customer not named" }
     ],
-    note: "Drilled Suriname wells for TotalEnergies (Macaw-1 from Jun 2025, plus up to three option wells) and Shell (two firm plus two option wells); no 2026 source confirms the options were exercised. It left Las Palmas on Oct 6, 2026 and called at Walvis Bay, Namibia (Oct 25-30); AIS (Nov 2026) shows it working in Namibian waters. Trade press reports the Namibia campaign is for Shell on PEL 39 (Orange Basin), but neither Stena nor Shell has confirmed the contract. Stena's Oct 27, 2026 fleet schedule shows it contracted from Oct 2026 to Feb 2028 (customer not named), then an option in Mar 2028; this takes in one firm well for Energean in Greece's Block 2 (NW Ionian Sea) from early 2027, Greece's first deepwater well (Stena release, Apr 15, 2026). Plotted in the Orange Basin (approximate)."
+    note: "Drilled Suriname wells for TotalEnergies (Macaw-1 from Jun 2025, plus up to three option wells) and Shell (two firm plus two option wells); no 2026 source confirms the options were exercised. It left Las Palmas on Oct 6, 2026 and called at Walvis Bay, Namibia (Oct 25-30); AIS (VesselFinder) shows it left Walvis Bay anchorage on Oct 30 and was nearly stationary at about 30°S 14°E on Dec 2. Shell Namibia's country chair said preparations with the rig for the next PEL 39 (Orange Basin) well were complete (Future Media News, a news report, Nov 4, 2026); no Shell or Stena document naming the contract was found, and the start of drilling rests on press reports. Stena's Oct 27, 2026 fleet schedule shows it contracted from Oct 2026 to Feb 2028 (customer not named), then an option in Mar 2028; this takes in one firm well for Energean in Greece's Block 2 (NW Ionian Sea) from early 2027, Greece's first deepwater well (Stena release, Apr 15, 2026). Plotted in the PEL 39 area (approximate)."
   },
   {
     id: "rig-068",
@@ -3417,8 +3417,8 @@ const RIG_DATA = [
     lng: 14,
     position: "area",
     statusOverride: null,
-    source: "Eldorado Drilling fleet status report, Oct 2026",
-    asOf: "2026-10-15",
+    source: "Eldorado Drilling fleet status report, Oct 2026; AIS (VesselFinder), left Walvis Bay Oct 25, 2026",
+    asOf: "2026-10-25",
     contracts: [
       { customer: "TotalEnergies", start: "Nov 2025", end: "Mar 2026", dayRate: null, firmness: "firm", note: "Republic of the Congo; start per trade press" },
       { customer: "TotalEnergies", start: "Apr 2026", end: "Jul 2026", dayRate: null, firmness: "firm", note: "Angola, two firm wells, ~90 days; dates estimated" },
@@ -3426,7 +3426,7 @@ const RIG_DATA = [
       { customer: "TotalEnergies", start: "Oct 2026", end: "Jun 2027", dayRate: null, firmness: "firm", note: "Namibia, two firm wells (first: Mopane Extension, PEL 83); end estimated from Eldorado's chart" },
       { customer: "TotalEnergies", start: "Jun 2027", end: "Aug 2027", dayRate: null, firmness: "option", note: "Namibia, one-well option; dates estimated from Eldorado's chart" }
     ],
-    note: "Owned since Aug 2025 by TEVA Ship Charter (TotalEnergies 75%, Eldorado/Vantage 25%) and run by Eldorado (which bought Vantage in Jun 2026) under a 10-year management contract to Q3 2035 (5-year option). After TotalEnergies work in the Republic of the Congo and Angola that Eldorado's Oct 2026 fleet status chart shows running to the end of Q3 2026, it moved to Namibia for a TotalEnergies contract of two firm wells plus a one-well option, due to start Oct 2026; the chart shows the firm wells to about mid-2027 and the option to about Aug 2027 (dates estimated). A licence partner (Sintana) reportedly said on Oct 15, 2026 that the rig was en route to the Mopane Extension well on PEL 83 (Orange Basin); that post was not read directly and the spud is unconfirmed. Plotted in the PEL 83 area (approximate); equipped for 11,000 ft (designed for 12,000 ft), day rate undisclosed."
+    note: "Owned since Aug 2025 by TEVA Ship Charter (TotalEnergies 75%, Eldorado/Vantage 25%) and run by Eldorado (which bought Vantage in Jun 2026) under a 10-year management contract to Q3 2035 (5-year option). After TotalEnergies work in the Republic of the Congo and Angola that Eldorado's Oct 2026 fleet status chart shows running to the end of Q3 2026, it moved to Namibia for a TotalEnergies contract of two firm wells plus a one-well option, due to start Oct 2026; the chart shows the firm wells to about mid-2027 and the option to about Aug 2027 (dates estimated). A licence partner (Sintana) reportedly said on Oct 15, 2026 that the rig was en route to the Mopane Extension well on PEL 83 (Orange Basin); that post was not read directly. AIS (VesselFinder) shows it left Walvis Bay anchorage on Oct 25; no company statement that drilling has started was found. Plotted in the PEL 83 area (approximate); equipped for 11,000 ft (designed for 12,000 ft), day rate undisclosed."
   },
   {
     id: "rig-133",
