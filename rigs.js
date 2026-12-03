@@ -1326,7 +1326,7 @@ const RIG_DATA = [
   {
     id: "rig-051",
     name: "VALARIS DS-7",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -1352,7 +1352,7 @@ const RIG_DATA = [
   {
     id: "rig-052",
     name: "VALARIS DS-8",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -1378,7 +1378,7 @@ const RIG_DATA = [
   {
     id: "rig-053",
     name: "VALARIS DS-9",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -1403,7 +1403,7 @@ const RIG_DATA = [
   {
     id: "rig-054",
     name: "VALARIS 121",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Jackup",
     generation: null,
@@ -1429,7 +1429,7 @@ const RIG_DATA = [
   {
     id: "rig-055",
     name: "VALARIS Norway",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Jackup",
     generation: null,
@@ -1455,7 +1455,7 @@ const RIG_DATA = [
   {
     id: "rig-056",
     name: "VALARIS 106",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Jackup",
     generation: null,
@@ -1481,7 +1481,7 @@ const RIG_DATA = [
   {
     id: "rig-057",
     name: "VALARIS 248",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Jackup",
     generation: null,
@@ -2166,7 +2166,7 @@ const RIG_DATA = [
   {
     id: "rig-084",
     name: "VALARIS DS-16",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -2192,7 +2192,7 @@ const RIG_DATA = [
   {
     id: "rig-085",
     name: "VALARIS DS-18",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -2218,7 +2218,7 @@ const RIG_DATA = [
   {
     id: "rig-086",
     name: "VALARIS DS-17",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -2243,7 +2243,7 @@ const RIG_DATA = [
   {
     id: "rig-087",
     name: "VALARIS DS-15",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -2268,7 +2268,7 @@ const RIG_DATA = [
   {
     id: "rig-088",
     name: "VALARIS DS-12",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -2294,7 +2294,7 @@ const RIG_DATA = [
   {
     id: "rig-089",
     name: "VALARIS DS-10",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "7th Gen",
@@ -2319,7 +2319,7 @@ const RIG_DATA = [
   {
     id: "rig-090",
     name: "VALARIS DS-4",
-    contractor: "Valaris",
+    contractor: "Transocean",
     owner: null,
     type: "Drillship",
     generation: "6th Gen",

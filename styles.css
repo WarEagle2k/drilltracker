@@ -111,11 +111,10 @@ html {
   --viz-grid: #353434;
 
   /* map colour by contractor: lighter steps of the light theme's hues, each at least 3:1 on the dark map; no pinks or salmons;
-     closest pair 16.5 apart (OKLab x100), 8.9 under colour-blind simulation */
+     every pair at least 16.5 apart (OKLab x100), 8.9 under colour-blind simulation */
   --contractor-transocean:     #2ecdfd;
   --contractor-seadrill:       #0d6eff;
   --contractor-noble:          #1c945e;
-  --contractor-valaris:        #f69e24;
   --contractor-odfjell:        #8e649f;
   --contractor-borr:           #b782fd;
   --contractor-stena:          #30db87;
@@ -187,11 +186,10 @@ html {
   --avail-booked: #B4BEC3;
   --viz-grid: #E9E7E8;
 
-  /* map colour by contractor: no pinks; closest pair 15.3 apart (OKLab x100), 8.1 under colour-blind simulation, all 3:1 on the map */
+  /* map colour by contractor: no pinks; every pair at least 15.3 apart (OKLab x100), 8.1 under colour-blind simulation, all 3:1 on the map */
   --contractor-transocean:     #4786b8;
   --contractor-seadrill:       #1f4fcc;
   --contractor-noble:          #3aa460;
-  --contractor-valaris:        #da7306;
   --contractor-odfjell:        #7f3999;
   --contractor-borr:           #b468ee;
   --contractor-stena:          #086f4e;
