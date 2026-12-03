@@ -4,7 +4,7 @@
 
 /* The date the data was last checked. Every status, "time left" and backlog
    figure in the app is computed as of this date, not the viewer's clock. */
-const DATA_AS_OF = '2026-11-08';
+const DATA_AS_OF = '2026-12-02';
 
 const RIG_DATA = [
   {
@@ -1287,13 +1287,14 @@ const RIG_DATA = [
     lng: 3.8,
     position: "area",
     statusOverride: null,
-    source: "Borr fleet status report, Aug 2026; update, Sep 2026; Noble fleet status report, Jan 26, 2026 (rate)",
-    asOf: "2026-09",
+    source: "Borr fleet status report, Nov 18, 2026; Noble fleet status report, Jan 26, 2026 (rate)",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Eni", start: "Dec 2025", end: "Dec 2026", dayRate: 125000, firmness: "firm" },
-      { customer: "Eni", start: "Jan 2027", end: "Sep 2027", dayRate: null, firmness: "firm", note: "exercised nine-month option; a further nine-month option remains" }
+      { customer: "Eni", start: "Dec 2026", end: "Sep 2027", dayRate: null, firmness: "firm", note: "exercised nine-month option; a further nine-month option remains" },
+      { customer: "Eni", start: "Sep 2027", end: "Jun 2028", dayRate: null, firmness: "option", note: "remaining nine-month option" }
     ],
-    note: "Sold to Borr Drilling in the five-jackup package that closed Jan 28, 2026 and renamed Bestla; Noble operates it under a bareboat charter until Borr assumes operations in Q4 2026. Eni exercised a nine-month option in the Netherlands extending the contract to Sep 2027, with a further nine-month fixed-price option (Borr Aug 2026 FSR / Sep 2026 update). $125k/day is the firm-term rate in Noble's Jan 26, 2026 FSR (pre-sale); option-period rate undisclosed."
+    note: "Sold to Borr Drilling in the five-jackup package that closed Jan 28, 2026 and renamed Bestla; Noble operates it under a bareboat charter until Borr assumes operations, planned for Q4 2026 (the Nov 18, 2026 FSR still lists it as chartered to Noble affiliates). Eni exercised a nine-month option in the Netherlands extending the contract to Sep 2027, with a further nine-month fixed-price option to Jun 2028 (Borr FSR, Nov 18, 2026). $125k/day is the firm-term rate in Noble's Jan 26, 2026 FSR (pre-sale); option-period rate undisclosed."
   },
   {
     id: "rig-050",
@@ -1651,13 +1652,13 @@ const RIG_DATA = [
     lng: -15.42,
     position: "ais",
     statusOverride: null,
-    source: "Saipem H1 2026 interim report; Saipem release, Jul 22, 2026; AIS (VesselFinder), Nov 8, 2026",
-    asOf: "2026-11-08",
+    source: "Saipem 9M 2026 results presentation, Nov 18, 2026; Saipem release, Jul 22, 2026; AIS (VesselFinder), Nov 8, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Energean", start: "Apr 2026", end: "Sep 2026", dayRate: null, firmness: "firm", note: "Eastern Mediterranean; term undisclosed; end estimated from AIS (arrived Las Palmas Sep 26, 2026)" },
-      { customer: "Eni", start: "Early 2027", end: null, dayRate: null, firmness: "firm", note: "Côte d'Ivoire long-term development drilling, ~$260M; optional periods; term undisclosed" }
+      { customer: "Eni", start: "Early 2027", end: "Early 2028", dayRate: null, firmness: "firm", note: "Côte d'Ivoire long-term development drilling, ~$260M; optional periods; term undisclosed, end estimated from Saipem's chart (\"to 2028\")" }
     ],
-    note: "Worked for Eni in Ghana and Côte d'Ivoire until end-Mar 2026, then for Energean in the Eastern Mediterranean (Saipem H1 2026 interim report; term undisclosed). AIS shows it arrived at Las Palmas, Canary Islands, on Sep 26, 2026 and was still moored there in early Nov 2026, so the Energean work ended by about Sep 2026 (estimated). Saipem said a maintenance stop comes before its next job: Eni's ~USD 260M long-term development drilling contract in Côte d'Ivoire from early 2027 (Saipem release, Jul 22, 2026), with optional periods and possible work in neighbouring countries. Plotted at Las Palmas under West Africa, the market it is heading to."
+    note: "Worked for Eni in Ghana and Côte d'Ivoire until end-Mar 2026, then for Energean in the Eastern Mediterranean (Saipem H1 2026 interim report; term undisclosed). AIS shows it arrived at Las Palmas, Canary Islands, on Sep 26, 2026 and was still moored there in early Nov 2026, so the Energean work ended by about Sep 2026 (estimated). Saipem said a maintenance stop comes before its next job: Eni's ~USD 260M long-term development drilling contract in Côte d'Ivoire from early 2027 (Saipem release, Jul 22, 2026), with optional periods and possible work in neighbouring countries. Plotted at Las Palmas under West Africa, the market it is heading to. Saipem's Nov 18, 2026 chart shows maintenance from about Oct to mid-Dec 2026 and the Eni work continuing into 2028."
   },
   {
     id: "rig-064",
@@ -1677,12 +1678,12 @@ const RIG_DATA = [
     lng: 103.93,
     position: "ais",
     statusOverride: null,
-    source: "Deep Value Driller AS release, Sep 10, 2026; Ventura Offshore release, Sep 4, 2026; presentation, Sep 16, 2026; AIS (VesselFinder), Nov 8, 2026",
-    asOf: "2026-11-08",
+    source: "Ventura Offshore Q3 2026 report, Nov 27, 2026; Deep Value Driller AS release, Sep 10, 2026; AIS (VesselFinder), Nov 8, 2026",
+    asOf: "2026-11-27",
     contracts: [
-      { customer: "PETRONAS", start: "Q4 2026", end: "Q1 2027", dayRate: null, firmness: "firm", note: "one well, Bobara PSC, ~$58M incl. provisional sums; start not disclosed; firm to Q1 2027 per Ventura (Sep 16, 2026)" }
+      { customer: "PETRONAS", start: "Q4 2026", end: "Q1 2027", dayRate: null, firmness: "firm", note: "one well, Bobara PSC, ~$58M incl. provisional sums; start not disclosed; to Q1 2027 per Ventura's chart (Nov 27, 2026)" }
     ],
-    note: "Bareboat-chartered to Saipem from 2023. Eldorado Drilling's $300M offer beat Saipem's agreed purchase in Feb 2026, and the sale from Deep Value Driller AS completed Sep 10, 2026 (Deep Value Driller AS release). Ventura Offshore markets and operates the rig for Eldorado and signed a one-well contract (~$58M incl. provisional sums) with PETRONAS E&P Bobara for an ultra-deepwater exploration well in the Bobara PSC, offshore West Papua, Indonesia. Indonesian press names the well Redha-1, while Ventura's Q2 report referred to PETRONAS Bobara's Akbar-1 well; neither Ventura nor PETRONAS has confirmed the well name or a spud date. AIS shows the rig at anchor off Pasir Gudang, Johor, Malaysia, since Oct 12, 2026 (after leaving Singapore anchorage), so it had not yet mobilized to Indonesia in early Nov 2026."
+    note: "Bareboat-chartered to Saipem from 2023. Eldorado Drilling's $300M offer beat Saipem's agreed purchase in Feb 2026, and the sale from Deep Value Driller AS completed Sep 10, 2026 (Deep Value Driller AS release). Ventura Offshore markets and operates the rig for Eldorado and signed a one-well contract (~$58M incl. provisional sums) with PETRONAS E&P Bobara for an ultra-deepwater exploration well in the Bobara PSC, offshore West Papua, Indonesia. Indonesian press names the well Redha-1, while Ventura's Q2 report referred to PETRONAS Bobara's Akbar-1 well; neither Ventura nor PETRONAS has confirmed the well name or a spud date. AIS shows the rig at anchor off Pasir Gudang, Johor, Malaysia, since Oct 12, 2026 (after leaving Singapore anchorage), so it had not yet mobilized to Indonesia in early Nov 2026. Ventura's Nov 27, 2026 chart shows the work from about the end of 2026 into Q1 2027."
   },
   {
     id: "rig-065",
@@ -1702,12 +1703,15 @@ const RIG_DATA = [
     lng: -2.5,
     position: "area",
     statusOverride: null,
-    source: "Saipem release, Oct 27, 2026; Saipem H1 2026 interim report; AIS, Nov 2026",
-    asOf: "2026-11-08",
+    source: "Saipem release, Nov 18, 2026; Saipem 9M 2026 results presentation, Nov 18, 2026; Saipem release, Oct 27, 2026; AIS, Nov 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: "Eni", start: "Q4 2026", end: null, dayRate: null, firmness: "firm", note: "Eni Ghana E&P, drilling offshore Ghana; awarded Oct 27, 2026 (part of ~$121M for two contracts with Saipem 10000); start and term not disclosed; start estimated" }
+      { customer: "Eni", start: "Jun 2026", end: "Nov 2026", dayRate: null, firmness: "firm", note: "Eni Ghana E&P, drilling offshore Ghana; announced Oct 27, 2026 (part of ~$121M for two contracts with Saipem 10000); dates estimated from Saipem's charts (one ends the bar in Oct, the other in Nov 2026)" },
+      { customer: "Burullus", start: "Q1 2027", end: "Mid 2027", dayRate: null, firmness: "firm", note: "Egypt, three wells; awarded Nov 18, 2026 (~$181M for two contracts with the Suriname work); end not disclosed, estimated" },
+      { customer: "TotalEnergies", start: "Mid 2027", end: "Early 2028", dayRate: null, firmness: "firm", note: "Suriname, five firm wells after Egypt; start not disclosed, estimated; end estimated from Saipem's chart (\"to 2028\")" },
+      { customer: "TotalEnergies", start: "Early 2028", end: null, dayRate: null, firmness: "option", note: "five optional wells; start estimated" }
     ],
-    note: "Eni Libya work ended in H1 2026 (152 of 181 H1 days under contract). Moved to West Africa \"in anticipation of works\" and has been offshore Ghana since mid-2026; AIS shows it left the Sankofa field terminal (Eni's OCTP) on Sep 5, 2026 and holding position off Ghana. On Oct 27, 2026 Saipem announced a contract from Eni Ghana Exploration & Production for drilling offshore Ghana (start and term undisclosed; the two contracts announced that day total ~USD 121M, with the Saipem 10000 Cyprus award). Day rate undisclosed."
+    note: "Eni Libya work ended in H1 2026 (152 of 181 H1 days under contract). Moved to West Africa \"in anticipation of works\" and has been offshore Ghana since mid-2026; AIS shows it left the Sankofa field terminal (Eni's OCTP) on Sep 5, 2026 and holding position off Ghana. On Oct 27, 2026 Saipem announced a contract from Eni Ghana Exploration & Production for drilling offshore Ghana (start and term undisclosed; the two contracts announced that day total ~USD 121M, with the Saipem 10000 Cyprus award). Saipem's Nov 18, 2026 charts show this work from about Jun to Oct or Nov 2026, then a gap until Jan 2027. Next are three wells for Burullus in Egypt from Q1 2027, then five firm and five optional wells for TotalEnergies in Suriname (Saipem release, Nov 18, 2026: ~USD 181M together, work through 2027 and 2028). The handover between the two is not disclosed and is estimated here. Its position after Ghana is unconfirmed. Day rate undisclosed."
   },
   {
     id: "rig-066",
@@ -1858,18 +1862,18 @@ const RIG_DATA = [
     buildYear: 2012,
     region: "North Sea",
     country: "Norway",
-    lat: 61.5,
-    lng: 3.5,
+    lat: 61.444,
+    lng: 1.955,
     position: "area",
     statusOverride: null,
-    source: "Havtil consent, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Havtil consent (Equinor, 33/9-F-4 DH Kyllinglår), Nov 11, 2026",
+    asOf: "2026-11-11",
     contracts: [
       { customer: "Equinor", start: "Q1 2025", end: "Q1 2026", dayRate: null, firmness: "firm" },
       { customer: "Equinor", start: "Q2 2026", end: "Mid 2027", dayRate: null, firmness: "firm", note: "exercised options; end from COSL's booking timeline" },
       { customer: "Equinor", start: "Mid 2027", end: "Q1 2030", dayRate: null, firmness: "option", note: "remaining options" }
     ],
-    note: "Works for Equinor on the NCS (2023 award: 1-year firm from Q1 2025 plus up to 4 years of options). Options have been exercised: COSL's Sep 2026 fleet timeline shows it booked into mid-2027, with further options to 2030. 2026 Havtil consents: permanent P&A of Tordis well 34/7-K-4 HT2 (Jun) and production drilling at Fram Ost (Aug 25, 2026)."
+    note: "Works for Equinor on the NCS (2023 award: 1-year firm from Q1 2025 plus up to 4 years of options). Options have been exercised: COSL's Sep 2026 fleet timeline shows it booked into mid-2027, with further options to 2030. 2026 Havtil consents: permanent P&A of Tordis well 34/7-K-4 HT2 (Jun) and production drilling at Fram Ost (Aug 25, 2026). On Nov 11, 2026 Havtil consented to wildcat 33/9-F-4 DH (Kyllinglår, PL1214/PL037, 285 m water depth). Plotted there; its current well is unconfirmed."
   },
   {
     id: "rig-072",
@@ -1915,13 +1919,15 @@ const RIG_DATA = [
     lng: -95.3,
     position: "area",
     statusOverride: null,
-    source: "Borr release, Sep 15, 2026",
-    asOf: "2026-09-15",
+    source: "Borr fleet status report, Nov 18, 2026; Borr release, Sep 15, 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: null, start: "Sep 2026", end: "Dec 2026", dayRate: null, firmness: "firm", note: "with an option to extend" },
-      { customer: "Cantium", start: "Feb 2027", end: "Jul 2027", dayRate: null, firmness: "firm", note: "with options" }
+      { customer: null, start: "Sep 2026", end: "Feb 2027", dayRate: null, firmness: "firm" },
+      { customer: null, start: "Feb 2027", end: "Apr 2027", dayRate: null, firmness: "option", note: "option to extend" },
+      { customer: "Cantium", start: "Apr 2027", end: "Jul 2027", dayRate: null, firmness: "firm" },
+      { customer: "Cantium", start: "Jul 2027", end: "Jul 2029", dayRate: null, firmness: "option", note: "options to extend" }
     ],
-    note: "Mobilized offshore Texas mid-Aug 2026 and began a two-well firm contract for an undisclosed operator, on dayrate from Sep 11, 2026 (Borr release Sep 15, 2026), expected to end Dec 2026 with an option to extend. The Cantium contract now runs Feb-Jul 2027 with options (Aug 11, 2026 FSR). Day rate not disclosed."
+    note: "Mobilized offshore Texas mid-Aug 2026 and began a two-well firm contract for an undisclosed operator, on dayrate from Sep 11, 2026 (Borr release Sep 15, 2026), then expected to end Dec 2026. The Nov 18, 2026 FSR shows it running to Feb 2027 with an option to Apr 2027, followed by Cantium from Apr to Jul 2027 with options to Jul 2029. Day rate not disclosed."
   },
   {
     id: "rig-074",
@@ -1940,13 +1946,14 @@ const RIG_DATA = [
     lat: 19.9,
     lng: -92.8,
     position: "area",
-    statusOverride: "Unconfirmed",
-    source: "Borr fleet status report, Aug 11, 2026",
-    asOf: "2026-08-11",
+    statusOverride: null,
+    source: "Borr fleet status report, Nov 18, 2026; Borr Q3 2026 results, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: "Eni", start: "May 2025", end: "Sep 2026", dayRate: null, firmness: "firm" }
+      { customer: "Eni", start: "May 2025", end: "Oct 2026", dayRate: null, firmness: "firm" },
+      { customer: "Eni", start: "Oct 2026", end: "Dec 2027", dayRate: null, firmness: "firm", note: "15-month extension in direct continuation" }
     ],
-    note: "HD/HE-capable KFELS Super A. Eni Mexico campaign extended to Sep 2026; day rate not disclosed. The Aug 11, 2026 fleet status report still lists the rig operating for Eni to Sep 2026; no extension or follow-on found as of Oct 4, 2026, so its current status is unconfirmed."
+    note: "HD/HE-capable KFELS Super A. Working for Eni offshore Mexico since May 2025. A 15-month extension directly follows the firm term that ended in Oct 2026 and runs to Dec 2027: six months of drilling, then drilling or accommodation work as Eni needs (Borr Q3 2026 results, Nov 18, 2026). Day rate not disclosed."
   },
   {
     id: "rig-075",
@@ -1966,12 +1973,13 @@ const RIG_DATA = [
     lng: 114.3,
     position: "area",
     statusOverride: null,
-    source: "Borr fleet status report, Aug 11, 2026",
-    asOf: "2026-08-11",
+    source: "Borr fleet status report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: "Brunei Shell Petroleum", start: "Nov 2022", end: "Apr 2027", dayRate: null, firmness: "firm", note: "with options to extend" }
+      { customer: "Brunei Shell Petroleum", start: "Nov 2022", end: "Apr 2027", dayRate: null, firmness: "firm" },
+      { customer: "Brunei Shell Petroleum", start: "Apr 2027", end: "Apr 2028", dayRate: null, firmness: "option", note: "options to extend" }
     ],
-    note: "Long-running Brunei Shell Petroleum contract offshore Brunei, with options to extend (FSR status: 'Operating with option to extend'); day rate not disclosed."
+    note: "Long-running Brunei Shell Petroleum contract offshore Brunei, firm to Apr 2027 with options to Apr 2028 (Borr FSR, Nov 18, 2026); day rate not disclosed."
   },
   {
     id: "rig-076",
@@ -1991,13 +1999,13 @@ const RIG_DATA = [
     lng: 107.9,
     position: "area",
     statusOverride: null,
-    source: "Borr release, Sep 15, 2026",
-    asOf: "2026-09-15",
+    source: "Borr fleet status report, Nov 18, 2026; Borr release, Sep 15, 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: "HLHV JOC", start: "Sep 2026", end: "Oct 2026", dayRate: null, firmness: "firm" },
-      { customer: "PVEP", start: "Oct 2026", end: "Feb 2027", dayRate: null, firmness: "firm", note: "three wells at TL-WHP (Blocks 01/97 & 02/97), ~130 days; operator PVEP via PV Drilling (signed Aug 28, 2026); Borr does not name the operator; end estimated" }
+      { customer: "HLHV JOC", start: "Oct 2026", end: "Nov 2026", dayRate: null, firmness: "firm" },
+      { customer: "PVEP", start: "Nov 2026", end: "Mar 2027", dayRate: null, firmness: "firm", note: "PVEP-HCM; three wells, ~130 days; trade press puts them at TL-WHP (Blocks 01/97 & 02/97)" }
     ],
-    note: "Back at work in Vietnam from Jul 2026: ~60 days for an undisclosed operator, then one well for HLHV JOC (Hoang Long-Hoan Vu, Sep-Oct 2026), per the Aug 11, 2026 FSR. In direct continuation, a three-well ~130-day campaign for an undisclosed operator from Q4 2026 (Borr release Sep 15, 2026), reported as a TL-WHP campaign for PVEP via PV Drilling; the ~Feb 2027 end is estimated from the duration. Day rate not disclosed."
+    note: "Back at work in Vietnam from Jul 2026: ~60 days for an undisclosed operator, ending in early Oct 2026, then one well for HLHV JOC (Hoang Long-Hoan Vu) until mid-Nov 2026. It then went straight on to PVEP-HCM, to Mar 2027 (Borr FSR, Nov 18, 2026), the three-well ~130-day campaign announced Sep 15, 2026 and reported in trade press as TL-WHP via PV Drilling. Day rate not disclosed."
   },
   {
     id: "rig-077",
@@ -2017,13 +2025,13 @@ const RIG_DATA = [
     lng: 5.8,
     position: "area",
     statusOverride: null,
-    source: "Borr release, Sep 30, 2026",
-    asOf: "2026-09-30",
+    source: "Borr fleet status report, Nov 18, 2026; Borr release, Sep 30, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "SNEPCO", start: "Apr 2026", end: "Mar 2027", dayRate: null, firmness: "firm" },
       { customer: "SNEPCO", start: "Mar 2027", end: "Aug 2027", dayRate: null, firmness: "firm", note: "one-well option, exercised Sep 30, 2026" }
     ],
-    note: "Working for SNEPCO (Shell Nigeria) on the HI gas field since late Apr 2026, firm to Mar 2027 (Aug 11, 2026 FSR). On Sep 30, 2026 SNEPCO exercised a one-well option keeping the rig contracted into early Aug 2027 (Borr release). Day rate not disclosed."
+    note: "Working for SNEPCO (Shell Nigeria) on the HI gas field since late Apr 2026, firm to Mar 2027 (Aug 11, 2026 FSR). On Sep 30, 2026 SNEPCO exercised a one-well option keeping the rig contracted into early Aug 2027 (Borr release). Day rate not disclosed. The Nov 18, 2026 FSR confirms Aug 2027 and lists no further options."
   },
   {
     id: "rig-078",
@@ -2043,13 +2051,13 @@ const RIG_DATA = [
     lng: 107.8,
     position: "area",
     statusOverride: null,
-    source: "Borr Q2 2026 results and fleet status report, Aug 11, 2026",
-    asOf: "2026-08-11",
+    source: "Borr fleet status report, Nov 18, 2026; Borr Q2 2026 results, Aug 11, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "PVEP", start: "Aug 2026", end: "Apr 2027", dayRate: null, firmness: "firm", note: "PVEP-NCS, six wells, ~8 months" },
-      { customer: "PVEP", start: "Apr 2027", end: null, dayRate: null, firmness: "option", note: "two unpriced one-well options, ~110 days combined" }
+      { customer: "PVEP", start: "Apr 2027", end: "Aug 2027", dayRate: null, firmness: "option", note: "two unpriced one-well options, ~110 days combined" }
     ],
-    note: "TLJOC well ended ~Aug 2026. Six-well firm PVEP-NCS campaign offshore Vietnam (Nam Con Son area) from Aug 2026 to Apr 2027, plus two unpriced one-well options (~110 days combined), per Borr's Q2 2026 results (Aug 11, 2026). Day rate not disclosed."
+    note: "TLJOC well ended ~Aug 2026. Six-well firm PVEP-NCS campaign offshore Vietnam (Nam Con Son area) from Aug 2026 to Apr 2027, plus two unpriced one-well options (~110 days combined), per Borr's Q2 2026 results (Aug 11, 2026); the Nov 18, 2026 FSR dates the options to Aug 2027. The FSR says it finished for TLJOC in mid-Aug and started for PVEP-NCS in late Aug 2026. Day rate not disclosed."
   },
   {
     id: "rig-079",
@@ -2069,12 +2077,13 @@ const RIG_DATA = [
     lng: -92.2,
     position: "area",
     statusOverride: null,
-    source: "Borr release, Sep 15, 2026",
-    asOf: "2026-09-15",
+    source: "Borr fleet status report, Nov 18, 2026; Borr Q3 2026 report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: "PEMEX", start: "May 2026", end: "Apr 2028", dayRate: null, firmness: "firm", note: "with extension options" }
+      { customer: "PEMEX", start: "May 2026", end: "Apr 2028", dayRate: null, firmness: "firm" },
+      { customer: "PEMEX", start: "Apr 2028", end: "Apr 2030", dayRate: null, firmness: "option", note: "extension options" }
     ],
-    note: "PEMEX work offshore Mexico May 2026-Apr 2028 with extension options, under a bareboat charter with PEMEX as the ultimate customer. Sep 15, 2026: Borr agreed to sell its 51% Perfomex JV stake to its local partner, which will operate Njord, Galar and Gersemi; Borr retains the rigs and contract economics via bareboat charters. Borr's Sep 16 presentation shows the stake as divested but still lists completion as a risk, so closing is unconfirmed. Day rate not disclosed."
+    note: "PEMEX work offshore Mexico May 2026-Apr 2028 with extension options, under a bareboat charter with PEMEX as the ultimate customer. Sep 15, 2026: Borr agreed to sell its 51% Perfomex JV stake to its local partner, which will operate Njord, Galar and Gersemi; Borr retains the rigs and contract economics via bareboat charters. The sale closed on Sep 18, 2026 (Borr Q3 2026 report). The Nov 18, 2026 FSR dates the extension options to Apr 2030. Day rate not disclosed."
   },
   {
     id: "rig-080",
@@ -2146,13 +2155,13 @@ const RIG_DATA = [
     lng: -40,
     position: "area",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Petrobras", start: "Sep 2025", end: "Apr 2028", dayRate: null, firmness: "firm", note: "931 days" },
       { customer: "Petrobras", start: "Apr 2028", end: "Jul 2028", dayRate: null, firmness: "option", note: "95-day priced option" }
     ],
-    note: "7th-gen ultra-deepwater drillship (ex-West Libra) owned by Hanwha Drilling and operated by Constellation Oil Services under a management contract (its first third-party-owned drillship). Petrobras, Roncador field, Campos Basin: 931 days firm from Sep 17, 2025 plus a 95-day priced option, to Jul 2028 if exercised (Constellation FSR, Aug 25, 2026); the Apr 2028 firm end is computed from the duration. Day rate undisclosed."
+    note: "7th-gen ultra-deepwater drillship (ex-West Libra) owned by Hanwha Drilling and operated by Constellation Oil Services under a management contract (its first third-party-owned drillship). Petrobras, Roncador field, Campos Basin: 931 days firm from Sep 17, 2025 plus a 95-day priced option, to Jul 2028 if exercised. The Nov 18, 2026 FSR states the Apr 2028 firm end, which matches the duration. Day rate undisclosed."
   },
   {
     id: "rig-084",
@@ -2743,15 +2752,15 @@ const RIG_DATA = [
     lng: 40.95,
     position: "area",
     statusOverride: null,
-    source: "Saipem H1 2026 results presentation, Jul 28, 2026; AIS (VesselFinder), Nov 8, 2026",
-    asOf: "2026-11-08",
+    source: "Saipem 9M 2026 results presentation, Nov 18, 2026; AIS (VesselFinder), Nov 8, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Azule Energy", start: "2025", end: "Apr 2026", dayRate: null, firmness: "firm", note: "Angola; two-well extension in continuity with the earlier Azule contract" },
       { customer: "Rhino Resources", start: "Apr 2026", end: "Jun 2026", dayRate: null, firmness: "firm", note: "Namibia; one firm well (an optional second well was also in the award)" },
       { customer: "Eni", start: "Q4 2026", end: "Mid 2027", dayRate: null, firmness: "firm", note: "Mozambique (Rovuma); 4 firm wells from H2 2026; dates estimated from Saipem's chart" },
       { customer: "Eni", start: "Mid 2027", end: "Q3 2027", dayRate: null, firmness: "option", note: "2 optional wells; dates estimated from Saipem's chart" }
     ],
-    note: "Saipem-owned. It finished two wells for Azule in Angola in Apr 2026 and a well for Rhino Resources in Namibia in Jun 2026, then was idle while it prepared for Eni in Mozambique (Rovuma): 4 firm wells and 2 optional wells from H2 2026 (Saipem H1 2026 report). AIS shows it left Walvis Bay anchorage on Oct 9, 2026 for the Coral North field (ETA Nov 1), and in early Nov it was off East Africa. Saipem's chart shows the Eni work from about Q4 2026 into mid-2027, then an optional period. Put in West Africa as the nearest of the six markets (Mozambique is East Africa). Day rate undisclosed."
+    note: "Saipem-owned. It finished two wells for Azule in Angola in Apr 2026 and a well for Rhino Resources in Namibia in Jun 2026, then was idle while it prepared for Eni in Mozambique (Rovuma): 4 firm wells and 2 optional wells from H2 2026 (Saipem H1 2026 report). AIS shows it left Walvis Bay anchorage on Oct 9, 2026 for the Coral North field (ETA Nov 1), and in early Nov it was off East Africa. Saipem's chart shows the Eni work from about Q4 2026 into mid-2027, then an optional period. Put in West Africa as the nearest of the six markets (Mozambique is East Africa). Day rate undisclosed. Schedule unchanged in Saipem's Nov 18, 2026 chart."
   },
   {
     id: "rig-107",
@@ -2771,15 +2780,16 @@ const RIG_DATA = [
     lng: 32.86,
     position: "area",
     statusOverride: null,
-    source: "Saipem release, Oct 27, 2026; Porto Empedocle Coast Guard notice, Aug 5, 2026; Saipem H1 2026 results, Jul 28, 2026",
-    asOf: "2026-10-27",
+    source: "Saipem 9M 2026 results presentation, Nov 18, 2026 and call transcript; Saipem release, Oct 27, 2026; Porto Empedocle Coast Guard notice, Aug 5, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Eni", start: "2025", end: "Apr 2026", dayRate: null, firmness: "firm", note: "Eni Libya until Apr 2026 (earlier 2025 work included Zohr, Egypt); then shipyard maintenance" },
       { customer: "Eni", start: "Aug 2026", end: "Sep 2026", dayRate: null, firmness: "firm", note: "Gemini-1 completion offshore Sicily, Aug 10-Sep 29, 2026 per Coast Guard notice" },
       { customer: "Eni", start: "Q4 2026", end: "End 2026", dayRate: null, firmness: "firm", note: "Petrobel (Eni/EGPC) at Zohr, Egypt; two-well intervention per trade press; Saipem's chart shows committed work to end-2026; start estimated" },
-      { customer: "Eni", start: "Dec 2026", end: null, dayRate: null, firmness: "firm", note: "Eni Cyprus, drilling in Cyprus' EEZ; awarded Oct 27, 2026 (part of ~$121M for two contracts with Scarabeo 9); Saipem expects start between Nov 2026 and Jan 2027; start estimated; term undisclosed" }
+      { customer: "Eni", start: "Jan 2027", end: "Oct 2027", dayRate: null, firmness: "firm", note: "Eni Cyprus, drilling in Cyprus' EEZ; awarded Oct 27, 2026 (part of ~$121M for two contracts with Scarabeo 9); Saipem's CEO said it starts in January (Nov 18, 2026 call); end estimated from Saipem's chart" },
+      { customer: "Eni", start: "Oct 2027", end: "End 2027", dayRate: null, firmness: "option", note: "optional period; dates estimated from Saipem's chart" }
     ],
-    note: "Saipem-owned 5th-generation drillship (generation left blank). It worked for Eni in Libya until Apr 2026, had scheduled yard maintenance, then completed Eni's Gemini-1 gas well offshore Sicily (Aug 10-Sep 29, 2026 per a Coast Guard notice). Trade press had it due back at Zohr, Egypt, for Petrobel late in 2026. On Oct 27, 2026 Saipem announced an Eni Cyprus contract for drilling in Cyprus' EEZ, expected to start between Nov 2026 and Jan 2027 (term undisclosed; ~USD 121M together with a Scarabeo 9 award). AIS in early Nov 2026 still showed 'Licata Offshore' (Sicily) as its destination. Plotted at Zohr; current position unconfirmed. Day rate undisclosed."
+    note: "Saipem-owned 5th-generation drillship (generation left blank). It worked for Eni in Libya until Apr 2026, had scheduled yard maintenance, then completed Eni's Gemini-1 gas well offshore Sicily (Aug 10-Sep 29, 2026 per a Coast Guard notice). Trade press had it due back at Zohr, Egypt, for Petrobel late in 2026. On Oct 27, 2026 Saipem announced an Eni Cyprus contract for drilling in Cyprus' EEZ, expected to start between Nov 2026 and Jan 2027 (term undisclosed; ~USD 121M together with a Scarabeo 9 award). On the Nov 18, 2026 results call Saipem's CEO said it starts in January, and Saipem's chart shows it to about Oct 2027, then an optional period to the end of 2027. AIS in early Nov 2026 still showed 'Licata Offshore' (Sicily) as its destination. Plotted at Zohr; current position unconfirmed. Day rate undisclosed."
   },
   {
     id: "rig-108",
@@ -2799,13 +2809,13 @@ const RIG_DATA = [
     lng: 4.35,
     position: "area",
     statusOverride: null,
-    source: "Saipem H1 2026 results presentation, Jul 28, 2026",
-    asOf: "2026-07-28",
+    source: "Saipem 9M 2026 results presentation, Nov 18, 2026; Saipem H1 2026 report, Jul 28, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Aker BP", start: "2025", end: "End 2027", dayRate: null, firmness: "firm", note: "Norway; current Aker BP term (began before 2025) under the previously agreed terms" },
       { customer: "Aker BP", start: "2028", end: "End 2028", dayRate: null, firmness: "firm", note: "12-month extension awarded H1 2026 for operations in 2028; Saipem's chart labels the bar \"to 2029\"" }
     ],
-    note: "Saipem-owned and working for Aker BP in Norway throughout H1 2026; in H1 2026 Aker BP added a 12-month extension for operations in 2028 (Saipem H1 2026 report). In mid-2026 it drilled the 36/4-2 gas discovery (PL1153, permit Jun 2026), where it is plotted; its current well is unconfirmed. Day rate undisclosed."
+    note: "Saipem-owned and working for Aker BP in Norway throughout H1 2026; in H1 2026 Aker BP added a 12-month extension for operations in 2028 (Saipem H1 2026 report). In mid-2026 it drilled the 36/4-2 gas discovery (PL1153, permit Jun 2026), where it is plotted; its current well is unconfirmed. Day rate undisclosed. Saipem counts it under contract on all 273 days of the first nine months of 2026, and its Nov 18, 2026 chart still shows it booked \"to 2029\"."
   },
   {
     id: "rig-109",
@@ -2905,13 +2915,13 @@ const RIG_DATA = [
     lng: -42.5,
     position: "field",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Petrobras", start: "Dec 2023", end: "Dec 2026", dayRate: null, firmness: "firm", note: "1,095 days from Dec 19, 2023; end computed from 1,095 days" },
       { customer: "Petrobras", start: "Dec 2026", end: "Dec 2030", dayRate: null, firmness: "firm", note: "1,455-day extension in direct continuation, announced Apr 1, 2026; end per FSR (computed from 1,455 days: Dec 2030)" }
     ],
-    note: "Constellation-owned Samsung 96K drillship working for Petrobras at the Búzios field, pre-salt Santos Basin, since Dec 19, 2023. A 1,455-day extension announced Apr 1, 2026 follows the 1,095-day firm term directly and runs to Dec 2030 (Constellation FSR, Aug 25, 2026). Day rate undisclosed."
+    note: "Constellation-owned Samsung 96K drillship working for Petrobras at the Búzios field, pre-salt Santos Basin, since Dec 19, 2023. A 1,455-day extension announced Apr 1, 2026 follows the 1,095-day firm term directly and runs to Dec 2030 (Constellation FSR, Aug 25, 2026). Day rate undisclosed. Contract unchanged in the Nov 18, 2026 FSR."
   },
   {
     id: "rig-113",
@@ -2931,13 +2941,13 @@ const RIG_DATA = [
     lng: -39.8,
     position: "area",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Petrobras", start: "Mar 2026", end: "Mar 2029", dayRate: null, firmness: "firm", note: "1,095 days from Mar 6, 2026; end computed from 1,095 days, matches FSR" },
       { customer: "Petrobras", start: "Mar 2029", end: "Jan 2030", dayRate: null, firmness: "option", note: "up to 315 days by mutual agreement; end computed from 315 days" }
     ],
-    note: "Constellation-owned Samsung 90K drillship on a 1,095-day Petrobras contract that began Mar 6, 2026 after MPD was installed, with up to 315 more days by mutual agreement (Constellation FSR, Aug 25, 2026; Q2 2026 results). Working in Petrobras's rig pool (\"Pool/EQM\"); Constellation's Sep 2026 presentation says it is expected to mobilize in 2027 for Petrobras wells in the Foz do Amazonas basin. Plotted at a nominal Campos Basin point. Day rate undisclosed."
+    note: "Constellation-owned Samsung 90K drillship on a 1,095-day Petrobras contract that began Mar 6, 2026 after MPD was installed, with up to 315 more days by mutual agreement (Constellation FSR, Aug 25, 2026; Q2 2026 results). Working in Petrobras's rig pool (\"Pool/EQM\"); Constellation's Sep 2026 presentation says it is expected to mobilize in 2027 for Petrobras wells in the Foz do Amazonas basin. Plotted at a nominal Campos Basin point. Day rate undisclosed. Contract unchanged in the Nov 18, 2026 FSR."
   },
   {
     id: "rig-114",
@@ -2957,14 +2967,14 @@ const RIG_DATA = [
     lng: -39.78,
     position: "field",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
-      { customer: "Petrobras", start: "Oct 2025", end: "Apr 2028", dayRate: null, firmness: "firm", note: "931 days from Oct 1, 2025; end computed from 931 days" },
-      { customer: "Petrobras", start: "Apr 2028", end: "Jul 2028", dayRate: null, firmness: "option", note: "95-day priced option; FSR expiry Jul 2028 includes it" },
+      { customer: "Petrobras", start: "Oct 2025", end: "Apr 2028", dayRate: null, firmness: "firm", note: "931 days from Oct 1, 2025; end per FSR" },
+      { customer: "Petrobras", start: "Apr 2028", end: "Jul 2028", dayRate: null, firmness: "option", note: "95-day priced option; to Jul 2028 per FSR" },
       { customer: "Petrobras", start: "Jul 2028", end: "May 2031", dayRate: null, firmness: "option", note: "up to 1,026 days by mutual agreement only; end computed from 1,026 days" }
     ],
-    note: "Constellation-owned Samsung 90K drillship working for Petrobras at the Roncador field, Campos Basin, since Oct 1, 2025: 931 days firm, a 95-day priced option, then up to 1,026 more days by mutual agreement. The FSR's Jul 2028 expiry includes the unexercised priced option; the Apr 2028 firm end is computed (Constellation FSR, Aug 25, 2026). Day rate undisclosed."
+    note: "Constellation-owned Samsung 90K drillship working for Petrobras at the Roncador field, Campos Basin, since Oct 1, 2025: 931 days firm, a 95-day priced option, then up to 1,026 more days by mutual agreement. The Nov 18, 2026 FSR now states the Apr 2028 firm end, with Jul 2028 only if the priced option is used. Day rate undisclosed."
   },
   {
     id: "rig-115",
@@ -2984,13 +2994,13 @@ const RIG_DATA = [
     lng: -40.1,
     position: "area",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Petrobras", start: "Feb 2025", end: "Feb 2028", dayRate: null, firmness: "firm", note: "1,095 days from Feb 18, 2025; end computed from 1,095 days" },
       { customer: "Petrobras", start: "Feb 2028", end: "Dec 2030", dayRate: null, firmness: "firm", note: "1,048-day extension from Feb 18, 2028, announced Apr 1, 2026; end per FSR (computed from 1,048 days: about Jan 1, 2031)" }
     ],
-    note: "Constellation-owned DSS-38 DP semisubmersible working in Petrobras's rig pool (\"Pool\") offshore Brazil since Feb 18, 2025. A 1,048-day extension announced Apr 1, 2026 starts Feb 18, 2028 and runs to Dec 2030 (Constellation FSR, Aug 25, 2026). Plotted at a nominal Campos Basin point. Day rate undisclosed."
+    note: "Constellation-owned DSS-38 DP semisubmersible working in Petrobras's rig pool (\"Pool\") offshore Brazil since Feb 18, 2025. A 1,048-day extension announced Apr 1, 2026 starts Feb 18, 2028 and runs to Dec 2030 (Constellation FSR, Aug 25, 2026). Plotted at a nominal Campos Basin point. Day rate undisclosed. Contract unchanged in the Nov 18, 2026 FSR."
   },
   {
     id: "rig-116",
@@ -3010,13 +3020,13 @@ const RIG_DATA = [
     lng: -40.25,
     position: "area",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Petrobras", start: "Aug 2022", end: "Feb 2026", dayRate: null, firmness: "firm", note: "1,095 days from Aug 9, 2022, extended to Feb 23, 2026" },
       { customer: "Petrobras", start: "Feb 2026", end: "Dec 2028", dayRate: null, firmness: "firm", note: "1,042-day extension announced Apr 1, 2026; start estimated as direct continuation from Feb 23, 2026; end computed from 1,042 days, matches FSR" }
     ],
-    note: "Constellation-owned DSS-38 DP semisubmersible working in Petrobras's rig pool (\"Pool\") offshore Brazil since Aug 9, 2022. A 1,042-day extension announced Apr 1, 2026 runs to Dec 2028 (Constellation FSR, Aug 25, 2026). Plotted at a nominal Campos Basin point. Day rate undisclosed."
+    note: "Constellation-owned DSS-38 DP semisubmersible working in Petrobras's rig pool (\"Pool\") offshore Brazil since Aug 9, 2022. A 1,042-day extension announced Apr 1, 2026 runs to Dec 2028 (Constellation FSR, Aug 25, 2026). Plotted at a nominal Campos Basin point. Day rate undisclosed. Contract unchanged in the Nov 18, 2026 FSR."
   },
   {
     id: "rig-117",
@@ -3036,12 +3046,12 @@ const RIG_DATA = [
     lng: -41.1,
     position: "field",
     statusOverride: null,
-    source: "Constellation fleet summary report, Aug 25, 2026",
-    asOf: "2026-08-25",
+    source: "Constellation fleet summary report, Nov 18, 2026",
+    asOf: "2026-11-18",
     contracts: [
       { customer: "Brava Energia", start: "Jan 2026", end: "Apr 2027", dayRate: null, firmness: "firm", note: "450 days from Jan 26, 2026 (400 firm + 50 of 60 priced option days exercised); end computed from 450 days, matches FSR" }
     ],
-    note: "Constellation-owned Gusto TDS-2000 Plus DP semisubmersible working for Brava Energia at the Papa-Terra field, Campos Basin, since Jan 26, 2026, in direct continuation of its Petrobras contract. Firm term is 450 days (400 days plus 50 exercised days of a 60-day priced option) to Apr 2027 (Constellation FSR, Aug 25, 2026); whether the last 10 option days remain available is not stated. Day rate undisclosed."
+    note: "Constellation-owned Gusto TDS-2000 Plus DP semisubmersible working for Brava Energia at the Papa-Terra field, Campos Basin, since Jan 26, 2026, in direct continuation of its Petrobras contract. Firm term is 450 days (400 days plus 50 exercised days of a 60-day priced option) to Apr 2027 (Constellation FSR, Aug 25, 2026); whether the last 10 option days remain available is not stated. Day rate undisclosed. Contract unchanged in the Nov 18, 2026 FSR."
   },
   {
     id: "rig-118",
@@ -3061,15 +3071,15 @@ const RIG_DATA = [
     lng: -43.15,
     position: "area",
     statusOverride: null,
-    source: "Ventura Offshore release, Oct 7, 2026; presentation, Sep 16, 2026",
-    asOf: "2026-10-07",
+    source: "Ventura Offshore Q3 2026 report, Nov 27, 2026; release, Oct 7, 2026",
+    asOf: "2026-11-27",
     contracts: [
       { customer: "Petrobras", start: "2023", end: "Sep 2026", dayRate: null, firmness: "firm", note: "three-year contract plus 135-day extension (Apr 10, 2026); ended Sep 7, 2026; ANP interdiction Jan to Mar 3, 2025" },
       { customer: "Petrobras", start: "Jan 2027", end: "Q3 2029", dayRate: null, firmness: "firm", note: "Sépia-Atapu; 910 days (911 in Ventura Q2 2026 report), ~$363M incl. $26M mobilization; start estimated; Q3 2029 per Ventura (Jan 2027 + 910 days = about Jul 2029)" },
       { customer: "Petrobras", start: "Q3 2029", end: "Mid 2030", dayRate: null, firmness: "option", note: "305-day unilateral option; end computed from 305 days, estimated" },
       { customer: "Petrobras", start: "Mid 2030", end: "Q3 2033", dayRate: null, firmness: "option", note: "mutually agreed extension option to Q3 2033" }
     ],
-    note: "Ventura-owned DSME 10000 drillship (KBOS-equipped). Its Petrobras contract ended Sep 7, 2026 after a 135-day extension; the rig is now in Guanabara Bay, Rio de Janeiro, for class inspections, 5-year recertification, engine and thruster overhaul and contractual upgrades (Ventura Q2 2026 report; Sep 16, 2026 presentation). Next: Petrobras at Sépia-Atapu from Jan 2027, 910 days firm to Q3 2029, then a 305-day unilateral option and a mutual option to Q3 2033. Day rate undisclosed."
+    note: "Ventura-owned DSME 10000 drillship (KBOS-equipped). Its Petrobras contract ended Sep 7, 2026 after a 135-day extension; the rig is now in Guanabara Bay, Rio de Janeiro, for class inspections, 5-year recertification, engine and thruster overhaul and contractual upgrades (Ventura Q2 2026 report; Sep 16, 2026 presentation). Next: Petrobras at Sépia-Atapu from Jan 2027, 910 days firm to Q3 2029, then a 305-day unilateral option and a mutual option to Q3 2033. Day rate undisclosed. Still in contract preparation, with the new contract expected to start in Jan 2027 (Ventura Q3 2026 report, Nov 27, 2026)."
   },
   {
     id: "rig-119",
@@ -3089,13 +3099,13 @@ const RIG_DATA = [
     lng: -43.12,
     position: "area",
     statusOverride: null,
-    source: "Ventura Offshore release, Oct 7, 2026; presentation, Sep 16, 2026",
-    asOf: "2026-10-07",
+    source: "Ventura Offshore Q3 2026 report, Nov 27, 2026; release, Oct 7, 2026",
+    asOf: "2026-11-27",
     contracts: [
       { customer: "Petrobras", start: "2023", end: "Jul 2026", dayRate: null, firmness: "firm", note: "three-year contract; ended Jul 7, 2026" },
       { customer: "Petrobras", start: "Jan 2027", end: "Q1 2031", dayRate: null, firmness: "firm", note: "Búzios; 1,455-day extension, ~$466M; start estimated; Petrobras may terminate from day 910 (about mid-2029, computed); Q1 2031 per Ventura" }
     ],
-    note: "Ventura-owned GVA 7500 DP semisubmersible (KBOS-equipped). Its Petrobras contract ended Jul 7, 2026 and the rig is in Guanabara Bay, Rio de Janeiro, for its special periodic survey, engine and thruster overhaul, recertification and MPD installation (Ventura Q2 2026 report; Sep 16, 2026 presentation). Next: a 1,455-day Petrobras extension at Búzios from Jan 2027 to Q1 2031, which Petrobras can terminate from day 910. Day rate undisclosed."
+    note: "Ventura-owned GVA 7500 DP semisubmersible (KBOS-equipped). Its Petrobras contract ended Jul 7, 2026 and the rig is in Guanabara Bay, Rio de Janeiro, for its special periodic survey, engine and thruster overhaul, recertification and MPD installation (Ventura Q2 2026 report; Sep 16, 2026 presentation). Next: a 1,455-day Petrobras extension at Búzios from Jan 2027 to Q1 2031, which Petrobras can terminate from day 910. Day rate undisclosed. Still in contract preparation, with the extension expected to start in Jan 2027 (Ventura Q3 2026 report, Nov 27, 2026)."
   },
   {
     id: "rig-120",
@@ -3115,12 +3125,12 @@ const RIG_DATA = [
     lng: 117.75,
     position: "area",
     statusOverride: null,
-    source: "Ventura Offshore release, Sep 24, 2026; AIS, Nov 2026",
-    asOf: "2026-11-08",
+    source: "Ventura Offshore Q3 2026 report, Nov 27, 2026; release, Sep 24, 2026; AIS, Nov 2026",
+    asOf: "2026-11-27",
     contracts: [
       { customer: "Eni", start: "Aug 2024", end: "Dec 2026", dayRate: null, firmness: "firm", note: "Searah (Eni/PETRONAS JV) subsidiaries; 4 firm wells from Aug 17, 2024, all 4 option wells exercised, plus JKNE Upside-1 Dir well added Sep 24, 2026; end estimated (\"into December 2026\")" }
     ],
-    note: "Ventura-owned GVA 7500 DP semisubmersible drilling for Eni's Indonesian business (Searah, the Eni/PETRONAS joint venture) offshore East Kalimantan since Aug 17, 2024; all four option wells have been exercised. A Sep 24, 2026 amendment added the JKNE Upside-1 Dir well, expected to keep the rig working into Dec 2026, with no options left (Ventura release, Sep 24, 2026). Day rate undisclosed."
+    note: "Ventura-owned GVA 7500 DP semisubmersible drilling for Eni's Indonesian business (Searah, the Eni/PETRONAS joint venture) offshore East Kalimantan since Aug 17, 2024; all four option wells have been exercised. A Sep 24, 2026 amendment added the JKNE Upside-1 Dir well, expected to keep the rig working into Dec 2026, with no options left (Ventura release, Sep 24, 2026). Day rate undisclosed. The Q3 2026 report (Nov 27, 2026) repeats that the last well keeps it working into Dec 2026; no follow-on contract announced."
   },
   {
     id: "rig-121",
@@ -3140,14 +3150,14 @@ const RIG_DATA = [
     lng: -42.15,
     position: "field",
     statusOverride: null,
-    source: "Ventura Offshore presentation, Sep 16, 2026",
-    asOf: "2026-09-16",
+    source: "Ventura Offshore Q3 2026 report, Nov 27, 2026; presentation, Sep 16, 2026",
+    asOf: "2026-11-27",
     contracts: [
       { customer: "Petrobras", start: "Apr 2025", end: "Apr 2028", dayRate: null, firmness: "firm", note: "three-year firm term from Apr 18, 2025 (Ventura Q2 2025 report), so end estimated Apr 2028; reduced day rate from the Apr 2, 2026 extension deal applies until Q2 2028" },
       { customer: "Petrobras", start: "Apr 2028", end: "Apr 2029", dayRate: null, firmness: "firm", note: "365-day extension (Apr 2, 2026), \"until April 2029\" (Ventura presentation, Apr 15, 2026); original rate restored from Q2 2028" },
       { customer: "Petrobras", start: "Apr 2029", end: "Q2 2031", dayRate: null, firmness: "option", note: "up to two years by mutual agreement" }
     ],
-    note: "Samsung 96K drillship (ex-Pacific Zonda; hull built 2014, delivered 2024, like Tidal Action) owned by Eldorado Drilling (Eldorado release, Jun 26, 2026) and managed by Ventura. Working for Petrobras at Búzios since Apr 2025; a 365-day extension (Apr 2, 2026) takes it to Q2 2029 at a reduced rate until Q2 2028, plus up to two years by mutual agreement to Q2 2031 (Ventura presentation, Sep 16, 2026). Ventura earns management fees only; day rate undisclosed."
+    note: "Samsung 96K drillship (ex-Pacific Zonda; hull built 2014, delivered 2024, like Tidal Action) owned by Eldorado Drilling (Eldorado release, Jun 26, 2026) and managed by Ventura. Working for Petrobras at Búzios since Apr 2025; a 365-day extension (Apr 2, 2026) takes it to Q2 2029 at a reduced rate until Q2 2028, plus up to two years by mutual agreement to Q2 2031 (Ventura presentation, Sep 16, 2026). Ventura earns management fees only; day rate undisclosed. Contract unchanged in the Q3 2026 report (Nov 27, 2026)."
   },
   {
     id: "rig-122",
@@ -3302,19 +3312,19 @@ const RIG_DATA = [
     lng: -1.75,
     position: "field",
     statusOverride: null,
-    source: "Dolphin Drilling Q2 2026 report, Aug 19, 2026",
-    asOf: "2026-08-19",
+    source: "Dolphin Drilling Q3 2026 report, Nov 27, 2026",
+    asOf: "2026-11-27",
     contracts: [
       { customer: "Harbour Energy", start: "Jan 2024", end: "Aug 2030", dayRate: null, firmness: "firm", note: "original firm term to Feb 2028; new contract in direct continuation to Aug 30, 2030 (~$150M added, reduced day rate), May 11, 2026; rig shared with Ithaca Energy" },
       { customer: "Harbour Energy", start: "Aug 2030", end: "2035", dayRate: null, firmness: "option", note: "2-year or 5-year option at fixed day rates, subject to an SPS contribution" }
     ],
-    note: "Aker H-4.2 moored semi (Dolphin calls it 4th generation, so outside the tracker's 6G-8G classes), owned and operated by Dolphin since Jan 2024. Working for Harbour Energy in the UK North Sea, firm to Aug 30, 2030 (about $247M firm backlog at Jun 30, 2026), with a 2- or 5-year option; Harbour shares the rig with Ithaca Energy, which used it for a three-month re-drill of well B15 at Captain (plotted there; Ithaca, Aug 19, 2026); day rate undisclosed."
+    note: "Aker H-4.2 moored semi (Dolphin calls it 4th generation, so outside the tracker's 6G-8G classes), owned and operated by Dolphin since Jan 2024. Working for Harbour Energy in the UK North Sea, firm to Aug 30, 2030 (about $247M firm backlog at Jun 30, 2026), with a 2- or 5-year option; Harbour shares the rig with Ithaca Energy, which used it for a three-month re-drill of well B15 at Captain (plotted there; Ithaca, Aug 19, 2026); day rate undisclosed. The Q3 2026 report says \"firm to September 2030\", which is kept here as the exact Aug 30, 2030 date given earlier, and shows the rig sublet to Ithaca."
   },
   {
     id: "rig-128",
     name: "Blackford Dolphin",
     contractor: "Dolphin Drilling",
-    owner: null,
+    owner: "SPM Energy Shipping",
     type: "Semisubmersible",
     generation: null,
     jackupClass: null,
@@ -3328,12 +3338,12 @@ const RIG_DATA = [
     lng: 92.95,
     position: "area",
     statusOverride: null,
-    source: "Dolphin Drilling release (sale to SPM), Oct 26, 2026",
-    asOf: "2026-10-26",
+    source: "Dolphin Drilling Q3 2026 report, Nov 27, 2026; release, Nov 20, 2026",
+    asOf: "2026-11-27",
     contracts: [
-      { customer: "Oil India", start: "Nov 2024", end: "Oct 2026", dayRate: null, firmness: "firm", note: "three-well Andaman exploration campaign plus tests and abandonment; extended several times, latest to Oct 15, 2026; completion not separately confirmed" }
+      { customer: "Oil India", start: "Nov 2024", end: "Sep 2026", dayRate: null, firmness: "firm", note: "three-well Andaman exploration campaign plus tests and abandonment; extended several times, latest to Oct 15, 2026; ended Sep 21, 2026 (Dolphin Q3 2026 report)" }
     ],
-    note: "Enhanced Aker H-3 moored semi built 1974 and upgraded in 2008 (Dolphin calls it 5th generation, so outside the tracker's 6G-8G classes). Worked for Oil India in the Andaman Sea on a three-well exploration campaign, extended to Oct 15, 2026 (Aug 20, 2026 release). On Oct 26, 2026 Dolphin agreed to sell the rig to SPM Energy Shipping FZCO for up to $25M ($10M on delivery, $15M on SPM's first payment under a future drilling contract), with closing expected around Nov 5, 2026 in Singapore, avoiding its class renewal survey; an MoU (subject to definitive documents) would have Dolphin manage future contracts for it, with SPM marketing it in India. No follow-on contract announced; whether the sale has closed is unconfirmed. Plotted at its last Andaman location; day rate undisclosed."
+    note: "Enhanced Aker H-3 moored semi built 1974 and upgraded in 2008 (Dolphin calls it 5th generation, so outside the tracker's 6G-8G classes). Worked for Oil India in the Andaman Sea on a three-well exploration campaign, extended to Oct 15, 2026 (Aug 20, 2026 release), but the contract ended on Sep 21, 2026 (Dolphin Q3 2026 report). On Oct 26, 2026 Dolphin agreed to sell the rig to SPM Energy Shipping FZCO for up to $25M ($10M on delivery, $15M on SPM's first payment under a future drilling contract), avoiding its class renewal survey. The sale closed on Nov 20, 2026 to Voyage Shipping Inc., a guaranteed nominee of SPM; a joint venture agreed the same day is to seek drilling contracts in India, and Dolphin would manage the rig if it wins one. No follow-on contract announced. Plotted at its last Andaman location; day rate undisclosed."
   },
   {
     id: "rig-129",
@@ -3353,15 +3363,15 @@ const RIG_DATA = [
     lng: -15.62,
     position: "area",
     statusOverride: null,
-    source: "Dolphin Drilling Pareto conference presentation, Sep 16, 2026",
-    asOf: "2026-09-16",
+    source: "Dolphin Drilling Q3 2026 report, Nov 27, 2026; Pareto conference presentation, Sep 16, 2026",
+    asOf: "2026-11-27",
     contracts: [
-      { customer: "Repsol", start: "Nov 2026", end: "Jun 2027", dayRate: null, firmness: "firm", note: "7 firm wells, minimum 220 days, well P&A offshore Spain (~$60M); end estimated" },
-      { customer: "Repsol", start: "Jun 2027", end: null, dayRate: null, firmness: "option", note: "3 additional wells; dates estimated" },
-      { customer: null, start: "Q3 2027", end: "Oct 2031", dayRate: null, firmness: "firm", note: "undisclosed UK operator, ~$239M; start 2H 2027 (estimated); firm to the Oct 2031 SPS expiry (Q2 slides say Nov 2031)" },
-      { customer: null, start: "Oct 2031", end: "2036", dayRate: null, firmness: "option", note: "up to 5 years with an SPS contribution, ~$287M estimated" }
+      { customer: "Repsol", start: "Dec 2026", end: "Jul 2027", dayRate: null, firmness: "firm", note: "7 firm wells, minimum 220 days, well P&A offshore Spain (~$60M); starts after leaving the yard in early Dec 2026; end estimated" },
+      { customer: "Repsol", start: "Jul 2027", end: null, dayRate: null, firmness: "option", note: "3 additional wells; dates estimated" },
+      { customer: null, start: "Q3 2027", end: "Nov 2031", dayRate: null, firmness: "firm", note: "undisclosed UK operator, ~$239M; start 2H 2027 (estimated); firm to Nov 2031 (Q3 2026 report; a Sep 2026 presentation said the Oct 2031 SPS expiry)" },
+      { customer: null, start: "Nov 2031", end: "2036", dayRate: null, firmness: "option", note: "up to 5 years with an SPS contribution, ~$287M estimated" }
     ],
-    note: "Enhanced Aker H-3 moored semi built 1977 with new topsides and hull upgrades in 1999 (Dolphin: 2nd/5th generation, outside the tracker's 6G-8G classes). Laid up at Las Palmas finishing its special periodic survey, due on contract from Nov 2026 (Sep 16, 2026): Repsol well P&A offshore Spain first, then an undisclosed UK operator from 2H 2027 to Oct 2031 with up to 5 years of options. Plotted near Las Palmas; day rates undisclosed."
+    note: "Enhanced Aker H-3 moored semi built 1977 with new topsides and hull upgrades in 1999 (Dolphin: 2nd/5th generation, outside the tracker's 6G-8G classes). Finishing its special periodic survey at Las Palmas, due to leave the yard in early Dec 2026 and start after the transit (Q3 2026 report, Nov 27, 2026): Repsol well P&A offshore Spain first, then an undisclosed UK operator from 2H 2027 to Nov 2031 with up to 5 years of options. Plotted near Las Palmas; day rates undisclosed."
   },
   {
     id: "rig-130",
