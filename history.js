@@ -13,13 +13,12 @@ const FAMILY_COLORS = {
   'Transocean': '--contractor-transocean',
   'Seadrill': '--contractor-seadrill',
   'Noble Corporation': '--contractor-noble',
-  'Valaris': '--contractor-valaris',
   'Odfjell Drilling': '--contractor-odfjell',
   'Borr Drilling': '--contractor-borr',
   'Stena Drilling': '--contractor-stena',
   'Constellation': '--contractor-constellation'
 };
-const FAMILY_ORDER = ['Transocean', 'Valaris', 'Noble Corporation', 'Seadrill', 'Borr Drilling', 'Odfjell Drilling',
+const FAMILY_ORDER = ['Transocean', 'Noble Corporation', 'Seadrill', 'Borr Drilling', 'Odfjell Drilling',
   'Stena Drilling', 'Constellation', 'Saipem', 'COSL', 'Foresea', 'Ventura Offshore', 'Sonadrill', 'Dolphin Drilling',
   'Vantage Drilling', 'Etesco'];
 const GONE_FAMILY = '_gone';
@@ -393,7 +392,7 @@ function readHash() {
   if (p.get('era') && ERAS.some(e => e.id === p.get('era'))) state.era = p.get('era');
   if (p.get('q')) state.q = p.get('q');
   if (p.get('family')) {
-    const want = p.get('family').split(',');
+    const want = p.get('family').split(',').map(f => f === 'Valaris' ? 'Transocean' : f); // older links: part of Transocean since Dec 1, 2026
     const keep = MODEL.families.filter(f => want.includes(f.key)).map(f => f.key);
     if (keep.length) state.families = new Set(keep);
   }

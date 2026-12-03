@@ -12,7 +12,6 @@ const CONTRACTOR_COLORS = {
   'Transocean':        'var(--contractor-transocean)',
   'Seadrill':          'var(--contractor-seadrill)',
   'Noble Corporation': 'var(--contractor-noble)',
-  'Valaris':           'var(--contractor-valaris)',
   'Odfjell Drilling':  'var(--contractor-odfjell)',
   'Borr Drilling':     'var(--contractor-borr)',
   'Stena Drilling':    'var(--contractor-stena)',
@@ -1275,8 +1274,8 @@ function writeHash() {
   if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
 }
 
-/* Names changed since older links were shared */
-const RENAMED = { 'Gulf of Mexico': 'Gulf of America' };
+/* Names changed since older links were shared (Transocean bought Valaris on Dec 1, 2026) */
+const RENAMED = { 'Gulf of Mexico': 'Gulf of America', 'Valaris': 'Transocean' };
 
 function readHash() {
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
