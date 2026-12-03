@@ -7,11 +7,12 @@ const CHANGES = {
   "compared": "contracts",
   "rigs": {
     "rig-031": {"group":"other","lines":[{"kind":"other","text":"Started work for LLOG"}]},
-    "rig-043": {"group":"other","lines":[{"kind":"other","text":"Started work for TotalEnergies"}]},
+    "rig-043": {"group":"other","lines":[{"kind":"other","text":"Now in Nigeria (was United States)"},{"kind":"other","text":"Started work for TotalEnergies"}]},
     "rig-048": {"group":"more","lines":[{"kind":"more","text":"Booked to: Q3 2031 (was Nov 2026)"},{"kind":"other","text":"Now committed (was working)"}]},
     "rig-049": {"group":"more","lines":[{"kind":"more","text":"New contract: Eni, Sep 2027 – Jun 2028 (option)"}]},
     "rig-056": {"group":"other","lines":[{"kind":"other","text":"Started work for bp"}]},
     "rig-057": {"group":"other","lines":[{"kind":"other","text":"Now committed (was working)"}]},
+    "rig-061": {"group":"more","lines":[{"kind":"more","text":"Booked to: Feb 2028 (was End 2027)"},{"kind":"more","text":"Adura contract extended to Feb 2028 (was End 2027)"},{"kind":"more","text":"Adura contract extended to Q1 2031 (was 2030)"}]},
     "rig-063": {"group":"less","lines":[{"kind":"less","text":"Booked to: Early 2028 (was no published end)"},{"kind":"less","text":"Eni contract now ends Early 2028 (was undisclosed)"}]},
     "rig-065": {"group":"less","lines":[{"kind":"less","text":"Booked to: Early 2028 (was no published end)"},{"kind":"less","text":"Eni contract now ends Nov 2026 (was undisclosed)"},{"kind":"more","text":"New contract: Burullus, Q1 2027 – Mid 2027"},{"kind":"more","text":"New contract: TotalEnergies, Mid 2027 – Early 2028"},{"kind":"more","text":"New contract: TotalEnergies, Early 2028 – end undisclosed (option)"}]},
     "rig-073": {"group":"more","lines":[{"kind":"more","text":"an undisclosed customer contract extended to Feb 2027 (was Dec 2026)"},{"kind":"more","text":"New contract: an undisclosed customer, Feb 2027 – Apr 2027 (option)"},{"kind":"more","text":"New contract: Cantium, Jul 2027 – Jul 2029 (option)"}]},
@@ -20,9 +21,12 @@ const CHANGES = {
     "rig-076": {"group":"more","lines":[{"kind":"more","text":"Booked to: Mar 2027 (was Feb 2027)"},{"kind":"more","text":"HLHV JOC contract extended to Nov 2026 (was Oct 2026)"},{"kind":"more","text":"PVEP contract extended to Mar 2027 (was Feb 2027)"}]},
     "rig-078": {"group":"less","lines":[{"kind":"less","text":"PVEP contract now ends Aug 2027 (was undisclosed)"}]},
     "rig-079": {"group":"more","lines":[{"kind":"more","text":"New contract: PEMEX, Apr 2028 – Apr 2030 (option)"}]},
+    "rig-080": {"group":"other","lines":[{"kind":"other","text":"Now in Spain (Canary Islands)"}]},
+    "rig-081": {"group":"other","lines":[{"kind":"other","text":"Now in Namibia"}]},
     "rig-085": {"group":"other","lines":[{"kind":"other","text":"Started work for PETRONAS"}]},
     "rig-093": {"group":"more","lines":[{"kind":"more","text":"Booked to: Q4 2027 (was Nov 2026)"},{"kind":"other","text":"Now committed (was working)"}]},
     "rig-107": {"group":"less","lines":[{"kind":"less","text":"Booked to: Oct 2027 (was no published end)"},{"kind":"less","text":"Eni contract now ends Oct 2027 (was undisclosed)"},{"kind":"more","text":"New contract: Eni, Oct 2027 – End 2027 (option)"}]},
+    "rig-125": {"group":"other","lines":[{"kind":"other","text":"Now committed (was working)"}]},
     "rig-128": {"group":"less","lines":[{"kind":"less","text":"Oil India contract now ends Sep 2026 (was Oct 2026)"}]},
     "rig-129": {"group":"more","lines":[{"kind":"more","text":"Booked to: Nov 2031 (was Oct 2031)"},{"kind":"more","text":"Repsol contract extended to Jul 2027 (was Jun 2027)"},{"kind":"more","text":"an undisclosed customer contract extended to Nov 2031 (was Oct 2031)"}]}
   }

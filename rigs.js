@@ -136,7 +136,7 @@ const RIG_DATA = [
     contracts: [
       { customer: "Shell", start: "Oct 2017", end: "Oct 2027", dayRate: 499000, firmness: "firm" }
     ],
-    note: "Long-term Shell USGOM contract firm to Oct 2027 at $499k/day (Nov 2, 2026 FSR)."
+    note: "Long-term Shell USGOM contract firm to Oct 2027 at $499k/day (Nov 2, 2026 FSR). Drilling Contractor (trade press, Nov 13, 2026) says it will drill the Trailblazer exploration well for Shell and Kosmos in the first half of 2027."
   },
   {
     id: "rig-006",
@@ -583,16 +583,16 @@ const RIG_DATA = [
     lng: 142.85,
     position: "field",
     statusOverride: null,
-    source: "Transocean fleet status report, Nov 2, 2026; Amplitude Energy ASX releases, Aug 24 and Sep 29, 2026",
-    asOf: "2026-11-02",
+    source: "Transocean fleet status report, Nov 2, 2026; Amplitude Energy releases, Aug 24, Sep 29 and Nov 19, 2026",
+    asOf: "2026-11-19",
     contracts: [
       { customer: null, start: "Apr 2026", end: "Aug 2026", dayRate: 485000, firmness: "firm" },
       { customer: "Amplitude Energy", start: "Aug 2026", end: "Nov 2026", dayRate: 540000, firmness: "firm", note: "Otway campaign (Amplitude operator, O.G. Energy partner): Juliet-1 spud Aug 22, 2026, then Annie-2 from late Sep; FSR lists the operator as not disclosed; end Nov 2026 per the Nov 2, 2026 FSR (was Oct)" },
-      { customer: "Amplitude Energy", start: "Nov 2026", end: "Jan 2027", dayRate: 485000, firmness: "firm", note: "optional well exercised, ~50 days (Nov 2, 2026 FSR, operator not disclosed); taken to be the Nestor well the JV sanctioned on Sep 29, 2026; was a priced option from Oct 2026" },
+      { customer: "Amplitude Energy", start: "Nov 2026", end: "Jan 2027", dayRate: 485000, firmness: "firm", note: "optional well exercised, ~50 days (Nov 2, 2026 FSR, operator not disclosed); matches Nestor-1, spudded Nov 18, 2026 (Amplitude); was a priced option from Oct 2026" },
       { customer: "Santos", start: "Apr 2027", end: "Jun 2027", dayRate: 395000, firmness: "firm", note: "two wells" },
       { customer: "Santos", start: "Jun 2027", end: "Oct 2027", dayRate: null, firmness: "option", note: "five one-well priced options" }
     ],
-    note: "Otway Basin, offshore Victoria. Nov 2, 2026 FSR: $540k/day firm Aug-Nov 2026, then the client exercised one optional well (~50 days), shown as firm Nov 2026-Jan 2027 at $485k/day (operator not disclosed). Amplitude Energy (operator, with O.G. Energy) spudded Juliet-1 on Aug 22, 2026, moved the rig to the Annie-2 development well in late Sep, and sanctioned the optional Nestor well to follow it (Amplitude, Sep 29, 2026). Then a two-well Santos contract, Apr-Jun 2027 at $395k/day, with five one-well priced options to Oct 2027."
+    note: "Otway Basin, offshore Victoria. Nov 2, 2026 FSR: $540k/day firm Aug-Nov 2026, then the client exercised one optional well (~50 days), shown as firm Nov 2026-Jan 2027 at $485k/day (operator not disclosed). Amplitude Energy (operator, with O.G. Energy) spudded Juliet-1 on Aug 22, 2026, moved the rig to the Annie-2 development well in late Sep, and sanctioned the optional Nestor well to follow it (Amplitude, Sep 29, 2026); Nestor-1 spudded on Nov 18, about 20 days to drill (Amplitude, Nov 19, 2026). Then a two-well Santos contract, Apr-Jun 2027 at $395k/day, with five one-well priced options to Oct 2027."
   },
   {
     id: "rig-023",
@@ -925,12 +925,12 @@ const RIG_DATA = [
     lng: 11.8,
     position: "area",
     statusOverride: null,
-    source: "Seadrill fleet status report, Nov 3, 2026; Q3 2026 call",
-    asOf: "2026-11-03",
+    source: "Seadrill fleet status report, Nov 3, 2026; Q3 2026 call; ANPG and Sonangol announcement (First Break), Nov 23, 2026",
+    asOf: "2026-11-23",
     contracts: [
       { customer: "Sonangol E&P", start: "Feb 2026", end: "Jan 2027", dayRate: null, firmness: "firm", note: "well-based campaign; end moved from Nov 2026 to Jan 2027 in the Nov 3, 2026 FSR" }
     ],
-    note: "Sonangol E&P well-based Angola campaign, Feb 2026 to Jan 2027 (Nov 3, 2026 FSR; the Aug 10, 2026 FSR said Nov 2026). Seadrill-owned and bareboat-chartered into Sonadrill; Seadrill earns a management fee, not a day rate. On the Q3 2026 call management said no follow-on is yet secured and the rig is being marketed in Angola, wider West Africa and Asia."
+    note: "Sonangol E&P well-based Angola campaign, Feb 2026 to Jan 2027 (Nov 3, 2026 FSR; the Aug 10, 2026 FSR said Nov 2026). Seadrill-owned and bareboat-chartered into Sonadrill; Seadrill earns a management fee, not a day rate. On the Q3 2026 call management said no follow-on is yet secured and the rig is being marketed in Angola, wider West Africa and Asia. ANPG and Sonangol E&P announced oil at the Burututu-1 well in Block 5/06, Kwanza Basin (First Break, Nov 23, 2026); Drilling Contractor (trade press, Nov 18) names this rig. Its next well is unconfirmed, so its plotted position is unchanged."
   },
   {
     id: "rig-036",
@@ -1124,20 +1124,20 @@ const RIG_DATA = [
     waterDepth_ft: 12000,
     hookload_tons: 1250,
     buildYear: 2014,
-    region: "Gulf of America",
-    country: "United States",
-    lat: 27.2,
-    lng: -89.3,
+    region: "West Africa",
+    country: "Nigeria",
+    lat: 3.1,
+    lng: 6.8,
     position: "area",
     statusOverride: null,
-    source: "Noble fleet status report, Oct 26, 2026; Apr 26, 2026 (Beacon)",
-    asOf: "2026-10-26",
+    source: "Noble fleet status report, Oct 26, 2026; Meren Q3 release, Nov 10, 2026 (rig at Akpo); OE Digital, Nov 17, 2026 (spud)",
+    asOf: "2026-11-17",
     contracts: [
       { customer: "Beacon Offshore", start: "Mar 2026", end: "Jul 2026", dayRate: null, firmness: "firm", note: "US Gulf workover: one firm well plus one exercised option well" },
       { customer: "TotalEnergies", start: "Nov 2026", end: "Apr 2027", dayRate: null, firmness: "firm", note: "Nigeria, four wells (~150 days)" },
       { customer: "TotalEnergies", start: "Apr 2027", end: "Q4 2027", dayRate: null, firmness: "option", note: "six priced option wells; end estimated from the FSR timeline chart" }
     ],
-    note: "Beacon Offshore Energy US Gulf workover program: one firm well plus one exercised option well, Mar to Jul 2026 (Apr 26, 2026 FSR); the Jul 27, 2026 FSR listed the rig as available in the US Gulf. Next: a four-well TotalEnergies contract in Nigeria from Nov 2026 to Apr 2027 (~150 days), plus six priced option wells (Oct 26, 2026 FSR; option end estimated from its timeline as Q4 2027). Day rate undisclosed."
+    note: "Beacon Offshore Energy US Gulf workover program: one firm well plus one exercised option well, Mar to Jul 2026 (Apr 26, 2026 FSR); the Jul 27, 2026 FSR listed the rig as available in the US Gulf. Now on a four-well TotalEnergies contract in Nigeria from Nov 2026 to Apr 2027 (~150 days), plus six priced option wells (Oct 26, 2026 FSR; option end estimated from its timeline as Q4 2027). It spudded the Akpo Far East B exploration well, about 5 km from Akpo field infrastructure, by Nov 17, 2026 (OE Digital, trade press quoting partner Meren; Meren said on Nov 10 that the rig had arrived at Akpo). Plotted at Akpo (approximate). Day rate undisclosed."
   },
   {
     id: "rig-044",
@@ -1260,14 +1260,14 @@ const RIG_DATA = [
     lng: -1.5,
     position: "area",
     statusOverride: null,
-    source: "Noble fleet status report, Oct 26, 2026",
-    asOf: "2026-10-26",
+    source: "Noble fleet status report, Oct 26, 2026; GNPC release, Nov 10, 2026",
+    asOf: "2026-11-10",
     contracts: [
       { customer: "Tullow", start: "Nov 2025", end: "Sep 2026", dayRate: null, firmness: "firm", note: "Ghana, Jubilee; $171M for ~360 days across two phases, plus one priced option well" },
       { customer: "Planet One", start: "Oct 2026", end: "Nov 2026", dayRate: 430000, firmness: "firm", note: "Ghana, one well (~45 days), two unpriced option wells" },
       { customer: "Shell", start: "Q4 2027", end: "Q3 2031", dayRate: null, firmness: "firm", note: "US Gulf, four years, ~$606M base plus up to 20% performance pay; four 1-year options at mutually agreed rates" }
     ],
-    note: "Tullow's Ghana Jubilee campaign ran to Sep 2026. The Planet One Ghana well was brought forward to Oct to Nov 2026 ($430k/day, plus two unpriced option wells). The Amni Ghana exploration well (Feb to Mar 2027, $450k/day) shown in the Jul 27, 2026 FSR no longer appears in the Oct 26, 2026 FSR, with no reason given. Then a four-year Shell US Gulf contract from Q4 2027 to Q3 2031 (~$606M base plus up to 20% performance pay, four one-year options at mutually agreed rates)."
+    note: "Tullow's Ghana Jubilee campaign ran to Sep 2026. The Planet One Ghana well was brought forward to Oct to Nov 2026 ($430k/day, plus two unpriced option wells); GNPC announced on Nov 10, 2026 that the Planet One well, Nya Gyidie-1X, found hydrocarbons. The Amni Ghana exploration well (Feb to Mar 2027, $450k/day) shown in the Jul 27, 2026 FSR no longer appears in the Oct 26, 2026 FSR, with no reason given. Then a four-year Shell US Gulf contract from Q4 2027 to Q3 2031 (~$606M base plus up to 20% performance pay, four one-year options at mutually agreed rates)."
   },
   {
     id: "rig-049",
@@ -1389,16 +1389,16 @@ const RIG_DATA = [
     buildYear: 2015,
     region: "West Africa",
     country: "Angola",
-    lat: -8,
-    lng: 12.8,
+    lat: -6.6,
+    lng: 10.95,
     position: "area",
     statusOverride: null,
-    source: "Valaris fleet status report, Nov 2, 2026",
-    asOf: "2026-11-02",
+    source: "Valaris fleet status report, Nov 2, 2026; ANPG announcement (Oilfield Africa Review), Nov 24, 2026",
+    asOf: "2026-11-24",
     contracts: [
       { customer: "ExxonMobil", start: "Jul 2026", end: "Jul 2028", dayRate: null, firmness: "firm", note: "two 6-month options" }
     ],
-    note: "ExxonMobil (Esso Exploration Angola); two-year extension Jul 2026 to Jul 2028 in direct continuation, with MPD services and two 6-month options. The day rate is described only as in line with recent market rates in the region; Valaris's Q3 2026 results say the new contract started in the third quarter at a higher day rate. About 15 days out of service for maintenance now expected in Q3 2027 (was Q2 2027). On continuous ExxonMobil Angola hire since Jul 2022 (Nov 2, 2026 FSR)."
+    note: "ExxonMobil (Esso Exploration Angola); two-year extension Jul 2026 to Jul 2028 in direct continuation, with MPD services and two 6-month options. The day rate is described only as in line with recent market rates in the region; Valaris's Q3 2026 results say the new contract started in the third quarter at a higher day rate. About 15 days out of service for maintenance now expected in Q3 2027 (was Q2 2027). On continuous ExxonMobil Angola hire since Jul 2022 (Nov 2, 2026 FSR). ANPG announced a discovery at its Tchihumba West-01ST1 well in Block 15, about 350 km northwest of Luanda (Oilfield Africa Review, Nov 24, 2026). Plotted there (approximate)."
   },
   {
     id: "rig-054",
@@ -1598,14 +1598,14 @@ const RIG_DATA = [
     lng: -3.8,
     position: "area",
     statusOverride: null,
-    source: "Odfjell Drilling Q3 2026 report, Nov 3, 2026; Equinor option exercise, Oct 16, 2026",
-    asOf: "2026-11-03",
+    source: "Odfjell Drilling release, Nov 30, 2026; Q3 2026 report, Nov 3, 2026",
+    asOf: "2026-11-30",
     contracts: [
       { customer: "Adura", start: "2022", end: "Q3 2027", dayRate: null, firmness: "firm" },
-      { customer: "Adura", start: "Q4 2027", end: "End 2027", dayRate: null, firmness: "firm", note: "two priced one-well options exercised by Equinor Oct 16, 2026, in direct continuation at the original contract pricing; firm to late Q4 2027; start estimated" },
-      { customer: "Adura", start: "2028", end: "2030", dayRate: null, firmness: "option", note: "two further priced one-well options, then unpriced optional periods into 2030; dates estimated" }
+      { customer: "Adura", start: "Q4 2027", end: "Feb 2028", dayRate: null, firmness: "firm", note: "two priced one-well options exercised by Equinor Oct 16, 2026, in direct continuation at the original contract pricing; a third exercised Nov 30, 2026; firm to mid Q1 2028 (Odfjell, Nov 30, 2026), entered as Feb; start estimated" },
+      { customer: "Adura", start: "Mar 2028", end: "Q1 2031", dayRate: null, firmness: "option", note: "one further priced well, then unpriced options to Q1 2031 (Odfjell, Nov 30, 2026); start estimated" }
     ],
-    note: "Owned (not managed) rig working the Rosebank development west of Shetland for Adura (contract signed with Equinor). Off hire from Apr 18, 2026 after its BOP dropped to the seabed; back on rate Aug 2, 2026 after 106 days (55.8% financial utilization in Q3 2026), with insurance covering the claim. On Oct 16, 2026 Equinor exercised priced options for two more wells at the original contract pricing, extending firm work to late Q4 2027; Equinor keeps priced options for two further wells, followed by unpriced options into 2030 (Odfjell Q3 2026 report and presentation, Nov 3, 2026). It remains the first Odfjell owned unit to come free. Day rate undisclosed."
+    note: "Owned (not managed) rig working the Rosebank development west of Shetland for Adura (contract signed with Equinor). Off hire from Apr 18, 2026 after its BOP dropped to the seabed; back on rate Aug 2, 2026 after 106 days (55.8% financial utilization in Q3 2026), with insurance covering the claim. On Oct 16, 2026 Equinor exercised priced options for two more wells at the original contract pricing, extending firm work to late Q4 2027. On Nov 30, 2026 it exercised one more, extending firm work to mid Q1 2028; it keeps one further priced well, followed by unpriced options to Q1 2031 (Odfjell release, Nov 30, 2026). It remains the first Odfjell owned unit to come free. Day rate undisclosed."
   },
   {
     id: "rig-062",
@@ -1837,16 +1837,16 @@ const RIG_DATA = [
     buildYear: 2012,
     region: "North Sea",
     country: "Norway",
-    lat: 58.507,
-    lng: 2.273,
+    lat: 61.1,
+    lng: 2.2,
     position: "area",
     statusOverride: null,
-    source: "Havtil consent (Equinor, 16/4-14 Pedalo North), Nov 2, 2026",
-    asOf: "2026-11-02",
+    source: "Sodir (34/10-56 S Rav discovery), Dec 2, 2026; Havtil consent (16/4-14), Nov 2, 2026",
+    asOf: "2026-12-02",
     contracts: [
       { customer: "Equinor", start: "Q2 2025", end: "Q2 2027", dayRate: null, firmness: "firm", note: "up to 3 years of options" }
     ],
-    note: "On a 2-year firm Equinor NCS contract (Q2 2025-Q2 2027) with up to 3 years of options. 2026 Sodir permits name it for wildcats 34/10-56 S, 16/4-14 and 25/9-5 S (Grane prospect); Havtil consented to 25/9-5 S on Sep 24, 2026 (drilling expected Nov 2026) and to 16/4-14 (Pedalo North, PL1174S, 93 m water depth) on Nov 2, 2026. Plotted at Pedalo North; which of the two wells it is drilling now is unconfirmed. Day rate undisclosed."
+    note: "On a 2-year firm Equinor NCS contract (Q2 2025-Q2 2027) with up to 3 years of options. 2026 Sodir permits name it for wildcats 34/10-56 S, 16/4-14 and 25/9-5 S (Grane prospect); Havtil consented to 25/9-5 S on Sep 24, 2026 (drilling expected Nov 2026) and to 16/4-14 (Pedalo North, PL1174S, 93 m water depth) on Nov 2, 2026. Sodir reported on Dec 2, 2026 that its 34/10-56 S (Rav) well found gas and condensate and is being plugged. Sodir has also permitted Equinor wildcat 31/4-13 S, which Drilling Contractor (trade press, Dec 1) says it will drill from Jan 2027. Plotted at Rav, near Valemon (approximate). Day rate undisclosed."
   },
   {
     id: "rig-071",
@@ -2097,19 +2097,19 @@ const RIG_DATA = [
     waterDepth_ft: 12000,
     hookload_tons: 1400,
     buildYear: 2024,
-    region: "Gulf of America",
-    country: null,
-    lat: 27,
-    lng: -91.5,
-    position: "area",
+    region: "West Africa",
+    country: "Spain (Canary Islands)",
+    lat: 28.14,
+    lng: -15.41,
+    position: "ais",
     statusOverride: null,
-    source: "Stena Drilling fleet schedule, Oct 27, 2026; Stena AB Restricted Group reports 2023 and 2024; AIS (Maritime Optima), Nov 8, 2026",
-    asOf: "2026-11-08",
+    source: "Stena Drilling fleet schedule, Oct 27, 2026; Stena AB Restricted Group reports 2023 and 2024; AIS (MarineTraffic), arrived Las Palmas Nov 14, 2026",
+    asOf: "2026-11-14",
     contracts: [
       { customer: "Shell", start: "Q2 2024", end: "Q2 2031", dayRate: null, firmness: "firm", note: "five-year primary term extended to seven years in Oct 2024 (Stena AB 2024 report); end estimated from the Apr 2024 start" },
       { customer: "Shell", start: "Q2 2031", end: null, dayRate: null, firmness: "option", note: "options for further extension; the Stena AB 2023 report described a 10-year contract that Shell may terminate in the latter five years" }
     ],
-    note: "Ultra-deepwater DP3 drillship, delivered by Samsung Heavy Industries in Jan 2024 (Stena AB Q1 2024 report). Began a Shell Offshore US Gulf contract in Apr 2024; in Oct 2024 the term was extended from five to seven years (to about Q2 2031, estimated), with options for further extension (Stena AB 2024 report). It is being fitted with a 20,000-psi BOP and other equipment from 2026 for Shell's Sparta completions (Stena release, Mar 27, 2024). AIS shows it left Garden Banks 959 on Oct 23, 2026 and heading for Las Palmas, where Stena has said the 20K BOP stack was delivered for installation (LinkedIn, via search; not confirmed by a Stena document). Stena's Oct 27, 2026 fleet schedule shows it contracted through Mar 2028, where the chart ends. Plotted in the US Gulf; current position mid-Atlantic. Day rate undisclosed."
+    note: "Ultra-deepwater DP3 drillship, delivered by Samsung Heavy Industries in Jan 2024 (Stena AB Q1 2024 report). Began a Shell Offshore US Gulf contract in Apr 2024; in Oct 2024 the term was extended from five to seven years (to about Q2 2031, estimated), with options for further extension (Stena AB 2024 report). It is being fitted with a 20,000-psi BOP and other equipment from 2026 for Shell's Sparta completions (Stena release, Mar 27, 2024). AIS shows it left Garden Banks 959 on Oct 23, 2026 and arrived at Las Palmas on Nov 14, where Stena has said the 20K BOP stack was delivered for installation (LinkedIn, via search; not confirmed by a Stena document). Stena's Oct 27, 2026 fleet schedule shows it contracted through Mar 2028, where the chart ends. Plotted at Las Palmas (port position); it remains on contract to Shell in Stena's schedule. Day rate undisclosed."
   },
   {
     id: "rig-081",
@@ -2124,18 +2124,18 @@ const RIG_DATA = [
     hookload_tons: 1000,
     buildYear: 2009,
     region: "West Africa",
-    country: null,
-    lat: -22.5,
-    lng: 12.8,
+    country: "Namibia",
+    lat: -28.8,
+    lng: 13.6,
     position: "area",
     statusOverride: null,
-    source: "Stena Drilling fleet schedule, Oct 27, 2026; Stena AB Q2 2026 interim report, Aug 27, 2026; AIS, Nov 8, 2026",
-    asOf: "2026-11-08",
+    source: "Stena Drilling fleet schedule, Oct 27, 2026; Stena AB Q2 2026 interim report, Aug 27, 2026; Custos Energy release, Dec 1, 2026",
+    asOf: "2026-12-01",
     contracts: [
       { customer: "Chevron", start: "May 2026", end: "Oct 2026", dayRate: null, firmness: "firm", note: "Egypt, one well (Nargis-2 appraisal); end estimated from AIS (rig at Las Palmas Oct 27-31, 2026)" },
-      { customer: "Chevron", start: "Nov 2026", end: "Jan 2027", dayRate: null, firmness: "firm", note: "Namibia, one well, signed Jun 2026 to commence Sep 2026 (Stena AB Q2 2026 report); start estimated from AIS (en route to Walvis Bay, ETA ~Nov 19, 2026); Stena schedule shows contracted to Jan 2027" }
+      { customer: "Chevron", start: "Nov 2026", end: "Jan 2027", dayRate: null, firmness: "firm", note: "Namibia, one well, signed Jun 2026 to commence Sep 2026 (Stena AB Q2 2026 report); start estimated (Nabba-1X on PEL 90 under way by Dec 1, 2026, Custos); Stena schedule shows contracted to Jan 2027" }
     ],
-    note: "Harsh-environment DP3 drillship; an upgrade project completed in Apr 2026 that Stena says makes it a seventh-generation unit (Stena AB 2025 and Q2 2026 reports). Spudded the Nargis-2 appraisal well for Chevron (with Eni, Mubadala and Tharwa) at the Nargis gas field, East Nile Delta offshore Egypt, ~May 21-23, 2026. In Jun 2026 Chevron signed it for a one-well campaign in Namibia, originally to start in Sep 2026 (Stena AB Q2 2026 report). AIS shows it called at Las Palmas (Oct 27-31, 2026) and in early Nov was off Liberia heading for Walvis Bay, ETA about Nov 19. Stena's Oct 27, 2026 fleet schedule shows it contracted to Jan 2027 and available from Feb 2027. Plotted offshore Namibia (Walvis Basin, approximate); in transit."
+    note: "Harsh-environment DP3 drillship; an upgrade project completed in Apr 2026 that Stena says makes it a seventh-generation unit (Stena AB 2025 and Q2 2026 reports). Spudded the Nargis-2 appraisal well for Chevron (with Eni, Mubadala and Tharwa) at the Nargis gas field, East Nile Delta offshore Egypt, ~May 21-23, 2026. In Jun 2026 Chevron signed it for a one-well campaign in Namibia, originally to start in Sep 2026 (Stena AB Q2 2026 report). AIS shows it called at Las Palmas (Oct 27-31, 2026) and in early Nov was off Liberia heading for Walvis Bay, ETA about Nov 19. Stena's Oct 27, 2026 fleet schedule shows it contracted to Jan 2027 and available from Feb 2027. Drilling Chevron's Nabba-1X on PEL 90 (Block 2813B), Orange Basin, about 200 km offshore (Custos Energy release, Dec 1, 2026). Plotted in PEL 90 (approximate)."
   },
   {
     id: "rig-083",
@@ -2835,14 +2835,14 @@ const RIG_DATA = [
     lng: 4.23,
     position: "area",
     statusOverride: null,
-    source: "Sodir (6407/5-3 S Lakris), Oct 19, 2026",
-    asOf: "2026-10-19",
+    source: "Sodir (36/7-6 S Sava result; 35/10-17 S permit), Nov 25, 2026",
+    asOf: "2026-11-25",
     contracts: [
       { customer: "Vår Energi", start: "Q3 2024", end: "Q3 2026", dayRate: null, firmness: "firm", note: "2-year firm term" },
       { customer: "Vår Energi", start: "Q3 2026", end: "Q4 2027", dayRate: null, firmness: "firm", note: "first option, exercised Dec 18, 2025; end estimated from COSL Drilling Europe's booking timeline (about 77% of 2027 booked)" },
       { customer: "Vår Energi", start: "Q4 2027", end: "Q3 2029", dayRate: null, firmness: "option", note: "remaining options; contract maximum is 5 years from Q3 2024; dates estimated" }
     ],
-    note: "Operated by COSL Drilling Europe for Vår Energi on the NCS under a 2-year firm contract from Q3 2024 with 3 years of options; the first option was exercised Dec 18, 2025, and COSL's timeline shows it booked into about Q4 2027. Havtil consented in Sep 2026 to Vår Energi wildcats with it at Anabelle (35/6-7 S, Sep 7) and Sava (36/7-6 S, Sep 16); on Oct 19, 2026 Sodir reported its Lakris wildcat 6407/5-3 S in the Norwegian Sea (Vår Energi, PL1002) as a small gas/condensate discovery, to be plugged. Plotted at Sava; its current well is unconfirmed. Day rate undisclosed."
+    note: "Operated by COSL Drilling Europe for Vår Energi on the NCS under a 2-year firm contract from Q3 2024 with 3 years of options; the first option was exercised Dec 18, 2025, and COSL's timeline shows it booked into about Q4 2027. Havtil consented in Sep 2026 to Vår Energi wildcats with it at Anabelle (35/6-7 S, Sep 7) and Sava (36/7-6 S, Sep 16); on Oct 19, 2026 Sodir reported its Lakris wildcat 6407/5-3 S in the Norwegian Sea (Vår Energi, PL1002) as a small gas/condensate discovery, to be plugged. Sodir reported Sava dry, to be plugged (Nov 25, 2026), and has permitted wildcat 35/10-17 S, which Drilling Contractor (trade press, Dec 1) says this rig will drill from Dec 2026. Plotted at Sava; whether it has moved is unconfirmed. Day rate undisclosed."
   },
   {
     id: "rig-110",
@@ -3254,18 +3254,18 @@ const RIG_DATA = [
     buildYear: 2012,
     region: "South America",
     country: "Brazil",
-    lat: -21.2,
-    lng: -40,
+    lat: -22.86,
+    lng: -43.16,
     position: "area",
     statusOverride: null,
-    source: "Foresea fleet status report, Oct 28, 2026",
-    asOf: "2026-10-28",
+    source: "Foresea fleet status report, Oct 28, 2026; Foresea announcement (TN Petróleo), Nov 12, 2026",
+    asOf: "2026-11-12",
     contracts: [
-      { customer: "Petrobras", start: "Oct 2023", end: "Q4 2026", dayRate: null, firmness: "firm", note: "Campos Basin; extended past Oct 2026 under a well-in-progress clause; end estimated (special periodic survey planned for Q4 2026 after this contract)" },
+      { customer: "Petrobras", start: "Oct 2023", end: "Nov 2026", dayRate: null, firmness: "firm", note: "Campos Basin; extended past Oct 2026 under a well-in-progress clause; end estimated from the rig reaching Rio on Nov 8, 2026 for its planned stop" },
       { customer: "Petrobras", start: "Jan 2027", end: "Dec 2030", dayRate: null, firmness: "firm", note: "estimated dates; Mero Consortium (Petrobras operator), 1,443 days, about $465M incl. mobilization; early-termination option after 1,078 days" },
       { customer: "Petrobras", start: "Jan 2031", end: "Q4 2031", dayRate: null, firmness: "option", note: "unpriced 382-day extension; FSR timeline shows up to 4Q31" }
     ],
-    note: "DSME drillship owned and operated by Foresea, working for Petrobras in the Campos Basin; the contract that was due to end in Oct 2026 continues to finish the current well (well-in-progress clause), estimated into Q4 2026. It then has a special periodic survey and starts a 1,443-day contract for the Mero Consortium (Petrobras operator) in about Jan 2027 (Foresea, Mar 24, 2026; FSR, Oct 28, 2026; 3Q26 results). Petrobras can end that contract after 1,078 days, and there is an unpriced 382-day extension option. Plotted in the northern Campos Basin; exact location undisclosed. Day rate undisclosed."
+    note: "DSME drillship owned and operated by Foresea, which worked for Petrobras in the Campos Basin; the contract due to end in Oct 2026 was extended to finish a well (well-in-progress clause). It reached Rio on Nov 8, 2026 for planned maintenance and an MPD installation and expects to be back at work in early Jan 2027 (Foresea announcement in TN Petróleo, Nov 12, 2026). It then starts a 1,443-day contract for the Mero Consortium (Petrobras operator) in about Jan 2027 (Foresea, Mar 24, 2026; FSR, Oct 28, 2026; 3Q26 results). Petrobras can end that contract after 1,078 days, and there is an unpriced 382-day extension option. Plotted in Guanabara Bay, Rio de Janeiro (approximate). Day rate undisclosed."
   },
   {
     id: "rig-126",
