@@ -481,7 +481,7 @@ function drawRates(id, rigs) {
   const fr = forwardRates(rigs);
   const medLine = fr.now != null
     ? '<line class="viz-total" x1="' + M.l + '" x2="' + (W - M.r) + '" y1="' + y(fr.now) + '" y2="' + y(fr.now) + '"/>' +
-      '<text class="viz-annot viz-annot--muted" x="' + (W - M.r) + '" y="' + (y(fr.now) - 4) + '" text-anchor="end">Current floater median ' + fmtK(fr.now) + '</text>'
+      '<text class="viz-annot viz-annot--muted" x="' + (M.l + 4) + '" y="' + (y(fr.now) - 5) + '" text-anchor="start">Current floater median ' + fmtK(fr.now) + '</text>'
     : '';
   const placed = pts.map(p => Object.assign({}, p, { px: x(p.t.getTime()), py: y(p.rate) }))
     .sort((a, b) => a.t - b.t || a.rate - b.rate);

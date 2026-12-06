@@ -5,9 +5,9 @@
 
 ---
 
-## Status (November 28, 2026)
+## Status (December 6, 2026)
 
-Every bug and cleanup below is fixed and live. Five of the UI suggestions in section 3 are done; the rest are the list for later. The original report follows unchanged under this status section.
+Every bug and cleanup below is fixed and live. Nine of the twelve UI suggestions in section 3 are done; the remaining three were intentionally skipped. The original report follows unchanged under this status section.
 
 ### Bugs
 
@@ -33,7 +33,6 @@ Done:
 - **#5:** the Detail Panel shows "Disclosed backlog" for rigs that have one.
 - **#8:** "Show earlier contracts" is a show/hide toggle, and hovering or tapping segments on the mini contract timeline previews the contract and cross-highlights its row in the contracts table below.
 - **#11:** History's empty state has a "Clear search and filters" button (the rig map's wording), and `/` jumps to its search.
-
 - **#2:** an **Availability** filter section heads the sidebar (open now, free within 9 months, booked 9+ months, in the map's colours), so the list and Insights can show the rigs the map highlights. This was option A of three mockups; the Coming Free tile shortcut and map key toggles were not built.
 - **#4:** the Changes dialog has a **Filter to changed rigs** button (`#changed=1`, removable chip in the sidebar).
 - **#6:** Previous / Next stepping (plus `[` / `]` shortcuts) now works in Map and Insights views as well as List, gliding the map to each rig.

@@ -203,9 +203,9 @@ function placeTour(step) {
   const to = r && 'translate(' + Math.round(px) + 'px, ' + Math.round(py) + 'px)';
   if (r && to !== pointer.style.transform) {
     pointer.style.transform = to;
-    // restart the tap ripple at each new stop
+    // restart the tap ripple at each new stop (SVGElement has no offsetWidth; getBoundingClientRect forces reflow)
     pointer.classList.remove('tour-pointer--tap');
-    void pointer.offsetWidth;
+    pointer.getBoundingClientRect();
     pointer.classList.add('tour-pointer--tap');
   }
 }

@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TITLE="Monthly data refresh triage"
-          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          EXISTING=$(gh issue list --state open --limit 100 --json number,title --jq '[.[] | select(.title == "Monthly data refresh triage")][0].number // empty')
           if [ -n "$EXISTING" ]; then
             gh issue edit "$EXISTING" --body-file triage.md
             echo "Updated issue #$EXISTING"

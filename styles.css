@@ -433,6 +433,7 @@ a:hover { color: var(--color-primary-hover); }
   display: flex;
   position: relative;
   overflow: hidden;
+  overflow: clip; /* prevents programmatic focus on off-screen detail panel from scrolling <main> sideways */
   flex: 1;
   min-height: 0;
 }
@@ -1425,13 +1426,18 @@ abbr.cell-muted { text-decoration: none; cursor: help; }
   .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+@media (max-width: 900px) {
+  .export-label { display: none; }
+  .export-btn { width: 36px; padding: 0; }
+  .changes-btn .filter-badge { position: absolute; top: 2px; right: 0; box-shadow: 0 0 0 2px var(--header-bg); }
+}
+
 @media (max-width: 768px) {
   .header { padding: var(--space-2) var(--space-3); }
   .footer { padding: var(--space-1) var(--space-3); }
   .footer { font-size: 10px; }
   .view-toggle button { min-height: 38px; }
-  .export-label { display: none; }
-  .export-btn { width: 42px; padding: 0; }
+  .export-btn { width: 42px; }
   .icon-btn, .detail-close { width: 42px; height: 42px; }
 
   /* six KPIs in two rows of three, tops aligned so the values line up across each row */
@@ -1513,7 +1519,7 @@ abbr.cell-muted { text-decoration: none; cursor: help; }
 .changes-dialog[open] { display: flex; flex-direction: column; }
 .changes-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 .changes-head {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2) var(--space-3);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border);
 }
 .changes-head h2 { font-size: var(--text-lg); font-weight: 700; line-height: 1.2; }
@@ -1552,7 +1558,6 @@ button.changes-rig-name:hover { text-decoration-color: currentColor; }
 .detail-changes .change-lines { color: var(--color-text); }
 
 @media (max-width: 768px) {
-  .changes-btn .filter-badge { position: absolute; top: 2px; right: 0; box-shadow: 0 0 0 2px var(--color-surface); }
   .changes-dialog { width: calc(100vw - 16px); max-height: 88vh; }
 }
 
@@ -1654,10 +1659,19 @@ button.changes-rig-name:hover { text-decoration-color: currentColor; }
     --color-bg: #FFFFFF; --color-surface: #FFFFFF; --color-surface-2: #F7F7F7; --color-surface-offset: #EDEDED;
     --color-divider: #E2E0E1; --color-border: #C5C3C4;
     --color-text: #1E1D1D; --color-text-muted: #4A4848; --color-text-faint: #666464;
+    --color-primary: #264B5D; --color-primary-hover: #1B3846; --color-text-inverse: #FFFFFF;
+    --status-working: #185F66; --status-committed: #264B5D; --status-available: #555353; --status-unconfirmed: #84382C;
+    --firm-firm: #264B5D; --firm-loi: #3A6886; --firm-conditional: #4A7FA5; --firm-option: #7FA3C0;
+    --type-drillship: #2A6CB0; --type-semisub: #E15D48; --type-jackup: #1FA595;
+    --seq-0: #F1F0F0; --seq-1: #7FB8BC; --seq-2: #4C9499; --seq-3: #2A777D; --seq-4: #185F66; --seq-5: #0E4247;
+    --viz-deemph: #CFCCCD; --viz-grid: #E9E7E8;
+    --avail-open: #84382C; --avail-near: #E15D48; --avail-booked: #B4BEC3;
   }
+  .logo-text span { color: var(--color-primary); }
   html, body, .app, .main-content, .list-view, .list-table-wrapper, .insights-view, .insights-scroll {
     height: auto !important; overflow: visible !important; position: static !important;
   }
+  .map-container:not(.hidden), .map-container:not(.hidden) #map { height: 520px !important; min-height: 520px !important; }
   .header-right, .sidebar-toggle-btn, .filter-sidebar, .sidebar-backdrop, .filter-pill,
   .kpi-help, .list-sort, .viz-toggle, .detail-panel, .viz-tip, dialog, .footer-tour { display: none !important; }
   .main-content.panel-open .list-view, .main-content.panel-open .insights-view { margin-right: 0 !important; }
