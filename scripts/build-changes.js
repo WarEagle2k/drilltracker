@@ -145,11 +145,15 @@ B.RIG_DATA.forEach(function (n) {
   }
   const od = o.derived, lines = [];
   let ra = reach(od), rb = reach(d);
+  const c = before.legacy ? null : contractChanges(o, n, B.AS_OF);
+  if (c) warnings.push(...c.warnings);
   if (od.bookedToLabel !== d.bookedToLabel || ra !== rb) {
     const text = 'Booked to: ' + bookedLabel(d) + ' (was ' + (od.available ? od.bookedToLabel.toLowerCase() : bookedLabel(od)) + ')';
-    // a published end where there was none says when the work ends, not that there is less of it
+    // a published end where there was none says when the work ends, not that there is less of it;
+    // and if no contracts changed at all, a jump forward just means an earlier contract rolled off ahead of an existing commitment
     const endPublished = od.bookedOpen && !d.bookedOpen && !d.available;
-    if (endPublished || (!od.available && !d.available && !od.bookedOpen && !d.bookedOpen && narrows(od.bookedToLabel, d.bookedToLabel))) {
+    const rolloverOnly = !before.legacy && rb > ra && !c.lines.some(l => l.kind === 'more');
+    if (endPublished || rolloverOnly || (!od.available && !d.available && !od.bookedOpen && !d.bookedOpen && narrows(od.bookedToLabel, d.bookedToLabel))) {
       lines.push({ kind: 'other', text: text });
       ra = rb;
     } else lines.push({ kind: rb > ra ? 'more' : 'less', text: text });
@@ -164,9 +168,8 @@ B.RIG_DATA.forEach(function (n) {
       lines.push({ kind: 'other', text: 'Day rate ' + rate(d.dayRate) + ' (was ' + rate(od.dayRate) + ')' });
     }
   } else {
-    const c = contractChanges(o, n, B.AS_OF);
     lines.push(...c.lines);
-    warnings.push(...c.warnings);
+    if (o.contractor !== n.contractor) lines.push({ kind: 'other', text: 'Now under ' + n.contractor + ' (was ' + o.contractor + ')' });
     if (o.country !== n.country && n.country) lines.push({ kind: 'other', text: 'Now in ' + n.country + (o.country ? ' (was ' + o.country + ')' : '') });
   }
   // a rig opening up or taking on work already shows in its booked-to line

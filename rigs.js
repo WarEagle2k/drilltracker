@@ -2390,7 +2390,7 @@ const RIG_DATA = [
     source: "Transocean fleet status report, Nov 2, 2026",
     asOf: "2026-11-02",
     contracts: [
-      { customer: "Petrobras", start: "Jun 2024", end: "May 2026", dayRate: 452000, firmness: "firm", note: "Brazil; rate per the May 4, 2026 FSR (escalable, includes a non-USD component, bonus not included)" },
+      { customer: "Petrobras", start: "Jun 2024", end: "May 2026", dayRate: 452000, firmness: "firm", note: "Brazil; rate per the May 4, 2026 FSR (subject to escalation, includes a non-USD component, bonus not included)" },
       { customer: "ONGC", start: "Feb 2027", end: "Feb 2029", dayRate: 389000, firmness: "firm", note: "India; two-year binding letter of award (Aug 20, 2026; ~$300M incl. additional services and mobilization), listed as Firm at $389k in the Nov 2, 2026 FSR" },
       { customer: "ONGC", start: "Feb 2029", end: "Feb 2031", dayRate: null, firmness: "option", note: "two years of priced options" }
     ],
@@ -2466,7 +2466,7 @@ const RIG_DATA = [
     position: "area",
     statusOverride: null,
     source: "Noble fleet status report, Oct 26, 2026; Noble 10-Q, Oct 27, 2026",
-    asOf: "2026-10-26",
+    asOf: "2026-10-27",
     contracts: [
       { customer: "Murphy Oil", start: "Feb 2025", end: "Jan 2027", dayRate: null, firmness: "firm", note: "well-based contract; the revised well sequence brought the end forward from Aug 2027" }
     ],
@@ -2491,7 +2491,7 @@ const RIG_DATA = [
     position: "area",
     statusOverride: null,
     source: "Noble fleet status report, Oct 26, 2026; Noble Q3 2026 results and 10-Q, Oct 26-27, 2026",
-    asOf: "2026-10-26",
+    asOf: "2026-10-27",
     contracts: [
       { customer: "Petrobras", start: "Jul 2024", end: "Jan 2027", dayRate: null, firmness: "firm", note: "Brazil, includes MPD services; operations suspended in Q2 2026, resumed in Q3 2026" },
       { customer: "Tullow", start: "Mid 2027", end: "Q1 2028", dayRate: null, firmness: "firm", note: "Ghana, five wells (~250 days)" },
@@ -2543,7 +2543,7 @@ const RIG_DATA = [
     position: "area",
     statusOverride: null,
     source: "Noble fleet status report, Oct 26, 2026; Noble 10-Q, Oct 27, 2026",
-    asOf: "2026-10-26",
+    asOf: "2026-10-27",
     contracts: [
       { customer: "Prime Energy", start: "Jun 2025", end: "Apr 2026", dayRate: 499000, firmness: "firm", note: "Philippines; rate excludes MPD and mobilization fees" },
       { customer: "Shell", start: "Apr 2026", end: "Jun 2026", dayRate: 470000, firmness: "firm", note: "Brunei, one well (~30 days), ~$14M" },
@@ -2573,7 +2573,7 @@ const RIG_DATA = [
     position: "area",
     statusOverride: null,
     source: "Noble fleet status report, Oct 26, 2026; Noble Q3 2026 results and 10-Q, Oct 26-27, 2026",
-    asOf: "2026-10-26",
+    asOf: "2026-10-27",
     contracts: [
       { customer: "Petrobras", start: "Dec 2023", end: "Dec 2030", dayRate: null, firmness: "firm", note: "Brazil; includes a 1,115-day extension through Dec 2030 (~$339M net incremental backlog); operations suspended in Q2 2026, resumed in Q3 2026" }
     ],
@@ -2895,7 +2895,7 @@ const RIG_DATA = [
       { customer: "Petrobras", start: "2025", end: "2028", dayRate: null, firmness: "firm", note: "1,250 days, ~$183M (awarded Mar 13, 2024, per Esgian); start date unconfirmed, so end estimated" },
       { customer: "Petrobras", start: "2028", end: null, dayRate: null, firmness: "option", note: "extension of the same duration per Esgian" }
     ],
-    note: "COSL's 1983-built Pacesetter semi (upgraded 1996; generation left blank) works for Petrobras in Brazil; COSL's Aug 2026 results presentation says it rose from 31st to 8th in Petrobras's Sondopolis rig ranking. Petrobras awarded it a 1,250-day contract (about $183M) on Mar 13, 2024, with an option of the same length; it sailed for Brazil around Mar 2025, but the start date is unconfirmed, so the 2028 end is estimated. Basin and scope are unconfirmed (my audit said P&A); plotted in the Campos Basin. Day rate undisclosed."
+    note: "COSL's 1983-built Pacesetter semi (upgraded 1996; generation left blank) works for Petrobras in Brazil; COSL's Aug 2026 results presentation says it rose from 31st to 8th in Petrobras's Sondopolis rig ranking. Petrobras awarded it a 1,250-day contract (about $183M) on Mar 13, 2024, with an option of the same length; it sailed for Brazil around Mar 2025, but the start date is unconfirmed, so the 2028 end is estimated. Basin and scope are unconfirmed; plotted in the Campos Basin. Day rate undisclosed."
   },
   {
     id: "rig-112",
