@@ -54,6 +54,7 @@ const RIG_ICONS = {
 };
 const NO_COUNTRY = 'Not disclosed';
 const ENVIRONMENTS_ORDER = ['Benign', 'Harsh', 'Ultra-Harsh'];
+const CLASS_ORDER = ['8th Gen', '7th Gen', '6th Gen', 'Modern Premium', 'Modern', 'Other'];
 
 /* Map colour modes. Availability is ordinal emphasis (two warm steps from the brand palette, grey
    for the rest; validated on both map surfaces); contractor is the brand set. */
@@ -320,6 +321,7 @@ const FILTER_GROUPS = [
   { id: 'regionFilters',     key: 'region',     get: r => r.region, order: REGIONS },
   { id: 'countryFilters',    key: 'country',    get: r => r.country || NO_COUNTRY },
   { id: 'environmentFilters', key: 'environment', get: r => r.environment || 'Benign', order: ENVIRONMENTS_ORDER },
+  { id: 'classFilters',      key: 'class',      get: r => r.generation || r.jackupClass || 'Other', order: CLASS_ORDER },
   { id: 'customerFilters',   key: 'customer',   get: r => r.derived.customer, getAll: rigCustomers },
   { id: 'statusFilters',     key: 'status',     get: r => r.derived.status, order: Object.keys(STATUSES) }
 ];

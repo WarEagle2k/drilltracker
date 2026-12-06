@@ -1,0 +1,35 @@
+# Runs on the 1st of each month (or manually via workflow_dispatch) and creates/updates
+# a single GitHub Issue listing rigs with aging sources, unconfirmed status or contracts ending soon.
+name: Monthly Refresh Triage
+
+on:
+  schedule:
+    - cron: '0 13 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Generate triage checklist
+        run: node scripts/stale-report.js --today --markdown > triage.md
+      - name: Create or update triage issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Monthly data refresh triage"
+          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file triage.md
+            echo "Updated issue #$EXISTING"
+          else
+            gh issue create --title "$TITLE" --body-file triage.md
+          fi

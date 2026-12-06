@@ -100,13 +100,18 @@ async function main() {
       const harshN = filteredRigs.length;
       const hashHasEnv = location.hash.includes('environment=Harsh');
       resetFilters();
+      document.querySelector('#classFilters input[value="7th Gen"]').click();
+      const gen7N = filteredRigs.length;
+      const hashHasClass = location.hash.includes('class=7th+Gen');
+      resetFilters();
       document.querySelector('#customerFilters input[value="bp"]').click();
       const bpN = filteredRigs.length;
       const bpExact = filteredRigs.every(r => rigCustomers(r).includes('bp'));
       resetFilters();
-      return { harshN, hashHasEnv, bpN, bpExact };
+      return { harshN, hashHasEnv, gen7N, hashHasClass, bpN, bpExact };
     })()`);
-    check('Environment & exact Customer filters', filterRes.harshN > 0 && filterRes.hashHasEnv && filterRes.bpN > 0 && filterRes.bpExact, JSON.stringify(filterRes));
+    check('Environment, Class & exact Customer filters',
+      filterRes.harshN > 0 && filterRes.hashHasEnv && filterRes.gen7N > 0 && filterRes.hashHasClass && filterRes.bpN > 0 && filterRes.bpExact, JSON.stringify(filterRes));
 
     const changesRes = await evaluate(`(function () {
       document.getElementById('changesBtn').click();

@@ -28,8 +28,10 @@ check('multi-word search matches tokens in any order',
 check('search ignores diacritics (Vår Energi)', match({}, 'var energi').length > 0 &&
   match({}, 'var energi').every(r => r.contracts.some(k => k.customer === 'Vår Energi')), true);
 
-// environment and customer facets
+// environment, class and customer facets
 check('environment covers every rig', ['Benign', 'Harsh', 'Ultra-Harsh'].reduce((n, v) => n + count('environment', v), 0), R.length);
+check('class covers every rig', ['8th Gen', '7th Gen', '6th Gen', 'Modern Premium', 'Modern', 'Other'].reduce((n, v) => n + count('class', v), 0), R.length);
+check('class separates 7th/8th gen floaters', match({ class: ['7th Gen', '8th Gen'] }).every(r => r.generation === '7th Gen' || r.generation === '8th Gen'), true);
 check('customer filter matches exact customer without substring false positives',
   match({ customer: ['bp'] }).length > 0 &&
   match({ customer: ['bp'] }).every(r => app.rigCustomers(r).includes('bp')), true);

@@ -5,11 +5,13 @@
      node scripts/stale-report.js                       check against DATA_AS_OF
      node scripts/stale-report.js --today               check against today's clock
      node scripts/stale-report.js --days 90             source-age threshold (default 90)
-     node scripts/stale-report.js --contractor Noble    filter to one contractor (substring) */
+     node scripts/stale-report.js --contractor Noble    filter to one contractor (substring)
+     node scripts/stale-report.js --markdown            format as a GitHub task list */
 const { loadApp } = require('./load-app');
 
 const args = process.argv.slice(2);
 const useToday = args.includes('--today');
+const markdown = args.includes('--markdown');
 const daysIdx = args.indexOf('--days');
 const staleDays = daysIdx >= 0 && +args[daysIdx + 1] > 0 ? +args[daysIdx + 1] : 90;
 const conIdx = args.indexOf('--contractor');
@@ -55,10 +57,10 @@ for (const rig of app.RIG_DATA) {
   if (flags.length) items.push({ rig, flags, priority });
 }
 
-console.log('Refresh triage as of ' + app.DATA_AS_OF_LABEL + (useToday ? ' (today)' : ' (DATA_AS_OF)') +
-  ' · source threshold ' + staleDays + 'd · ending threshold ' + ENDING_DAYS + 'd');
+const summary = 'Refresh triage as of ' + app.DATA_AS_OF_LABEL + (useToday ? ' (today)' : ' (DATA_AS_OF)') +
+  ' · source threshold ' + staleDays + 'd · ending threshold ' + ENDING_DAYS + 'd';
 if (!items.length) {
-  console.log('No rigs flagged.');
+  console.log(summary + '\n\nNo rigs flagged.');
   process.exit(0);
 }
 
@@ -69,11 +71,25 @@ for (const it of items) {
   byCon.set(it.rig.contractor, list);
 }
 const contractors = [...byCon.keys()].sort((a, b) => byCon.get(b).length - byCon.get(a).length || a.localeCompare(b));
-for (const c of contractors) {
-  const list = byCon.get(c).sort((a, b) => b.priority - a.priority || a.rig.name.localeCompare(b.rig.name));
-  console.log('\n' + c + ' (' + list.length + ')');
-  for (const it of list) {
-    console.log('  ' + it.rig.id + '  ' + it.rig.name.padEnd(26) + '  ' + it.flags.join(' · '));
+if (markdown) {
+  console.log(summary + '\n');
+  console.log('**' + items.length + ' of ' + app.RIG_DATA.length + ' rigs** flagged across ' + contractors.length + ' contractors:\n');
+  for (const c of contractors) {
+    const list = byCon.get(c).sort((a, b) => b.priority - a.priority || a.rig.name.localeCompare(b.rig.name));
+    console.log('### ' + c + ' (' + list.length + ')');
+    for (const it of list) {
+      console.log('- [ ] `' + it.rig.id + '` **' + it.rig.name + '** — ' + it.flags.join(' · '));
+    }
+    console.log('');
   }
+} else {
+  console.log(summary);
+  for (const c of contractors) {
+    const list = byCon.get(c).sort((a, b) => b.priority - a.priority || a.rig.name.localeCompare(b.rig.name));
+    console.log('\n' + c + ' (' + list.length + ')');
+    for (const it of list) {
+      console.log('  ' + it.rig.id + '  ' + it.rig.name.padEnd(26) + '  ' + it.flags.join(' · '));
+    }
+  }
+  console.log('\nTotal: ' + items.length + ' of ' + app.RIG_DATA.length + ' rigs flagged across ' + contractors.length + ' contractors.');
 }
-console.log('\nTotal: ' + items.length + ' of ' + app.RIG_DATA.length + ' rigs flagged across ' + contractors.length + ' contractors.');
