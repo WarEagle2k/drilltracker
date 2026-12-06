@@ -955,6 +955,7 @@ a:hover { color: var(--color-primary-hover); }
   font-weight: 500;
 }
 .detail-field-value--text { font-family: var(--font-body); font-size: var(--text-xs); line-height: 1.4; }
+.detail-field-sub { display: block; margin-top: 2px; font-family: var(--font-body); font-size: 11px; font-weight: 400; color: var(--color-text-muted); }
 
 .detail-section-title {
   font-size: 11px;
@@ -985,6 +986,8 @@ a:hover { color: var(--color-primary-hover); }
 /* contract timeline: current and upcoming contracts on one strip (bars share the Insights timeline styles) */
 .runway { margin-bottom: var(--space-4); }
 .runway-track { position: relative; height: 20px; border-radius: var(--radius-sm); background: var(--color-surface-2); }
+.runway-track .gantt-bar { cursor: pointer; transition: filter var(--transition-fast), transform var(--transition-fast); }
+.runway-track .gantt-bar.is-runway-hi { filter: brightness(1.18); box-shadow: 0 0 0 1.5px var(--color-text); z-index: 2; }
 .runway-track .runway-bar--cut { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .runway-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--color-surface); opacity: 0.8; }
 .runway-now { position: absolute; z-index: 1; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--color-text); border-radius: 1px; }
@@ -993,6 +996,7 @@ a:hover { color: var(--color-primary-hover); }
 .runway-labels .runway-end { transform: none; }
 .runway-labels .runway-end:last-child { right: 0; }
 .runway-status { text-wrap: pretty; margin-top: 4px; font-size: var(--text-xs); color: var(--color-text); font-weight: 600; }
+.runway-status.is-preview { color: var(--color-primary); }
 .runway-key { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); margin-top: var(--space-2); font-size: 10px; color: var(--color-text-muted); }
 .runway-key span { display: inline-flex; align-items: center; gap: 5px; }
 .runway-key .gantt-bar { position: static; display: inline-block; width: 14px; height: 8px; box-shadow: none; }
@@ -1010,6 +1014,7 @@ a:hover { color: var(--color-primary-hover); }
 .contracts-table .period-cell span { white-space: nowrap; } /* wraps at the dash, never inside a date */
 .contracts-table tr.is-current td { background: var(--color-primary-highlight); }
 .contracts-table tr.is-current td:first-child { box-shadow: inset 3px 0 0 var(--color-primary); padding-left: var(--space-2); }
+.contracts-table tr.is-runway-hi td { background: var(--color-surface-offset); }
 .contracts-table tr.is-past td { color: var(--color-text-faint); }
 .contracts-table tr.is-earlier { display: none; }
 .contracts-table.show-earlier-rows tr.is-earlier { display: table-row; }
@@ -1042,6 +1047,8 @@ a:hover { color: var(--color-primary-hover); }
   margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-text-muted);
 }
 .detail-meta dt { color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; padding-top: 2px; }
+.detail-source-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.detail-source-link:hover { color: var(--color-primary); }
 .source-stale {
   margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--color-warning) 12%, transparent); color: var(--color-text); font-size: var(--text-xs);
@@ -1248,6 +1255,7 @@ abbr.cell-muted { text-decoration: none; cursor: help; }
 .viz-shape--drillship { border-radius: 50%; background: var(--type-drillship); }
 .viz-shape--semisub { border-radius: 2px; background: var(--type-semisub); }
 .viz-shape--jackup { background: var(--type-jackup); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.viz-swatch--trend { width: 14px; height: 2px; border-radius: 1px; background: var(--color-text-muted); }
 .viz-legend .gantt-bar--open { width: 18px; }
 .viz-key { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--color-primary); vertical-align: 0; }
 .viz-scale { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px; margin-bottom: var(--space-3); font-size: 10px; color: var(--color-text-muted); }
@@ -1275,6 +1283,7 @@ abbr.cell-muted { text-decoration: none; cursor: help; }
 .viz-seq-5 { fill: var(--seq-5); background: var(--seq-5); }
 .viz-band-edge { fill: none; stroke: var(--color-surface); stroke-width: 1.5; stroke-linejoin: round; }
 .viz-dot { stroke: var(--color-surface); stroke-width: 2; }
+.viz-trend { fill: none; stroke: var(--color-text-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; pointer-events: none; }
 .viz-focus-ring { fill: none; stroke: var(--color-text); stroke-width: 1.5; pointer-events: none; }
 .viz-grid { stroke: var(--viz-grid); stroke-width: 1; }
 .viz-baseline { stroke: var(--color-border); stroke-width: 1; }

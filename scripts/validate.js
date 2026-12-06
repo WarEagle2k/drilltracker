@@ -20,6 +20,7 @@ const asOf = app.AS_OF;
 const FIELDS = ['id', 'name', 'contractor', 'owner', 'type', 'generation', 'jackupClass', 'environment',
                 'waterDepth_ft', 'hookload_tons', 'buildYear', 'region', 'country', 'lat', 'lng', 'position',
                 'statusOverride', 'source', 'asOf', 'contracts', 'note'];
+const OPTIONAL_FIELDS = ['sourceUrl'];
 const REQUIRED_TEXT = ['id', 'name', 'contractor', 'type', 'region', 'position', 'note'];
 const NULLABLE_TEXT = ['owner', 'generation', 'jackupClass', 'environment', 'country', 'statusOverride', 'source', 'asOf'];
 const NUMBER_FIELDS = ['waterDepth_ft', 'hookload_tons', 'buildYear'];
@@ -31,7 +32,10 @@ const isText = v => typeof v === 'string' && v.trim() !== '';
 app.RIG_DATA.forEach(function (rig) {
   const keys = Object.keys(rig).filter(k => k !== 'derived');
   FIELDS.forEach(f => { if (!(f in rig)) err(rig, 'missing field "' + f + '"'); });
-  keys.forEach(k => { if (!FIELDS.includes(k)) err(rig, 'unknown field "' + k + '"'); });
+  keys.forEach(k => { if (!FIELDS.includes(k) && !OPTIONAL_FIELDS.includes(k)) err(rig, 'unknown field "' + k + '"'); });
+  if (rig.sourceUrl !== undefined && rig.sourceUrl !== null && (typeof rig.sourceUrl !== 'string' || !/^https?:\/\//.test(rig.sourceUrl))) {
+    err(rig, '"sourceUrl" must be null or an http(s) URL');
+  }
 
   REQUIRED_TEXT.forEach(f => { if (!isText(rig[f])) err(rig, '"' + f + '" must be non-empty text'); });
   NULLABLE_TEXT.forEach(f => { if (rig[f] !== null && !isText(rig[f])) err(rig, '"' + f + '" must be null or non-empty text (no "None", "-" or "")'); });

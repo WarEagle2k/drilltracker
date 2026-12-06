@@ -20,6 +20,7 @@ const steps = [
   ['Insights', () => execFileSync(process.execPath, ['scripts/test-insights.js'], { cwd: ROOT, stdio: 'inherit' })]
 ];
 if (withA11y) {
+  steps.push(['Browser smoke tests', () => execFileSync(process.execPath, ['scripts/test-smoke.js'], { cwd: ROOT, stdio: 'inherit' })]);
   steps.push(['Accessibility (axe-core)', () => execFileSync(process.execPath, ['scripts/test-a11y.js'], { cwd: ROOT, stdio: 'inherit' })]);
 }
 

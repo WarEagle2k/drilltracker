@@ -35,6 +35,8 @@ jobs:
         run: node scripts/test-filters.js
       - name: Insights calculations
         run: node scripts/test-insights.js
+      - name: Browser smoke tests
+        run: node scripts/test-smoke.js
       - name: Accessibility (axe-core in the runner's Chrome)
         run: |
           npm install --no-save --no-package-lock --silent axe-core@4.14.0

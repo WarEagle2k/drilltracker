@@ -169,6 +169,18 @@ function deriveRig(rig) {
   const nearTerm = status === 'Available' || status === 'Unconfirmed' ||
     (!bookedOpen && (available || booked <= addMonths(AS_OF, NEAR_TERM_MONTHS)));
 
+  // Also follow priced/unexercised options across short gaps, so details can show full option runway
+  let optBooked = current ? AS_OF : next ? next.s : AS_OF;
+  let optBy = null, optOpen = false;
+  for (const x of contracts.filter(x => x.s)) {
+    if (x.e && x.e <= optBooked) continue;
+    if (x.s - optBooked > CHAIN_GAP_DAYS * DAY_MS) break;
+    if (!x.e) { optOpen = true; optBy = x; break; }
+    optBooked = x.e; optBy = x;
+  }
+  const hasOptionTail = !bookedOpen && optBy && (optOpen || (optBooked - (available ? AS_OF : booked) > 31 * DAY_MS));
+  const bookedWithOptionsLabel = hasOptionTail ? (optOpen ? 'undisclosed' : optBy.k.end) : null;
+
   // Days of work each contract adds after the data date. A rig works one contract at a time, so
   // where contracts overlap (one ending "Nov 2026" reads as running to Nov 30, the next starting
   // "Nov 2026" as from Nov 1) the later one counts only from where the earlier ones stop.
@@ -203,6 +215,7 @@ function deriveRig(rig) {
     bookedTo: available || bookedOpen ? null : booked,
     bookedToLabel: available ? (status === 'Unconfirmed' ? 'Not confirmed' : 'Open now')
       : bookedOpen ? 'Undisclosed' : bookedBy.k.end,
+    bookedWithOptionsLabel: bookedWithOptionsLabel,
     bookedOpen: bookedOpen,
     nearTerm: nearTerm,
     backlog: backlog,
@@ -366,6 +379,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, 150));
   document.getElementById('listTableBody').addEventListener('click', onListActivate);
+  wireDetailRunway();
   window.addEventListener('hashchange', function () {
     const rig = readHash();
     applyFilters();
@@ -1554,10 +1568,10 @@ const PAST_SHOWN = 2;
 function contractsTable(rig) {
   const d = rig.derived;
   const ended = d.contracts.filter(x => x.e && x.e < AS_OF), folded = ended.slice(0, Math.max(0, ended.length - PAST_SHOWN));
-  const rows = d.contracts.map(function (x) {
+  const rows = d.contracts.map(function (x, idx) {
     const past = x.e && x.e < AS_OF;
     const cls = x === d.current ? ' class="is-current"' : past ? ' class="is-past' + (folded.includes(x) ? ' is-earlier' : '') + '"' : '';
-    return '<tr' + cls + '>' +
+    return '<tr' + cls + ' data-contract-idx="' + idx + '">' +
       '<td class="mono-cell period-cell"><span>' + escapeHtml(x.k.start || '?') + ' –</span> <span>' + escapeHtml(x.k.end || 'undisclosed') + '</span></td>' +
       '<td>' + escapeHtml(x.k.customer || 'Undisclosed') +
         (x.k.note ? '<div class="contract-note">' + escapeHtml(x.k.note) + '</div>' : '') + '</td>' +
@@ -1584,11 +1598,12 @@ function runwayBlock(rig) {
   const last = ahead.reduce((a, b) => (endOf(b) >= endOf(a) ? b : a));
   // options first, so awarded work draws on top where they overlap
   const segs = ahead.slice().sort((a, b) => (b.k.firmness === 'option') - (a.k.firmness === 'option')).map(function (x) {
+    const idx = d.contracts.indexOf(x);
     const l = Math.max(0, pos(x.s.getTime())), w = Math.max(1, pos(endOf(x).getTime()) - l);
     const label = (x.k.customer || 'Undisclosed') + ' · ' + (x.k.start || '?') + ' – ' + (x.k.end || 'end undisclosed') +
       (x.k.dayRate != null ? ' · ' + fmtRateShort(x.k.dayRate) + '/day' : '') + ' · ' + FIRMNESS[x.k.firmness];
     return '<span class="gantt-bar gantt-bar--' + escapeHtml(x.k.firmness) + (x.e ? '' : ' gantt-bar--open') + (x.s.getTime() < t0 ? ' runway-bar--cut' : '') +
-'" style="left:' + l + '%;width:' + w + '%" title="' + escapeHtml(label) + '"></span>';
+      '" data-contract-idx="' + idx + '" data-runway-info="' + escapeHtml(label) + '" style="left:' + l + '%;width:' + w + '%"></span>';
   }).join('');
   const nowAt = pos(AS_OF.getTime());
 
@@ -1622,10 +1637,47 @@ function runwayBlock(rig) {
       '<div class="runway-track" aria-hidden="true">' + segs + ticks +
         '<span class="runway-now" style="left:' + nowAt + '%"></span></div>' +
       '<div class="runway-labels" aria-hidden="true">' + labels + '</div>' +
-      '<div class="runway-status">' + escapeHtml(status) + '</div>' +
+      '<div class="runway-status" data-default="' + escapeHtml(status) + '">' + escapeHtml(status) + '</div>' +
       '<div class="runway-key" aria-hidden="true">' + kinds.map(f => '<span><i class="gantt-bar gantt-bar--' + f + '"></i>' + escapeHtml(FIRMNESS[f]) + '</span>').join('') +
         '<span><i class="runway-now-key"></i>Today</span></div>' +
     '</div>';
+}
+
+/* Cross-highlight between the mini contract timeline and the contracts table below it */
+function wireDetailRunway() {
+  const body = document.getElementById('detailBody');
+  if (!body) return;
+  let activeIdx = null;
+  function setActive(idx) {
+    if (idx === activeIdx) return;
+    activeIdx = idx;
+    body.querySelectorAll('.is-runway-hi').forEach(el => el.classList.remove('is-runway-hi'));
+    const status = body.querySelector('.runway-status');
+    if (idx == null) {
+      if (status) { status.textContent = status.dataset.default || ''; status.classList.remove('is-preview'); }
+      return;
+    }
+    const bar = body.querySelector('.runway-track [data-contract-idx="' + idx + '"]');
+    const row = body.querySelector('.contracts-table tr[data-contract-idx="' + idx + '"]');
+    if (bar) bar.classList.add('is-runway-hi');
+    if (row) row.classList.add('is-runway-hi');
+    if (status && bar && bar.dataset.runwayInfo) {
+      status.textContent = bar.dataset.runwayInfo;
+      status.classList.add('is-preview');
+    }
+  }
+  body.addEventListener('pointerover', function (e) {
+    const t = e.target.closest('.runway-track [data-contract-idx], .contracts-table tr[data-contract-idx]');
+    setActive(t ? t.dataset.contractIdx : null);
+  });
+  body.addEventListener('pointerleave', function () { setActive(null); });
+  body.addEventListener('click', function (e) {
+    const bar = e.target.closest('.runway-track [data-contract-idx]');
+    if (!bar) return;
+    setActive(bar.dataset.contractIdx);
+    const row = body.querySelector('.contracts-table tr[data-contract-idx="' + bar.dataset.contractIdx + '"]');
+    if (row) row.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+  });
 }
 
 /* Step through the filtered rigs without closing the panel (works in Map, List and Insights) */
@@ -1699,9 +1751,12 @@ function openDetail(rig, opener, opts) {
 
   // the source line often names its own date already
   const asOfLabel = rig.asOf ? fmtIsoDate(rig.asOf) : null;
-  const source = rig.source
+  const sourceText = rig.source
     ? escapeHtml(rig.source) + (asOfLabel && !rig.source.includes(asOfLabel) ? ' · ' + escapeHtml(asOfLabel) : '')
     : 'Not recorded';
+  const source = rig.sourceUrl && /^https?:\/\//.test(rig.sourceUrl)
+    ? '<a class="detail-source-link" href="' + escapeHtml(rig.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + sourceText + '</a>'
+    : sourceText;
   const staleNote = d.sourceStale
     ? '<div class="source-stale">' + (d.sourceDate
         ? 'The latest source is more than ' + Math.round(STALE_SOURCE_DAYS / 30) + ' months older than the data date; this rig may be out of date.'
@@ -1717,7 +1772,7 @@ function openDetail(rig, opener, opts) {
     hero +
     (rigChanges(rig.id) ? '<div class="detail-changes"><h3 class="detail-section-title">Since ' + escapeHtml(CHANGES.sinceLabel) + '</h3>' + changeLines(rigChanges(rig.id)) + '</div>' : '') +
     '<dl class="detail-grid">' +
-      customerField + field('Booked to', d.bookedToLabel, !customerField) +
+      customerField + field('Booked to', d.bookedToLabel, !customerField, false, d.bookedWithOptionsLabel ? 'with options: ' + d.bookedWithOptionsLabel : null) +
       (d.backlog > 0 ? field('Disclosed backlog', fmtValue(d.backlog, 'compact'), true) : '') +
       field('Location', (rig.country ? rig.country + ' · ' : '') + rig.region, true, true) +
       field('Class', classLabel(rig), false, true) +
@@ -1765,10 +1820,11 @@ function revealBesidePanel(rig) {
 }
 
 /* Names and places read as text; figures and dates keep the mono face */
-function field(label, value, wide, text) {
+function field(label, value, wide, text, sub) {
   return '<div class="detail-field' + (wide ? ' detail-field-wide' : '') + '">' +
     '<dt class="detail-field-label">' + escapeHtml(label) + '</dt>' +
-    '<dd class="detail-field-value' + (text ? ' detail-field-value--text' : '') + '">' + escapeHtml(value) + '</dd></div>';
+    '<dd class="detail-field-value' + (text ? ' detail-field-value--text' : '') + '">' + escapeHtml(value) +
+      (sub ? '<span class="detail-field-sub">' + escapeHtml(sub) + '</span>' : '') + '</dd></div>';
 }
 
 /* Closing returns focus to whatever opened the panel if it is still on screen (a list
