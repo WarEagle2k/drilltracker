@@ -47,6 +47,13 @@ for (const name of contractors) {
   if (!H.companies.some(c => c.current && c.trackerName === name)) warn('no present-day company has trackerName "' + name + '"');
 }
 
+// Keep contractor colour maps in app.js and history.js in sync so both pages colour drillers identically
+const appColors = new Function(fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').match(/const CONTRACTOR_COLORS = \{[\s\S]*?\};/)[0] + '\nreturn Object.keys(CONTRACTOR_COLORS).sort();')();
+const hxColors = new Function(fs.readFileSync(path.join(ROOT, 'history.js'), 'utf8').match(/const FAMILY_COLORS = \{[\s\S]*?\};/)[0] + '\nreturn Object.keys(FAMILY_COLORS).sort();')();
+if (JSON.stringify(appColors) !== JSON.stringify(hxColors)) {
+  err('FAMILY_COLORS in history.js (' + hxColors.join(', ') + ') does not match CONTRACTOR_COLORS in app.js (' + appColors.join(', ') + ')');
+}
+
 const evIds = new Set();
 const touched = new Set();
 for (const e of H.events) {

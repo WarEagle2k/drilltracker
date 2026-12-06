@@ -73,6 +73,7 @@ app.RIG_DATA.forEach(function (rig) {
     ['customer', 'start', 'end', 'dayRate', 'firmness'].forEach(f => { if (!(f in k)) err(rig, at + 'missing "' + f + '"'); });
     Object.keys(k).forEach(f => { if (!['customer', 'start', 'end', 'dayRate', 'firmness', 'note'].includes(f)) err(rig, at + 'unknown field "' + f + '"'); });
     if (k.customer !== null && !isText(k.customer)) err(rig, at + 'customer must be null (undisclosed) or text');
+    if (k.customer && k.customer.includes(',')) err(rig, at + 'customer "' + k.customer + '" contains a comma');
     if (k.customer && /^(undisclosed|none|-)$/i.test(k.customer)) err(rig, at + 'use null for an undisclosed customer, not "' + k.customer + '"');
     if (!(k.firmness in app.FIRMNESS)) err(rig, at + 'unknown firmness "' + k.firmness + '"');
     if (k.dayRate !== null && !(typeof k.dayRate === 'number' && k.dayRate > 0)) err(rig, at + 'dayRate must be null or a positive number');

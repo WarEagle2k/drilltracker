@@ -411,19 +411,23 @@ function writeHash() {
 }
 
 /* ---------- matching ---------- */
-function companyText(id) { const c = CO[id]; return c ? [c.name].concat(c.aka || []).join(' ').toLowerCase() : ''; }
+function normText(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function companyText(id) { const c = CO[id]; return c ? normText([c.name].concat(c.aka || []).join(' ')) : ''; }
+function queryTerms() { return normText(state.q).trim().split(/\s+/).filter(Boolean); }
 function eventMatches(e) {
   if (state.type !== 'all' && e.type !== state.type) return false;
   const era = ERAS.find(x => x.id === state.era);
   if (era.from && e._x !== null && e._x < era.from) return false;
   if (!state.q) return true;
-  const q = state.q.toLowerCase();
-  return (e.title + ' ' + (e.detail || '')).toLowerCase().includes(q) || e.from.concat(e.to).some(id => companyText(id).includes(q));
+  const terms = queryTerms();
+  const hay = normText(e.title + ' ' + (e.detail || '')) + ' ' + e.from.concat(e.to).map(companyText).join(' ');
+  return terms.every(t => hay.includes(t));
 }
 function laneMatches(lane) {
   if (!state.q) return true;
-  const q = state.q.toLowerCase();
-  return lane.segs.some(s => companyText(s.id).includes(q));
+  const terms = queryTerms();
+  const hay = lane.segs.map(s => companyText(s.id)).join(' ');
+  return terms.every(t => hay.includes(t));
 }
 
 /* ---------- small DOM helpers ---------- */
@@ -645,8 +649,8 @@ function renderConsolidation() {
   const ymax = Math.ceil((peak.n + 4) / 10) * 10;
   const X = y => m.l + (W - m.l - m.r) * (y - xmin) / (xmax - xmin);
   const Y = n => H - m.b - (H - m.t - m.b) * n / ymax;
-  const s = svg('svg', { width: W, height: H, class: 'hx-consol-svg', role: 'img',
-    'aria-label': dek.textContent + ' The numbers are in the table below the chart.' });
+  const s = svg('svg', { width: W, height: H, class: 'hx-consol-svg', tabindex: '0', role: 'img',
+    'aria-label': dek.textContent + ' Use the left and right arrow keys to read each year. The numbers are in the table below the chart.' });
   // grid and axes
   const g = svg('g', { class: 'hx-consol-grid', 'aria-hidden': 'true' });
   for (let n = 0; n <= ymax; n += 10) {
@@ -738,8 +742,22 @@ function renderConsolidation() {
     const y = Math.floor(xmin + (clientX - r.left - m.l) / (W - m.l - m.r) * (xmax - xmin));
     return pts.find(p => p.y === Math.max(xmin, Math.min(CONSOL.y1, y)));
   };
-  for (const t of ['pointermove', 'pointerdown']) hit.addEventListener(t, ev => { const r = yearAt(ev.clientX); if (r) show(r, ev.clientX, ev.clientY); });
+  let kIdx = pts.length - 1;
+  const showAtYear = i => {
+    kIdx = Math.max(0, Math.min(pts.length - 1, i));
+    const r = pts[kIdx], boxRect = s.getBoundingClientRect();
+    show(r, boxRect.left + px(r), boxRect.top + Y(r.n));
+  };
+  for (const t of ['pointermove', 'pointerdown']) hit.addEventListener(t, ev => { const r = yearAt(ev.clientX); if (r) { kIdx = pts.indexOf(r); show(r, ev.clientX, ev.clientY); } });
   hit.addEventListener('pointerleave', () => { cross.style.display = 'none'; hideTip(); });
+  s.addEventListener('keydown', ev => {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight' && ev.key !== 'Home' && ev.key !== 'End') return;
+    ev.preventDefault();
+    const i = ev.key === 'Home' ? 0 : ev.key === 'End' ? pts.length - 1 : kIdx + (ev.key === 'ArrowRight' ? 1 : -1);
+    showAtYear(i);
+  });
+  s.addEventListener('focus', () => { if (s.matches(':focus-visible')) showAtYear(kIdx); });
+  s.addEventListener('blur', () => { cross.style.display = 'none'; hideTip(); });
   box.append(s);
 
   // the table twin
@@ -960,8 +978,30 @@ function axisSvg(top) {
   return s;
 }
 
+function syncScrollCue() {
+  const scroller = document.getElementById('hxScroll');
+  const chart = document.getElementById('hxChart');
+  const track = document.getElementById('hxAxisTrack');
+  if (!scroller || !chart) return;
+  track.style.transform = 'translateX(' + (-scroller.scrollLeft) + 'px)';
+  const max = scroller.scrollWidth - scroller.clientWidth;
+  const canLeft = max > 24 && scroller.scrollLeft > 16;
+  const canRight = max > 24 && scroller.scrollLeft < max - 16;
+  chart.classList.toggle('can-scroll-left', canLeft);
+  chart.classList.toggle('can-scroll-right', canRight);
+  const earlier = document.getElementById('hxScrollEarlier');
+  const today = document.getElementById('hxScrollToday');
+  if (earlier) earlier.hidden = !canLeft;
+  if (today) today.hidden = !canRight;
+}
+
 function renderChart(keepScroll) {
-  if (window.matchMedia('(max-width: 700px)').matches) { document.getElementById('hxAxisSticky').hidden = true; renderVertical(); return; }
+  if (window.matchMedia('(max-width: 700px)').matches) {
+    document.getElementById('hxAxisSticky').hidden = true;
+    document.getElementById('hxChart').classList.remove('can-scroll-left', 'can-scroll-right');
+    renderVertical();
+    return;
+  }
   const canvas = document.getElementById('hxCanvas');
   const scroller = document.getElementById('hxScroll');
   canvas.classList.remove('is-vertical');
@@ -988,7 +1028,7 @@ function renderChart(keepScroll) {
   // keep today in view: open scrolled to the right, and hold the right edge across re-renders
   if (!keepScroll) scroller.scrollLeft = scroller.scrollWidth;
   else scroller.scrollLeft = Math.max(0, scroller.scrollWidth - prevRight);
-  document.getElementById('hxAxisTrack').style.transform = 'translateX(' + (-scroller.scrollLeft) + 'px)';
+  syncScrollCue();
 }
 
 /* A link from a family to its rigs on the map (the map's contractor filter lives in its hash). */
@@ -1556,8 +1596,16 @@ function init() {
     }
   });
   let rt;
-  const scroller = document.getElementById('hxScroll'), track = document.getElementById('hxAxisTrack');
-  scroller.addEventListener('scroll', () => { track.style.transform = 'translateX(' + (-scroller.scrollLeft) + 'px)'; }, { passive: true });
+  const scroller = document.getElementById('hxScroll');
+  scroller.addEventListener('scroll', syncScrollCue, { passive: true });
+  const scrollSmooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  document.getElementById('hxScrollEarlier').addEventListener('click', () => {
+    const step = Math.round(scroller.clientWidth * 0.7);
+    scroller.scrollTo({ left: Math.max(0, scroller.scrollLeft - step), behavior: scrollSmooth() });
+  });
+  document.getElementById('hxScrollToday').addEventListener('click', () => {
+    scroller.scrollTo({ left: scroller.scrollWidth, behavior: scrollSmooth() });
+  });
   let lastW = window.innerWidth;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
     if (window.innerWidth !== lastW) { lastW = window.innerWidth; renderConsolidation(); }

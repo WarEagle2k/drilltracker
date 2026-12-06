@@ -22,6 +22,17 @@ check('values in a group combine with OR', match({ type: ['Jackup', 'Drillship']
 check('groups combine with AND', match({ type: ['Drillship'], country: ['Brazil'] }).every(r => r.type === 'Drillship' && r.country === 'Brazil'), true);
 check('search applies with filters', match({ country: ['Brazil'] }, 'petrobras').every(r => r.country === 'Brazil'), true);
 check('search matches contract customers', match({}, 'talos').map(r => r.name).join(), 'West Vela');
+check('multi-word search matches tokens in any order',
+  match({}, 'drillship brazil').length >= match({ country: ['Brazil'], type: ['Drillship'] }).length &&
+  match({}, 'drillship brazil').length > 0, true);
+check('search ignores diacritics (Vår Energi)', match({}, 'var energi').length > 0 &&
+  match({}, 'var energi').every(r => r.contracts.some(k => k.customer === 'Vår Energi')), true);
+
+// environment and customer facets
+check('environment covers every rig', ['Benign', 'Harsh', 'Ultra-Harsh'].reduce((n, v) => n + count('environment', v), 0), R.length);
+check('customer filter matches exact customer without substring false positives',
+  match({ customer: ['bp'] }).length > 0 &&
+  match({ customer: ['bp'] }).every(r => app.rigCustomers(r).includes('bp')), true);
 
 // availability: the map's colours as a filter
 const avail = app.FILTER_GROUPS.find(g => g.key === 'availability');

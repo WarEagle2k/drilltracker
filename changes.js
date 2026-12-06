@@ -15,7 +15,7 @@ const CHANGES = {
     "rig-061": {"group":"more","lines":[{"kind":"more","text":"Booked to: Feb 2028 (was End 2027)"},{"kind":"more","text":"Adura contract extended to Feb 2028 (was End 2027)"},{"kind":"more","text":"Adura contract extended to Q1 2031 (was 2030)"}]},
     "rig-063": {"group":"other","lines":[{"kind":"other","text":"Booked to: Early 2028 (was no published end)"},{"kind":"other","text":"Eni contract now has an end date: Early 2028"}]},
     "rig-065": {"group":"more","lines":[{"kind":"other","text":"Booked to: Early 2028 (was no published end)"},{"kind":"other","text":"Eni contract now has an end date: Nov 2026"},{"kind":"more","text":"New contract: Burullus, Q1 2027 – Mid 2027"},{"kind":"more","text":"New contract: TotalEnergies, Mid 2027 – Early 2028"},{"kind":"more","text":"New contract: TotalEnergies, Early 2028 – end undisclosed (option)"}]},
-    "rig-073": {"group":"more","lines":[{"kind":"more","text":"an undisclosed customer contract extended to Feb 2027 (was Dec 2026)"},{"kind":"more","text":"New contract: an undisclosed customer, Feb 2027 – Apr 2027 (option)"},{"kind":"more","text":"New contract: Cantium, Jul 2027 – Jul 2029 (option)"}]},
+    "rig-073": {"group":"more","lines":[{"kind":"more","text":"An undisclosed customer contract extended to Feb 2027 (was Dec 2026)"},{"kind":"more","text":"New contract: an undisclosed customer, Feb 2027 – Apr 2027 (option)"},{"kind":"more","text":"New contract: Cantium, Jul 2027 – Jul 2029 (option)"}]},
     "rig-074": {"group":"more","lines":[{"kind":"more","text":"Booked to: Dec 2027 (was not confirmed)"},{"kind":"more","text":"Eni contract extended to Oct 2026 (was Sep 2026)"},{"kind":"more","text":"New contract: Eni, Oct 2026 – Dec 2027"}]},
     "rig-075": {"group":"more","lines":[{"kind":"more","text":"New contract: Brunei Shell Petroleum, Apr 2027 – Apr 2028 (option)"}]},
     "rig-076": {"group":"more","lines":[{"kind":"more","text":"Booked to: Mar 2027 (was Feb 2027)"},{"kind":"more","text":"HLHV JOC contract extended to Nov 2026 (was Oct 2026)"},{"kind":"more","text":"PVEP contract extended to Mar 2027 (was Feb 2027)"}]},
@@ -28,6 +28,6 @@ const CHANGES = {
     "rig-107": {"group":"more","lines":[{"kind":"other","text":"Booked to: Oct 2027 (was no published end)"},{"kind":"other","text":"Eni contract now has an end date: Oct 2027"},{"kind":"more","text":"New contract: Eni, Oct 2027 – End 2027 (option)"}]},
     "rig-125": {"group":"other","lines":[{"kind":"other","text":"Now committed (was working)"}]},
     "rig-128": {"group":"less","lines":[{"kind":"less","text":"Oil India contract now ends Sep 2026 (was Oct 2026)"}]},
-    "rig-129": {"group":"more","lines":[{"kind":"more","text":"Booked to: Nov 2031 (was Oct 2031)"},{"kind":"more","text":"Repsol contract extended to Jul 2027 (was Jun 2027)"},{"kind":"more","text":"an undisclosed customer contract extended to Nov 2031 (was Oct 2031)"}]}
+    "rig-129": {"group":"more","lines":[{"kind":"more","text":"Booked to: Nov 2031 (was Oct 2031)"},{"kind":"more","text":"Repsol contract extended to Jul 2027 (was Jun 2027)"},{"kind":"more","text":"An undisclosed customer contract extended to Nov 2031 (was Oct 2031)"}]}
   }
 };

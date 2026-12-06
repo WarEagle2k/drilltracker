@@ -35,8 +35,12 @@ Done:
 - **#11:** History's empty state has a "Clear search and filters" button (the rig map's wording), and `/` jumps to its search.
 
 - **#2:** an **Availability** filter section heads the sidebar (open now, free within 9 months, booked 9+ months, in the map's colours), so the list and Insights can show the rigs the map highlights. This was option A of three mockups; the Coming Free tile shortcut and map key toggles were not built.
+- **#4:** the Changes dialog has a **Filter to changed rigs** button (`#changed=1`, removable chip in the sidebar).
+- **#6:** Previous / Next stepping (plus `[` / `]` shortcuts) now works in Map and Insights views as well as List, gliding the map to each rig.
+- **#9:** Insights' **Contractor runway** rows filter by contractor, **Who the work is for** bars filter by exact customer, and **Day rates by start date** points open rig details (with keyboard stepping and a current-median reference line).
+- **#12:** History's horizontal timeline shows subtle edge fades plus `← Earlier` / `Today →` jump pills in the sticky axis bar when scrolled off either edge.
 
-Maybe later: #4, #6, #9, #12. Skipped:
+Skipped:
 - **#1:** clickable map key rows would be a second set of filters beside the sidebar.
 - **#7:** the address bar already holds the `#rig=` link.
 - **#10:** the List view already sorts, and #10 would grow Insights beyond its job.

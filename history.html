@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=d008baa7">
-<link rel="stylesheet" href="history.css?v=5d63ea42">
+<link rel="stylesheet" href="styles.css?v=f15e4b8b">
+<link rel="stylesheet" href="history.css?v=f5d9ed6e">
 </head>
 <body>
 
@@ -130,7 +130,11 @@
   <div class="hx-legend" id="hxLegend" aria-label="Key"></div>
 
   <section class="hx-chart" id="hxChart" aria-label="Timeline of driller families">
-    <div class="hx-axis-sticky" id="hxAxisSticky" aria-hidden="true"><div class="hx-axis-track" id="hxAxisTrack"></div></div>
+    <div class="hx-axis-sticky" id="hxAxisSticky">
+      <div class="hx-axis-track" id="hxAxisTrack" aria-hidden="true"></div>
+      <button type="button" class="hx-scroll-btn hx-scroll-earlier" id="hxScrollEarlier" aria-label="Scroll left to earlier decades" hidden>&larr; Earlier</button>
+      <button type="button" class="hx-scroll-btn hx-scroll-today" id="hxScrollToday" aria-label="Scroll right to today" hidden>Today &rarr;</button>
+    </div>
     <div class="hx-scroll" id="hxScroll" tabindex="0" role="region" aria-label="Timeline, scrolls sideways">
       <div class="hx-canvas" id="hxCanvas"></div>
     </div>
@@ -161,6 +165,6 @@
 </footer>
 
 <script src="history-data.js?v=ecceecbc"></script>
-<script src="history.js?v=ec20e30e"></script>
+<script src="history.js?v=d34b439a"></script>
 </body>
 </html>

@@ -53,6 +53,7 @@ const RIG_ICONS = {
   'Jackup':          { file: 'jackup',    w: 36, h: 36 }
 };
 const NO_COUNTRY = 'Not disclosed';
+const ENVIRONMENTS_ORDER = ['Benign', 'Harsh', 'Ultra-Harsh'];
 
 /* Map colour modes. Availability is ordinal emphasis (two warm steps from the brand palette, grey
    for the rest; validated on both map surfaces); contractor is the brand set. */
@@ -279,13 +280,24 @@ let currentView = 'map';
 let colorMode = 'availability';
 let iconMode = false;      // markers drawn as rig silhouettes (zoomed in) rather than discs
 let sidebarOpen = true;
+let changedOnly = false;
 let selectedRigId = null;
 let detailOpener = null; // the list row or timeline row that opened the panel, if any
 const markersById = {};
 const kpiFrames = {};
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Each filter group: its container, URL key and how to read the value from a rig. `label`
+function rigCustomers(rig) {
+  const seen = new Set();
+  rig.derived.contracts.forEach(function (x) {
+    if (x.k.firmness === 'option' || (x.e && x.e < AS_OF)) return;
+    seen.add(x.k.customer || 'Undisclosed');
+  });
+  if (rig.derived.shown) seen.add(rig.derived.shown.k.customer || 'Undisclosed');
+  return [...seen];
+}
+
+/* Each filter group: its container, URL key and how to read the value(s) from a rig. `label`
    names a value where it isn't shown as stored; `dot` gives it a colour dot that always shows. */
 const FILTER_GROUPS = [
   { id: 'availabilityFilters', key: 'availability', get: r => availabilityOf(r), order: ['open', 'near', 'booked'],
@@ -294,8 +306,16 @@ const FILTER_GROUPS = [
   { id: 'typeFilters',       key: 'type',       get: r => r.type, order: ['Drillship', 'Semisubmersible', 'Jackup'] },
   { id: 'regionFilters',     key: 'region',     get: r => r.region, order: REGIONS },
   { id: 'countryFilters',    key: 'country',    get: r => r.country || NO_COUNTRY },
+  { id: 'environmentFilters', key: 'environment', get: r => r.environment || 'Benign', order: ENVIRONMENTS_ORDER },
+  { id: 'customerFilters',   key: 'customer',   get: r => r.derived.customer, getAll: rigCustomers },
   { id: 'statusFilters',     key: 'status',     get: r => r.derived.status, order: Object.keys(STATUSES) }
 ];
+
+function groupValues(g, rig) {
+  if (g.getAll) return g.getAll(rig);
+  const v = g.get(rig);
+  return v == null ? [] : [v];
+}
 
 /* ============================================
    SMALL HELPERS
@@ -373,6 +393,7 @@ function wireActions() {
       case 'clear-search': clearSearch(); break;
       case 'reset-filters': resetFilters(); break;
       case 'remove-filter': removeFilter(el.dataset.group, el.dataset.value); break;
+      case 'remove-changed': changedOnly = false; applyFilters(); break;
       case 'clear-group': clearGroup(el.dataset.group); break;
       case 'remove-search': clearSearch(); break;
       case 'toggle-legend': toggleLegend(); break;
@@ -382,6 +403,7 @@ function wireActions() {
       case 'detail-step': stepDetail(+el.dataset.step); break;
       case 'sort': sortTable(el.dataset.field); break;
       case 'open-changes': openChanges(); break;
+      case 'filter-changed': toggleChangedFilter(); break;
       case 'show-earlier': {
         const table = el.nextElementSibling, on = !table.classList.contains('show-earlier-rows');
         table.classList.toggle('show-earlier-rows', on);
@@ -406,14 +428,17 @@ function wireGlobalKeys() {
       if (selectedRigId) closeDetail(true);
       else if (sidebarOpen && window.matchMedia('(max-width: 768px)').matches) toggleSidebar();
     }
-    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]')) {
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]')) {
       const el = document.activeElement;
-      const typing = el && (el.tagName === 'TEXTAREA' || el.isContentEditable ||
+      const typing = el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable ||
         (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset)$/i.test(el.type)));
-      if (!typing) {
+      if (!typing && e.key === '/') {
         e.preventDefault();
         if (!sidebarOpen) toggleSidebar();
         document.getElementById('searchInput').focus();
+      } else if (!typing && selectedRigId && (e.key === '[' || e.key === ']')) {
+        e.preventDefault();
+        stepDetail(e.key === '[' ? -1 : 1);
       }
     }
   });
@@ -1014,32 +1039,43 @@ function setColorMode(mode) {
    count is how many rigs it would show given the other groups and the search,
    and options that would show none are disabled, so no combination is a dead end.
    ============================================ */
+function normalizeText(str) {
+  return String(str == null ? '' : str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
 const SEARCH_TEXT = new Map();
 function searchText(rig) {
   if (!SEARCH_TEXT.has(rig.id)) {
-    SEARCH_TEXT.set(rig.id, [rig.name, rig.contractor, rig.owner, rig.region, rig.country, rig.type, rig.derived.status, classLabel(rig), rig.note]
+    SEARCH_TEXT.set(rig.id, normalizeText([rig.name, rig.contractor, rig.owner, rig.region, rig.country, rig.type, rig.derived.status, classLabel(rig), rig.note]
       .concat(rig.contracts.map(k => (k.customer || '') + ' ' + (k.note || '')))
-      .join(' ').toLowerCase());
+      .join(' ')));
   }
   return SEARCH_TEXT.get(rig.id);
 }
 
 /* selections: { groupKey: [values] }; a missing or empty list means no filter.
    skipKey leaves one group out, which is how an option's count is worked out. */
-function rigMatches(rig, selections, search, skipKey) {
-  if (search && !searchText(rig).includes(search)) return false;
+function rigMatches(rig, selections, search, skipKey, onlyChanged) {
+  if (onlyChanged && (!HAS_CHANGES || !CHANGES.rigs[rig.id])) return false;
+  if (search) {
+    const hay = searchText(rig);
+    const terms = normalizeText(search).trim().split(/\s+/).filter(Boolean);
+    if (!terms.every(t => hay.includes(t))) return false;
+  }
   return FILTER_GROUPS.every(function (g) {
     const on = selections[g.key];
-    return g.key === skipKey || !on || !on.length || on.includes(g.get(rig));
+    return g.key === skipKey || !on || !on.length || groupValues(g, rig).some(v => on.includes(v));
   });
 }
 
-function facetCounts(rigs, selections, search) {
+function facetCounts(rigs, selections, search, onlyChanged) {
   const out = {};
   FILTER_GROUPS.forEach(function (g) {
     const counts = {};
     rigs.forEach(function (r) {
-      if (rigMatches(r, selections, search, g.key)) { const v = g.get(r); counts[v] = (counts[v] || 0) + 1; }
+      if (rigMatches(r, selections, search, g.key, onlyChanged)) {
+        groupValues(g, r).forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+      }
     });
     out[g.key] = counts;
   });
@@ -1048,9 +1084,10 @@ function facetCounts(rigs, selections, search) {
 
 function buildFilters() {
   FILTER_GROUPS.forEach(function (g) {
-    const values = [...new Set(RIG_DATA.map(g.get))].sort(function (a, b) {
+    const values = [...new Set(RIG_DATA.flatMap(r => groupValues(g, r)))].sort(function (a, b) {
       if (g.order) return g.order.indexOf(a) - g.order.indexOf(b);
       if (a === NO_COUNTRY || b === NO_COUNTRY) return a === NO_COUNTRY ? 1 : -1;
+      if (a === 'Undisclosed' || b === 'Undisclosed') return a === 'Undisclosed' ? 1 : -1;
       return a.localeCompare(b);
     });
     buildCheckboxGroup(g, values);
@@ -1106,13 +1143,13 @@ function getSelections() {
 }
 
 function getSearch() {
-  return document.getElementById('searchInput').value.toLowerCase().trim();
+  return normalizeText(document.getElementById('searchInput').value).trim();
 }
 
 /* Counts and disabled state follow the other groups and the search. A ticked option
    stays enabled even at zero, so it can always be unticked. */
 function updateFacets(selections, search) {
-  const counts = facetCounts(RIG_DATA, selections, search);
+  const counts = facetCounts(RIG_DATA, selections, search, changedOnly);
   FILTER_GROUPS.forEach(function (g) {
     document.getElementById(g.id).querySelectorAll('.filter-checkbox').forEach(function (label) {
       const cb = label.querySelector('input');
@@ -1128,12 +1165,13 @@ function applyFilters() {
   const search = getSearch();
   document.getElementById('searchClear').hidden = !search;
   const selections = getSelections();
-  filteredRigs = RIG_DATA.filter(r => rigMatches(r, selections, search));
+  filteredRigs = RIG_DATA.filter(r => rigMatches(r, selections, search, null, changedOnly));
 
   // a detail panel for a rig that is no longer shown would describe something off the map
   if (selectedRigId && !filteredRigs.some(r => r.id === selectedRigId)) closeDetail(false);
 
   applySort();
+  if (selectedRigId) updateDetailStepper();
   createMarkers(filteredRigs);
   // if the filter leaves nothing in view, bring the matching rigs into view
   if (map && currentView === 'map' && filteredRigs.length &&
@@ -1157,6 +1195,7 @@ function renderActiveFilters(selections) {
   const q = document.getElementById('searchInput').value.trim();
   const chips = [];
   if (q) chips.push('<button type="button" class="filter-chip" data-action="remove-search" aria-label="Remove search ' + escapeHtml(q) + '">“' + escapeHtml(q) + '” <span aria-hidden="true">×</span></button>');
+  if (changedOnly && HAS_CHANGES) chips.push('<button type="button" class="filter-chip" data-action="remove-changed" aria-label="Remove filter Changed since ' + escapeHtml(CHANGES.sinceLabel) + '">Changed since ' + escapeHtml(CHANGES.sinceLabel) + ' <span aria-hidden="true">×</span></button>');
   FILTER_GROUPS.forEach(function (g) {
     selections[g.key].forEach(function (v) {
       const name = g.label ? g.label(v) : v;
@@ -1183,12 +1222,16 @@ function removeFilter(groupId, value) {
   const cb = [...document.getElementById(groupId).querySelectorAll('input')].find(c => c.value === value);
   if (cb) cb.checked = false;
   applyFilters();
+  if ((groupId === 'regionFilters' || groupId === 'countryFilters') && currentView === 'map') fitToRigs(true);
 }
 
 function resetFilters() {
+  const hadPlace = getCheckedValues('regionFilters').length || getCheckedValues('countryFilters').length;
+  changedOnly = false;
   document.getElementById('searchInput').value = '';
   document.querySelectorAll('.filter-body input[type="checkbox"]').forEach(cb => { cb.checked = false; });
   applyFilters();
+  if (hadPlace && currentView === 'map') fitToRigs(true);
 }
 
 /* Each group's heading says how many of its options are ticked and offers a Clear. A
@@ -1209,15 +1252,24 @@ function setGroupOpen(section, open, remember) {
   section.querySelector('.filter-section-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
   section.querySelector('.filter-options').hidden = !open;
   if (!remember) return;
-  const closed = [...document.querySelectorAll('.filter-group')].filter(s => s.querySelector('.filter-options').hidden).map(s => s.dataset.group);
-  try { localStorage.setItem(SECTIONS_KEY, JSON.stringify(closed)); } catch (e) {}
+  const saved = {};
+  document.querySelectorAll('.filter-group').forEach(s => { saved[s.dataset.group] = !s.querySelector('.filter-options').hidden; });
+  try { localStorage.setItem(SECTIONS_KEY, JSON.stringify(saved)); } catch (e) {}
 }
 
-/* Open or closed is remembered per browser; Country starts closed */
+/* Open or closed is remembered per browser; groups marked data-default-closed start folded */
 function wireFilterSections() {
-  let closed = null;
-  try { closed = JSON.parse(localStorage.getItem(SECTIONS_KEY)); } catch (e) {}
-  if (Array.isArray(closed)) document.querySelectorAll('.filter-group').forEach(s => setGroupOpen(s, !closed.includes(s.dataset.group)));
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(SECTIONS_KEY)); } catch (e) {}
+  if (Array.isArray(saved)) {
+    document.querySelectorAll('.filter-group').forEach(s => {
+      if (!s.hasAttribute('data-default-closed')) setGroupOpen(s, !saved.includes(s.dataset.group));
+    });
+  } else if (saved && typeof saved === 'object') {
+    document.querySelectorAll('.filter-group').forEach(s => {
+      if (s.dataset.group in saved) setGroupOpen(s, !!saved[s.dataset.group]);
+    });
+  }
   document.querySelector('.filter-body').addEventListener('click', function (e) {
     const t = e.target.closest('.filter-section-toggle');
     if (t) setGroupOpen(t.closest('.filter-group'), t.getAttribute('aria-expanded') !== 'true', true);
@@ -1227,6 +1279,7 @@ function wireFilterSections() {
 function clearGroup(groupId) {
   document.getElementById(groupId).querySelectorAll('input:checked').forEach(cb => { cb.checked = false; });
   applyFilters();
+  if ((groupId === 'regionFilters' || groupId === 'countryFilters') && currentView === 'map') fitToRigs(true);
   // the Clear button hides itself; keep focus in the group
   document.getElementById(groupId).closest('.filter-group').querySelector('.filter-section-toggle').focus();
 }
@@ -1244,7 +1297,7 @@ function updateFilterCount(count) {
 function renderEmptyState(isEmpty, search) {
   document.getElementById('emptyState').hidden = !isEmpty;
   if (isEmpty) document.getElementById('emptyTitle').textContent = search
-    ? 'No rigs match “' + document.getElementById('searchInput').value.trim() + '”' + (FILTER_GROUPS.some(g => getCheckedValues(g.id).length) ? ' with these filters' : '')
+    ? 'No rigs match “' + document.getElementById('searchInput').value.trim() + '”' + (FILTER_GROUPS.some(g => getCheckedValues(g.id).length) || changedOnly ? ' with these filters' : '')
     : 'No rigs match your filters';
 }
 
@@ -1262,6 +1315,7 @@ function stateToHash() {
     const on = getCheckedValues(g.id);
     if (on.length) p.set(g.key, on.join(','));
   });
+  if (changedOnly && HAS_CHANGES) p.set('changed', '1');
   if (colorMode !== 'availability') p.set('color', colorMode);
   if (currentSort.field !== 'name' || !currentSort.asc) p.set('sort', (currentSort.asc ? '' : '-') + currentSort.field);
   if (selectedRigId) p.set('rig', selectedRigId);
@@ -1287,6 +1341,7 @@ function readHash() {
       cb.checked = wanted.includes(cb.value);
     });
   });
+  changedOnly = HAS_CHANGES && p.get('changed') === '1';
   const mode = p.get('color') === 'contractor' ? 'contractor' : 'availability';
   if (mode !== colorMode) {
     colorMode = mode;
@@ -1448,6 +1503,11 @@ function openChanges() {
   const filtered = filteredRigs.length < RIG_DATA.length;
   const removed = filtered ? [] : Object.keys(CHANGES.rigs).filter(id => !RIG_BY_ID[id]);
   document.getElementById('changesTitle').textContent = 'Changes since ' + CHANGES.sinceLabel;
+  const fBtn = document.getElementById('changesFilterBtn');
+  if (fBtn) {
+    fBtn.hidden = !changedOnly && !shown.length;
+    fBtn.textContent = changedOnly ? 'Show all rigs' : 'Filter to changed rigs';
+  }
   const sections = CHANGE_GROUPS.map(function (g) {
     const rigs = shown.filter(r => CHANGES.rigs[r.id].group === g[0]).sort((a, b) => a.name.localeCompare(b.name));
     const gone = removed.filter(id => CHANGES.rigs[id].group === g[0]);
@@ -1465,6 +1525,13 @@ function openChanges() {
     (sections || '<p class="changes-intro">No changes among the rigs shown.</p>');
   document.getElementById('changesDialog').showModal();
   document.getElementById('changesBody').scrollTop = 0;
+}
+
+function toggleChangedFilter() {
+  changedOnly = !changedOnly;
+  document.getElementById('changesDialog').close();
+  applyFilters();
+  if (currentView === 'map') fitToRigs(true);
 }
 
 /* Closing the dialog hands focus back to the Changes button, so open the rig after that */
@@ -1561,13 +1628,20 @@ function runwayBlock(rig) {
     '</div>';
 }
 
-/* Step through the rigs in the list's order without closing the panel */
+/* Step through the filtered rigs without closing the panel (works in Map, List and Insights) */
 function stepDetail(step) {
   const i = filteredRigs.findIndex(r => r.id === selectedRigId);
   const rig = filteredRigs[i + step];
   if (!rig) return;
-  const row = document.querySelector('.list-row[data-rig-id="' + rig.id + '"] .row-link');
-  openDetail(rig, row, { keepFocus: true });
+  if (currentView === 'map') {
+    openDetail(rig, null, { keepFocus: true, noReveal: true });
+    focusRig(rig.id, { keepFocus: true, alreadyOpen: true });
+  } else {
+    const row = currentView === 'list'
+      ? document.querySelector('.list-row[data-rig-id="' + rig.id + '"] .row-link')
+      : document.querySelector('.gantt-row[data-rig-id="' + rig.id + '"]');
+    openDetail(rig, row, { keepFocus: true });
+  }
   // at either end of the list the pressed button disables itself; keep focus in the footer
   const btn = document.getElementById(step < 0 ? 'detailPrev' : 'detailNext');
   if (btn.disabled) document.getElementById(step < 0 ? 'detailNext' : 'detailPrev').focus();
@@ -1576,7 +1650,7 @@ function stepDetail(step) {
 function updateDetailStepper() {
   const foot = document.getElementById('detailFooter');
   const i = filteredRigs.findIndex(r => r.id === selectedRigId);
-  foot.hidden = currentView !== 'list' || i < 0 || filteredRigs.length < 2;
+  foot.hidden = i < 0 || filteredRigs.length < 2;
   if (foot.hidden) return;
   const prev = filteredRigs[i - 1], next = filteredRigs[i + 1];
   const pb = document.getElementById('detailPrev'), nb = document.getElementById('detailNext');
@@ -1663,7 +1737,7 @@ function openDetail(rig, opener, opts) {
   document.querySelector('.main-content').classList.add('panel-open');
   const row = document.querySelector('.list-row[data-rig-id="' + rig.id + '"]');
   if (row && currentView === 'list') row.scrollIntoView({ block: 'nearest' });
-  revealBesidePanel(rig);
+  if (!(opts && opts.noReveal)) revealBesidePanel(rig);
   updateDetailStepper();
   document.getElementById('detailBody').scrollTop = 0;
   if (!(opts && opts.keepFocus)) document.getElementById('detailClose').focus();
@@ -1887,9 +1961,11 @@ function exportCSV() {
     ['Water Depth (ft)', r => r.waterDepth_ft], ['Hookload (t)', r => r.hookload_tons], ['Build Year', r => r.buildYear],
     ['Region', r => r.region], ['Country', r => r.country], ['Latitude', r => r.lat], ['Longitude', r => r.lng],
     ['Position', r => r.position], ['Status', r => r.derived.status],
+    ['Availability', r => AVAILABILITY[availabilityOf(r)]],
     ['Customer', r => r.derived.customer], ['Contract Start', r => r.derived.shown && r.derived.shown.k.start],
     ['Contract End', r => r.derived.shown && r.derived.shown.k.end], ['Day Rate (USD)', r => r.derived.dayRate],
     ['Firmness', r => r.derived.firmness], ['Booked To', r => r.derived.bookedToLabel],
+    ['Disclosed Backlog (USD)', r => r.derived.backlog > 0 ? Math.round(r.derived.backlog) : null],
     ['All Contracts', r => r.contracts.map(k => (k.customer || 'Undisclosed') + ' ' + (k.start || '?') + '–' + (k.end || '?') +
       (k.dayRate != null ? ' @ $' + k.dayRate : '') + ' (' + k.firmness + ')').join('; ')],
     ['Source', r => r.source], ['Source Date', r => r.asOf], ['Note', r => r.note], ['Data As Of', () => DATA_AS_OF]
@@ -1914,11 +1990,11 @@ function exportCSV() {
   announce('Exported ' + filteredRigs.length + ' rigs to CSV');
 }
 
-function focusRig(rigId) {
+function focusRig(rigId, opts) {
   const rig = RIG_BY_ID[rigId];
   if (!rig) return;
-  setView('map');
-  if (!map) { openDetail(rig); return; }
+  if (currentView !== 'map') setView('map');
+  if (!map) { if (!(opts && opts.alreadyOpen)) openDetail(rig, null, opts); return; }
   map.invalidateSize();
   // One glide straight to the final view: deep enough that the rig is out of its cluster
   // (markercluster's __parent is the deepest cluster holding it, drawn up to its _zoom), and
@@ -1926,7 +2002,7 @@ function focusRig(rigId) {
   const marker = markersById[rig.id], at = L.latLng(rig.lat, rig.lng);
   const deepest = marker && marker.__parent ? marker.__parent._zoom : null;
   const zoom = Math.min(map.getMaxZoom(), Math.max(7, deepest == null ? 7 : deepest + 1));
-  glideTo(centreBesidePanel(at, zoom) || at, zoom, function () { showMarkerThenOpen(rig); });
+  glideTo(centreBesidePanel(at, zoom) || at, zoom, function () { showMarkerThenOpen(rig, opts); });
 }
 
 /* Open a rig's details once its marker can be seen. Rigs at the same spot stay clustered even
@@ -1934,15 +2010,19 @@ function focusRig(rigId) {
    map on the cluster, a second pan). The cluster layer ignores that while it is still animating
    the zoom the glide ended with, so wait for it. The marker is looked up afresh each time: a filter
    change during the glide rebuilds every marker, and one that no longer matches has none. */
-function showMarkerThenOpen(rig) {
+function showMarkerThenOpen(rig, opts) {
+  const finish = function () {
+    if (opts && opts.alreadyOpen) { if (selectedRigId === rig.id) highlightSelectedMarker(); }
+    else openDetail(rig, null, opts);
+  };
   const marker = markersById[rig.id];
-  if (!marker || !markerLayer.hasLayer(marker) || marker.getElement() || !markerLayer.getVisibleParent) { openDetail(rig); return; }
-  if (markerLayer._inZoomAnimation) { markerLayer.once('animationend', function () { showMarkerThenOpen(rig); }); return; }
+  if (!marker || !markerLayer.hasLayer(marker) || marker.getElement() || !markerLayer.getVisibleParent) { finish(); return; }
+  if (markerLayer._inZoomAnimation) { markerLayer.once('animationend', function () { showMarkerThenOpen(rig, opts); }); return; }
   const cluster = markerLayer.getVisibleParent(marker);
   if (cluster && cluster !== marker && cluster.spiderfy && cluster.getElement && cluster.getElement()) {
-    markerLayer.once('spiderfied', function () { openDetail(rig); });
+    markerLayer.once('spiderfied', finish);
     cluster.spiderfy();
-  } else markerLayer.zoomToShowLayer(marker, function () { openDetail(rig); });
+  } else markerLayer.zoomToShowLayer(marker, finish);
 }
 
 /* ============================================

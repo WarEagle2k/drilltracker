@@ -323,7 +323,10 @@ function headline(rigs) {
     '<div class="viz-tile"><div class="viz-tile-label">Forward floater rate</div>' +
       '<div class="viz-tile-value">' + (fr.fwd ? fmtK(fr.fwd) : '—') +
         (delta != null ? ' <span class="viz-delta">' + (delta >= 0 ? '▲ ' : '▼ ') + Math.abs(Math.round(delta * 100)) + '%</span>' : '') + '</div>' +
-      '<div class="viz-tile-sub">' + (fr.fwd ? 'median of ' + plural(fr.fwdN, 'disclosed rate') + ' starting later, vs ' + fmtK(fr.now) + ' running now (' + fr.nowN + ')' : 'no disclosed future floater rates in this selection') + '</div></div>' +
+      '<div class="viz-tile-sub">' + (fr.fwd
+        ? 'median of ' + plural(fr.fwdN, 'disclosed rate') + ' starting later' +
+          (fr.now != null ? ', vs ' + fmtK(fr.now) + ' running now (' + fr.nowN + ')' : ' (none running now)')
+        : 'no disclosed future floater rates in this selection') + '</div></div>' +
   '</div>';
 }
 
@@ -459,9 +462,15 @@ function drawRates(id, rigs) {
   }
   const now = '<line class="viz-ref" x1="' + x(AS_OF.getTime()) + '" x2="' + x(AS_OF.getTime()) + '" y1="' + (M.t + 12) + '" y2="' + (H - M.b) + '"/>' +
     '<text class="viz-annot viz-annot--muted" x="' + (x(AS_OF.getTime()) - 5) + '" y="' + (H - M.b - 6) + '" text-anchor="end">Now</text>';
-  const placed = pts.map(p => Object.assign({}, p, { px: x(p.t.getTime()), py: y(p.rate) }));
+  const fr = forwardRates(rigs);
+  const medLine = fr.now != null
+    ? '<line class="viz-total" x1="' + M.l + '" x2="' + (W - M.r) + '" y1="' + y(fr.now) + '" y2="' + y(fr.now) + '"/>' +
+      '<text class="viz-annot viz-annot--muted" x="' + (W - M.r) + '" y="' + (y(fr.now) - 4) + '" text-anchor="end">Current floater median ' + fmtK(fr.now) + '</text>'
+    : '';
+  const placed = pts.map(p => Object.assign({}, p, { px: x(p.t.getTime()), py: y(p.rate) }))
+    .sort((a, b) => a.t - b.t || a.rate - b.rate);
   // later points on top; the highest rate gets a direct label
-  const dots = placed.slice().sort((a, b) => a.t - b.t).map(p =>
+  const dots = placed.map(p =>
     shapePath(p.type, p.px, p.py) + ' class="viz-dot viz-fill--' + TYPE_KEY[p.type] + '"/>').join('');
   const firm = placed.filter(p => p.x.k.firmness === 'firm');
   const top = (firm.length ? firm : placed).reduce((a, b) => (b.rate > a.rate ? b : a));
@@ -471,32 +480,64 @@ function drawRates(id, rigs) {
     '<text class="viz-annot viz-top-label" x="' + Math.min(top.px + 4, W - M.r) + '" y="' + ly + '" text-anchor="end">' +
     escapeHtml(W < 480 ? 'Top firm: ' + top.rig.name + ' · ' + fmtK(top.rate)
       : 'Highest firm rate: ' + top.rig.name + ' · ' + fmtK(top.rate) + ' from ' + top.x.k.start) + '</text>';
-  plotOf(id).innerHTML = '<svg class="viz-svg viz-live" width="' + W + '" height="' + H + '" role="img" aria-label="' +
-    escapeHtml('Disclosed day rates by contract start date, ' + pts.length + ' rate periods. Full list in the table view.') + '">' +
-    grid + now + dots + lbl + xt + '<circle class="viz-focus-ring" r="9" visibility="hidden"/>' +
+  plotOf(id).innerHTML = '<svg class="viz-svg viz-live" width="' + W + '" height="' + H + '" tabindex="0" role="img" aria-label="' +
+    escapeHtml('Disclosed day rates by contract start date, ' + pts.length + ' rate periods. Use left and right arrows to step through rates, Enter to open rig details. Full list in the table view.') + '">' +
+    grid + now + medLine + dots + lbl + xt + '<circle class="viz-focus-ring" r="9" visibility="hidden"/>' +
     '<rect class="viz-hit" x="' + M.l + '" y="' + M.t + '" width="' + (W - M.l - M.r) + '" height="' + (H - M.t - M.b) + '"/></svg>';
 
   // the label hangs left of its point; if that runs past the axis, it hangs right instead
-  const svg = plotOf(id).querySelector('svg'), ring = svg.querySelector('.viz-focus-ring');
+  const svg = plotOf(id).querySelector('svg'), ring = svg.querySelector('.viz-focus-ring'), hit = svg.querySelector('.viz-hit');
   const topLabel = svg.querySelector('.viz-top-label');
   if (topLabel.getBBox().x < M.l + 4) {
     topLabel.setAttribute('text-anchor', 'start');
     topLabel.setAttribute('x', Math.max(M.l + 4, Math.min(top.px - 4, W - M.r - topLabel.getBBox().width)));
   }
-  // nearest-point hover: the pointer only has to be closest, not dead-centre
-  function readPoint(e) {
+  let active = null, kIdx = placed.length - 1;
+  function showPoint(p, cx, cy, source) {
+    active = p;
+    ring.setAttribute('cx', p.px); ring.setAttribute('cy', p.py); ring.setAttribute('visibility', 'visible');
+    hit.style.cursor = 'pointer';
+    showTip({ title: p.rig.name, rows: [{ value: fmtRate(p.rate) + '/day', label: p.type, swatch: 'var(--type-' + TYPE_KEY[p.type] + ')' }],
+      note: (p.x.k.customer || 'Undisclosed customer') + ' · ' + p.x.k.start + ' – ' + (p.x.k.end || 'undisclosed') +
+        (p.x.k.firmness !== 'firm' ? ' · ' + FIRMNESS[p.x.k.firmness] : '') + ' · select for details' }, cx, cy, source);
+  }
+  function nearestPoint(e) {
     const r = svg.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
     let best = null, bd = 28 * 28;
     placed.forEach(p => { const d = (p.px - mx) * (p.px - mx) + (p.py - my) * (p.py - my); if (d < bd) { bd = d; best = p; } });
-    if (!best) { ring.setAttribute('visibility', 'hidden'); hideTip(); return; }
-    ring.setAttribute('cx', best.px); ring.setAttribute('cy', best.py); ring.setAttribute('visibility', 'visible');
-    showTip({ title: best.rig.name, rows: [{ value: fmtRate(best.rate) + '/day', label: best.type, swatch: 'var(--type-' + TYPE_KEY[best.type] + ')' }],
-      note: (best.x.k.customer || 'Undisclosed customer') + ' · ' + best.x.k.start + ' – ' + (best.x.k.end || 'undisclosed') +
-        (best.x.k.firmness !== 'firm' ? ' · ' + FIRMNESS[best.x.k.firmness] : '') }, e.clientX, e.clientY);
+    return best;
+  }
+  // nearest-point hover: the pointer only has to be closest, not dead-centre
+  function readPoint(e) {
+    const best = nearestPoint(e);
+    if (!best) { active = null; hit.style.cursor = ''; ring.setAttribute('visibility', 'hidden'); hideTip(); return; }
+    kIdx = placed.indexOf(best);
+    showPoint(best, e.clientX, e.clientY);
   }
   svg.addEventListener('pointermove', readPoint);
   svg.addEventListener('pointerdown', readPoint);
-  svg.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { ring.setAttribute('visibility', 'hidden'); hideTip(); } });
+  svg.addEventListener('click', function (e) {
+    const best = nearestPoint(e);
+    if (best) { hideTip(); openDetail(best.rig, svg); }
+  });
+  svg.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { active = null; hit.style.cursor = ''; ring.setAttribute('visibility', 'hidden'); hideTip(); } });
+  svg.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (active) { e.preventDefault(); hideTip(); openDetail(active.rig, svg); }
+      return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    kIdx = e.key === 'Home' ? 0 : e.key === 'End' ? placed.length - 1 : Math.max(0, Math.min(placed.length - 1, kIdx + (e.key === 'ArrowRight' ? 1 : -1)));
+    const p = placed[kIdx], r = svg.getBoundingClientRect();
+    showPoint(p, r.left + p.px, r.top + p.py, 'focus');
+  });
+  svg.addEventListener('focus', function () {
+    if (!svg.matches(':focus-visible')) return;
+    const p = placed[kIdx], r = svg.getBoundingClientRect();
+    showPoint(p, r.left + p.px, r.top + p.py, 'focus');
+  });
+  svg.addEventListener('blur', function () { if (tipSource === 'focus') { ring.setAttribute('visibility', 'hidden'); hideTip('focus'); } });
   const older = all.length - pts.length;
   document.querySelector('#' + id + ' .viz-foot').textContent = older ? plural(older, 'rate period') + ' starting before 2022 not shown; they are in the table.' : '';
   setTable(id, ['Rig', 'Type', 'Customer', 'Start', 'End', 'Day rate', 'Terms'],
@@ -511,6 +552,7 @@ function drawRunway(id, rigs) {
   const W = widthOf(id), narrow = W < 560, LW = narrow ? 116 : 168, CH = 24, GAP = 2, TOP = 22;
   const cw = (W - LW) / rw.quarters.length;
   const H = TOP + rw.rows.length * (CH + GAP);
+  const activeContractors = getCheckedValues('contractorFilters');
   // label every quarter, every other one or one a year: whichever leaves room for the text
   const labelW = narrow ? 40 : 52, every = [1, 2, 4].find(k => cw * k >= labelW) || 4;
   let head = '';
@@ -521,9 +563,13 @@ function drawRunway(id, rigs) {
   let body = '';
   rw.rows.forEach(function (row, j) {
     const yy = TOP + j * (CH + GAP);
-    body += '<circle cx="6" cy="' + (yy + CH / 2) + '" r="4" style="fill:' + getContractorColor(row.contractor) + '"/>' +
+    const pressed = activeContractors.includes(row.contractor);
+    body += '<g class="viz-filter-mark" role="button" tabindex="0" data-filter-group="contractorFilters" data-filter-value="' + escapeHtml(row.contractor) +
+      '" aria-pressed="' + pressed + '" aria-label="' + escapeHtml(row.contractor + ', ' + plural(row.n, 'rig') + (pressed ? '. Remove this filter' : '. Show only these')) + '">' +
+      '<rect class="viz-hit" x="0" y="' + yy + '" width="' + (LW - 2) + '" height="' + CH + '" rx="3"/>' +
+      '<circle cx="6" cy="' + (yy + CH / 2) + '" r="4" style="fill:' + getContractorColor(row.contractor) + '"/>' +
       '<text class="viz-label" x="16" y="' + (yy + CH / 2 + 4) + '"><title>' + escapeHtml(row.contractor + ', ' + plural(row.n, 'rig')) + '</title>' +
-        '<tspan class="viz-label-name">' + escapeHtml(row.contractor) + '</tspan> <tspan class="viz-label-n">' + row.n + '</tspan></text>';
+        '<tspan class="viz-label-name">' + escapeHtml(row.contractor) + '</tspan> <tspan class="viz-label-n">' + row.n + '</tspan></text></g>';
     row.cells.forEach(function (c, i) {
       const bin = c.booked === 0 ? 0 : Math.max(1, Math.ceil(c.share * 5));
       body += '<rect class="viz-cell viz-seq-' + bin + '" x="' + (LW + cw * i + GAP / 2) + '" y="' + yy + '" width="' + (cw - GAP) + '" height="' + CH + '" rx="2"' +
@@ -531,8 +577,8 @@ function drawRunway(id, rigs) {
               note: c.booked + ' of ' + plural(row.n, 'rig') + ' with awarded work' }) + '/>';
     });
   });
-  plotOf(id).innerHTML = '<svg class="viz-svg" width="' + W + '" height="' + H + '" role="img" aria-label="' +
-    escapeHtml('Share of each contractor\'s rigs with awarded work, by quarter. Values are in the table view.') + '">' + head + body + '</svg>';
+  plotOf(id).innerHTML = '<svg class="viz-svg" width="' + W + '" height="' + H + '" role="group" aria-label="' +
+    escapeHtml('Share of each contractor\'s rigs with awarded work, by quarter. Select a contractor to filter; full values are in the table view.') + '">' + head + body + '</svg>';
   // shorten any name that would run into the first column; the full name is in its title
   plotOf(id).querySelectorAll('.viz-label').forEach(function (t) {
     const name = t.querySelector('.viz-label-name'), full = name.textContent;
@@ -548,19 +594,29 @@ function drawRunway(id, rigs) {
 function drawCustomers(id, rigs) {
   const all = customerExposure(rigs), unknown = all.find(c => c.label === 'Undisclosed');
   const list = all.filter(c => c !== unknown).slice(0, 10).concat(unknown ? [unknown] : []);
-  const W = widthOf(id), LW = 128, RH = 26, H = Math.max(40, list.length * RH + 4), VW = 64;
+  const W = widthOf(id), LW = 136, RH = 26, H = Math.max(40, list.length * RH + 4), VW = 64;
   if (!list.length) { plotOf(id).innerHTML = '<p class="viz-empty">No awarded work with a published end in this selection.</p>'; setTable(id, ['Customer'], []); return; }
+  const activeCustomers = getCheckedValues('customerFilters');
   const x = scale(0, Math.max(...list.map(c => c.value)), LW, W - VW);
   const marks = list.map(function (c, i) {
     const yy = i * RH + 4, w = Math.max(2, x(c.value) - LW);
-    return '<g class="viz-mark" tabindex="0"' + tip({ title: c.label, rows: [{ value: fmtYears(c.value), label: 'rig-years of awarded work' }],
-        note: 'after ' + DATA_AS_OF_LABEL }) + ' aria-label="' + escapeHtml(c.label + ': ' + fmtYears(c.value) + ' rig-years') + '">' +
-      '<rect class="viz-hit" x="0" y="' + (yy - 4) + '" width="' + W + '" height="' + RH + '"/>' +
-      '<text class="viz-label" x="' + (LW - 8) + '" y="' + (yy + 13) + '" text-anchor="end">' + escapeHtml(c.label) + '</text>' +
+    const pressed = activeCustomers.includes(c.label);
+    return '<g class="viz-mark viz-filter-mark" role="button" tabindex="0" data-filter-group="customerFilters" data-filter-value="' + escapeHtml(c.label) +
+      '" aria-pressed="' + pressed + '"' + tip({ title: c.label, rows: [{ value: fmtYears(c.value), label: 'rig-years of awarded work' }],
+        note: 'after ' + DATA_AS_OF_LABEL + ' · select to ' + (pressed ? 'remove filter' : 'filter') }) +
+      ' aria-label="' + escapeHtml(c.label + ': ' + fmtYears(c.value) + ' rig-years' + (pressed ? '. Remove this filter' : '. Show only these')) + '">' +
+      '<rect class="viz-hit" x="0" y="' + (yy - 3) + '" width="' + W + '" height="' + RH + '" rx="3"/>' +
+      '<text class="viz-label" x="' + (LW - 8) + '" y="' + (yy + 13) + '" text-anchor="end"><title>' + escapeHtml(c.label) + '</title>' +
+        '<tspan class="viz-label-name">' + escapeHtml(c.label) + '</tspan></text>' +
       '<path class="' + (c.label === 'Undisclosed' ? 'viz-fill--deemph' : 'viz-fill--accent') + '" d="' + barPath(LW, yy + 2, w, 16, true) + '"/>' +
       '<text class="viz-value" x="' + (LW + w + 6) + '" y="' + (yy + 14) + '">' + fmtYears(c.value) + '</text></g>';
   }).join('');
   plotOf(id).innerHTML = '<svg class="viz-svg" width="' + W + '" height="' + H + '" role="group" aria-label="Rig-years of awarded work by customer">' + marks + '</svg>';
+  // trim customer names that would clip off the left edge; full name stays in <title> and tooltip
+  plotOf(id).querySelectorAll('.viz-label').forEach(function (t) {
+    const name = t.querySelector('.viz-label-name'), full = name.textContent;
+    for (let k = full.length - 1; k > 3 && t.getComputedTextLength() > LW - 12; k--) name.textContent = full.slice(0, k).trim() + '…';
+  });
   setTable(id, ['Customer', 'Rig-years'], all.map(c => [c.label, fmtYears(c.value)]));
 }
 
@@ -584,13 +640,13 @@ function mixList(title, entries, groupId) {
     '<span class="viz-mix-value">' + e.value + '</span></button>').join('') + '</div>';
 }
 
-/* Toggle the matching sidebar checkbox, then put focus back on the same row in the new render */
-function toggleMixFilter(groupId, value) {
+/* Toggle the matching sidebar checkbox, then put focus back on the same row/mark in the new render */
+function toggleChartFilter(groupId, value, selector, groupAttr, valAttr) {
   const cb = [...document.getElementById(groupId).querySelectorAll('input')].find(c => c.value === value);
   if (!cb) return;
   cb.checked = !cb.checked;
   applyFilters();
-  const again = [...document.querySelectorAll('.viz-mix-row')].find(b => b.dataset.mixGroup === groupId && b.dataset.mixValue === value);
+  const again = [...document.querySelectorAll(selector)].find(b => b.dataset[groupAttr] === groupId && b.dataset[valAttr] === value);
   if (again) again.focus();
 }
 
@@ -611,7 +667,7 @@ function drawTimeline(id, rigs) {
   const host = plotOf(id);
   if (!rows.length) { host.innerHTML = '<p class="viz-empty">No datable contracts in this selection.</p>'; setTable(id, ['Rig'], []); return; }
   const minT = new Date(AS_OF.getFullYear() - 1, 0, 1).getTime();
-  const ends = rows.flatMap(x => x.segs.filter(s => s.k.firmness !== 'option').map(s => s.e ? s.e.getTime() : 0));
+  const ends = rows.flatMap(x => x.segs.map(s => s.e ? s.e.getTime() : 0));
   const maxT = Math.max(addMonths(AS_OF, 12).getTime(), ...ends);
   const pos = t => Math.max(0, Math.min(100, ((t - minT) / (maxT - minT)) * 100));
   const tickHtml = [], axisHtml = [];
@@ -633,7 +689,8 @@ function drawTimeline(id, rigs) {
           '" style="left:' + left + '%;width:' + Math.max(0.6, right - left) + '%"></div>';
       }).join('');
       const label = x.r.name + ' — ' + d.status + ', booked to ' + d.bookedToLabel;
-      return '<div class="gantt-row" role="button" tabindex="0"' + tip({ title: x.r.name, rows: x.segs.map(s => ({
+      const tipSegs = x.segs.filter(s => !s.e || s.e.getTime() >= minT);
+      return '<div class="gantt-row" role="button" tabindex="0"' + tip({ title: x.r.name, rows: (tipSegs.length ? tipSegs : x.segs.slice(-1)).map(s => ({
           value: (s.k.customer || 'Undisclosed'), label: s.k.start + ' – ' + (s.k.end || 'undisclosed') + (s.k.dayRate ? ' · ' + fmtK(s.k.dayRate) : ''),
           swatch: 'var(--firm-' + s.k.firmness + ')' })), note: d.status + ' · booked to ' + d.bookedToLabel + ' · click for details' }) +
         ' aria-label="' + escapeHtml(label + '. Show details.') + '" data-rig-id="' + escapeHtml(x.r.id) + '">' +
@@ -683,12 +740,12 @@ function renderInsights() {
     card('vizCoverage', 'How much of the fleet is booked', 'Rigs under contract each month for three years, by how firm the contract is', {
       wide: true, legend: firmLegend, foot: 'Contracts with no published end are counted for ' + OPEN_END_MONTHS + ' months.' }) +
     '<div class="viz-grid-2">' +
-      card('vizRollOff', 'When rigs come free', 'Rigs by the quarter their booked work ends · <span class="viz-key viz-fill--accent"></span> within ' + NEAR_TERM_MONTHS + ' months', { foot: ' ' }) +
-      card('vizRates', 'Day rates by start date', 'Each disclosed rate period', { legend: typeLegend, foot: ' ' }) +
+      card('vizRollOff', 'When rigs come free', 'Rigs by the quarter their booked work ends · <span class="viz-key viz-fill--accent"></span> quarters starting within ' + NEAR_TERM_MONTHS + ' months', { foot: ' ' }) +
+      card('vizRates', 'Day rates by start date', 'Each disclosed rate period · select a point for rig details', { legend: typeLegend, foot: ' ' }) +
     '</div>' +
-    card('vizRunway', 'Contractor runway', 'Share of each contractor\'s rigs with awarded work, by quarter (options excluded)', { wide: true, legend: scaleLegend }) +
+    card('vizRunway', 'Contractor runway', 'Share of each contractor\'s rigs with awarded work, by quarter (options excluded) · select a contractor to filter', { wide: true, legend: scaleLegend }) +
     '<div class="viz-grid-2">' +
-      card('vizCustomers', 'Who the work is for', 'Rig-years of awarded work after ' + DATA_AS_OF_LABEL + ', top 10 customers') +
+      card('vizCustomers', 'Who the work is for', 'Rig-years of awarded work after ' + DATA_AS_OF_LABEL + ', top 10 customers · select a bar to filter') +
       card('vizMix', 'Fleet mix', 'Rigs shown by status, type and region · select a row to filter by it') +
     '</div>' +
     card('vizTimeline', 'Contract timeline', plural(rigs.filter(r => r.derived.contracts.some(x => x.s)).length, 'rig') +
@@ -709,12 +766,21 @@ function renderInsights() {
     wireTips(host);
     host.addEventListener('click', function (e) {
       const mix = e.target.closest('.viz-mix-row');
-      if (mix) return toggleMixFilter(mix.dataset.mixGroup, mix.dataset.mixValue);
+      if (mix) return toggleChartFilter(mix.dataset.mixGroup, mix.dataset.mixValue, '.viz-mix-row', 'mixGroup', 'mixValue');
+      const fm = e.target.closest('.viz-filter-mark');
+      if (fm) return toggleChartFilter(fm.dataset.filterGroup, fm.dataset.filterValue, '.viz-filter-mark', 'filterGroup', 'filterValue');
       const b = e.target.closest('[data-viz-toggle]');
       if (!b) return;
       const on = b.getAttribute('aria-pressed') !== 'true';
       if (on) vizTableOn.add(b.dataset.vizToggle); else vizTableOn.delete(b.dataset.vizToggle);
       showCardTable(b.dataset.vizToggle, on);
+    });
+    host.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const fm = e.target.closest('.viz-filter-mark');
+      if (!fm) return;
+      e.preventDefault();
+      toggleChartFilter(fm.dataset.filterGroup, fm.dataset.filterValue, '.viz-filter-mark', 'filterGroup', 'filterValue');
     });
   }
 }
