@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Runs every local check that CI runs, in one command.
      node scripts/check.js          syntax, validators, unit tests, changes & asset stamps
-     node scripts/check.js --a11y   also run headless Chrome axe-core checks */
+     node scripts/check.js --a11y   also run headless Chrome smoke & axe-core checks */
 const path = require('path');
 const { execFileSync } = require('child_process');
 

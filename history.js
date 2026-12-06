@@ -388,7 +388,7 @@ const state = { families: new Set(MODEL.families.map(f => f.key)), type: 'all', 
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   if (p.get('view') === 'list') state.view = 'list';
-  if (p.get('type') && (TYPES[p.get('type')] || p.get('type') === 'all')) state.type = p.get('type');
+  if (p.get('type') && (Object.hasOwn(TYPES, p.get('type')) || p.get('type') === 'all')) state.type = p.get('type');
   if (p.get('era') && ERAS.some(e => e.id === p.get('era'))) state.era = p.get('era');
   if (p.get('q')) state.q = p.get('q');
   if (p.get('family')) {

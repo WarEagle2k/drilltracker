@@ -19,9 +19,11 @@ if (!CHROME) { console.error('Chrome not found. Set CHROME_PATH.'); process.exit
 const TOUR_VERSION = fs.readFileSync(path.join(ROOT, 'tour.js'), 'utf8').match(/TOUR_VERSION = '([^']+)'/)[1];
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const server = http.createServer(function (req, res) {
-  const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
-  const file = path.join(ROOT, rel);
-  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+  let rel;
+  try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html'; }
+  catch (e) { res.writeHead(400); res.end(); return; }
+  const file = path.resolve(ROOT, rel);
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 });
@@ -31,28 +33,34 @@ async function withChrome(fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'smoke-chrome-'));
   const proc = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=' + port,
     '--user-data-dir=' + dir, '--window-size=1440,900', 'about:blank'], { stdio: 'ignore' });
-  let target;
-  for (let i = 0; i < 200 && !target; i++) {
-    await sleep(100);
-    try { target = (await (await fetch('http://127.0.0.1:' + port + '/json')).json()).find(t => t.type === 'page'); } catch (e) {}
+  let ws = null;
+  try {
+    let target;
+    for (let i = 0; i < 200 && !target; i++) {
+      await sleep(100);
+      try { target = (await (await fetch('http://127.0.0.1:' + port + '/json')).json()).find(t => t.type === 'page'); } catch (e) {}
+    }
+    if (!target) throw new Error('Chrome did not start');
+    ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((res, rej) => { ws.addEventListener('open', res); ws.addEventListener('error', rej); });
+    let id = 0; const pending = new Map(); const errors = [];
+    ws.addEventListener('message', function (e) {
+      const m = JSON.parse(e.data);
+      if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+      if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+    });
+    const send = (method, params) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    const evaluate = async expr => {
+      const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+      if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed');
+      return r.result.result.value;
+    };
+    return await fn(send, evaluate, errors);
+  } finally {
+    if (ws) try { ws.close(); } catch (e) {}
+    proc.kill();
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
   }
-  if (!target) { proc.kill(); throw new Error('Chrome did not start'); }
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.addEventListener('open', res); ws.addEventListener('error', rej); });
-  let id = 0; const pending = new Map(); const errors = [];
-  ws.addEventListener('message', function (e) {
-    const m = JSON.parse(e.data);
-    if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
-  });
-  const send = (method, params) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
-  const evaluate = async expr => {
-    const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
-    if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed');
-    return r.result.result.value;
-  };
-  try { return await fn(send, evaluate, errors); }
-  finally { ws.close(); proc.kill(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
 }
 
 async function main() {
@@ -74,10 +82,11 @@ async function main() {
       await sleep(250);
       await evaluate("localStorage.setItem('drilltracker-tour', '" + TOUR_VERSION + "')");
       errors.length = 0;
-      await send('Page.navigate', { url: base + (page || '') + '?smoke=' + Date.now() + (hash || '') });
-      const ready = page
+      const tok = '?smoke=' + Date.now();
+      await send('Page.navigate', { url: base + (page || '') + tok + (hash || '') });
+      const ready = "location.search === '" + tok + "' && " + (page
         ? "document.readyState === 'complete' && !!document.querySelector('.hx-family, .hx-row')"
-        : "document.readyState === 'complete' && typeof filteredRigs !== 'undefined' && filteredRigs.length > 0";
+        : "document.readyState === 'complete' && typeof filteredRigs !== 'undefined' && filteredRigs.length > 0");
       for (let i = 0; i < 40; i++) { await sleep(100); if (await evaluate(ready)) break; }
       await sleep(300);
     }
@@ -142,10 +151,11 @@ async function main() {
       const beforeId = selectedRigId;
       document.dispatchEvent(new KeyboardEvent('keydown', { key: ']', bubbles: true }));
       const stepped = selectedRigId !== beforeId;
-      return { hasOptSub, stepperVisible, hiRow, previewed, stepped };
+      const noMainScroll = document.querySelector('.main-content').scrollLeft === 0;
+      return { hasOptSub, stepperVisible, hiRow, previewed, stepped, noMainScroll };
     })()`);
     check('Detail panel stepping, option runway & timeline cross-highlight',
-      detailRes.hasOptSub && detailRes.stepperVisible && detailRes.hiRow && detailRes.previewed && detailRes.stepped, JSON.stringify(detailRes));
+      detailRes.hasOptSub && detailRes.stepperVisible && detailRes.hiRow && detailRes.previewed && detailRes.stepped && detailRes.noMainScroll, JSON.stringify(detailRes));
     check('no runtime page errors on main app', errors.length === 0, errors.join('; '));
 
     // 3. Insights view: trend line, cross-filtering, no $0k on Committed-only

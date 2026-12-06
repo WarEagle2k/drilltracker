@@ -74,6 +74,7 @@ html.hx-page body { min-height: 100dvh; display: flex; flex-direction: column; }
   font-size: 11px; font-weight: 600; line-height: 1; box-shadow: var(--shadow-md);
 }
 .hx-scroll-btn:hover { background: var(--color-surface-2); border-color: var(--color-text-faint); }
+.hx-scroll-btn:focus-visible { outline-offset: -2px; }
 .hx-scroll-btn[hidden] { display: none; }
 .hx-scroll-earlier { left: 6px; }
 .hx-scroll-today { right: 6px; }

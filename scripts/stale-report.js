@@ -20,7 +20,9 @@ const conFilter = conIdx >= 0 ? (args[conIdx + 1] || '').toLowerCase() : '';
 const DAY_MS = 86400000;
 const ENDING_DAYS = 90;
 const todayIso = new Date().toISOString().slice(0, 10);
-const app = loadApp(useToday ? { asOf: todayIso } : undefined);
+const baseApp = loadApp();
+const origAsOf = baseApp.AS_OF;
+const app = useToday ? loadApp({ asOf: todayIso }) : baseApp;
 const ref = app.AS_OF;
 
 const items = [];
@@ -43,6 +45,13 @@ for (const rig of app.RIG_DATA) {
   } else if (d.bookedOpen) {
     flags.push('booked work has no published end');
     priority += 2;
+  } else if (d.available && rig.statusOverride !== 'Unconfirmed') {
+    const lastAwarded = d.contracts.filter(x => x.k.firmness !== 'option' && x.e && x.e <= ref).pop();
+    if (lastAwarded && (lastAwarded.e > origAsOf || !d.sourceDate || lastAwarded.e > d.sourceDate)) {
+      const ago = Math.max(0, Math.round((ref - lastAwarded.e) / DAY_MS));
+      flags.push('booked work ended ' + lastAwarded.k.end + ' (' + ago + 'd ago, unverified)');
+      priority += 4;
+    }
   }
   if (!d.sourceDate) {
     flags.push('no source date');

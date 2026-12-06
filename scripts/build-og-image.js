@@ -21,9 +21,11 @@ const TOUR_VERSION = fs.readFileSync(path.join(ROOT, 'tour.js'), 'utf8').match(/
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
 const server = http.createServer(function (req, res) {
-  const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
-  const file = path.join(ROOT, rel);
-  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+  let rel;
+  try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html'; }
+  catch (e) { res.writeHead(400); res.end(); return; }
+  const file = path.resolve(ROOT, rel);
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 });
@@ -33,27 +35,33 @@ async function withChrome(fn) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'og-chrome-'));
   const proc = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=' + port,
     '--user-data-dir=' + dir, '--window-size=1200,630', 'about:blank'], { stdio: 'ignore' });
-  let target;
-  for (let i = 0; i < 200 && !target; i++) {
-    await sleep(100);
-    try { target = (await (await fetch('http://127.0.0.1:' + port + '/json')).json()).find(t => t.type === 'page'); } catch (e) {}
+  let ws = null;
+  try {
+    let target;
+    for (let i = 0; i < 200 && !target; i++) {
+      await sleep(100);
+      try { target = (await (await fetch('http://127.0.0.1:' + port + '/json')).json()).find(t => t.type === 'page'); } catch (e) {}
+    }
+    if (!target) throw new Error('Chrome did not start');
+    ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((res, rej) => { ws.addEventListener('open', res); ws.addEventListener('error', rej); });
+    let id = 0; const pending = new Map();
+    ws.addEventListener('message', function (e) {
+      const m = JSON.parse(e.data);
+      if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+    });
+    const send = (method, params) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    const evaluate = async expr => {
+      const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+      if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed');
+      return r.result.result.value;
+    };
+    return await fn(send, evaluate);
+  } finally {
+    if (ws) try { ws.close(); } catch (e) {}
+    proc.kill();
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
   }
-  if (!target) { proc.kill(); throw new Error('Chrome did not start'); }
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.addEventListener('open', res); ws.addEventListener('error', rej); });
-  let id = 0; const pending = new Map();
-  ws.addEventListener('message', function (e) {
-    const m = JSON.parse(e.data);
-    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
-  });
-  const send = (method, params) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
-  const evaluate = async expr => {
-    const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
-    if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'evaluate failed');
-    return r.result.result.value;
-  };
-  try { return await fn(send, evaluate); }
-  finally { ws.close(); proc.kill(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
 }
 
 function cardHtml(shotBase64) {
@@ -127,7 +135,7 @@ async function main() {
     await send('Page.navigate', { url: base + '?og=1' });
     for (let i = 0; i < 40; i++) {
       await sleep(100);
-      if (await evaluate("document.readyState === 'complete' && typeof map !== 'undefined' && map && document.getElementById('kpiRigs').textContent !== '0'")) break;
+      if (await evaluate("location.search === '?og=1' && document.readyState === 'complete' && typeof map !== 'undefined' && map && document.getElementById('kpiRigs').textContent !== '0'")) break;
     }
     // hide header & footer, fold sidebar and legend, and frame Atlantic/Americas/Europe/Africa nicely
     await evaluate(`(function () {

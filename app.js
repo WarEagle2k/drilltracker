@@ -834,15 +834,21 @@ function glideToBounds(bounds, pickZoom, done) {
   glideTo(centre, zoom, done);
 }
 
+let glideDone = null;
 function glideTo(centre, zoom, done) {
   if (!map.getSize().x) return; // nowhere to fly while the map is hidden
+  if (glideDone) { map.off('moveend', glideDone); glideDone = null; }
   // aim where the map is allowed to rest: flyTo ignores maxBounds, so it would land past the
   // world's edge and then snap back (setView and fitBounds apply the limit up front)
   zoom = map._limitZoom(zoom);
   centre = map._limitCenter(L.latLng(centre), zoom, map.options.maxBounds);
   if (prefersReduced) { map.setView(centre, zoom, { animate: false }); if (done) done(); return; }
   startFlightBasemap();
-  if (done) map.once('moveend', done);
+  if (done) {
+    const fn = function () { glideDone = null; done(); };
+    glideDone = fn;
+    map.once('moveend', fn);
+  }
   map.flyTo(centre, zoom, { duration: 1.1 });
 }
 
@@ -1364,7 +1370,8 @@ function readHash() {
     document.querySelectorAll('[data-action="color-mode"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
   }
   const sort = p.get('sort');
-  if (sort && SORT_KEYS[sort.replace(/^-/, '')]) currentSort = { field: sort.replace(/^-/, ''), asc: sort[0] !== '-' };
+  const sortField = sort ? sort.replace(/^-/, '') : '';
+  if (sortField && Object.hasOwn(SORT_KEYS, sortField)) currentSort = { field: sortField, asc: sort[0] !== '-' };
   else currentSort = { field: 'name', asc: true };
   const view = p.get('view');
   setView(view === 'list' || view === 'insights' ? view : 'map', true);
@@ -1646,10 +1653,12 @@ function runwayBlock(rig) {
 }
 
 /* Cross-highlight between the mini contract timeline and the contracts table below it */
+let resetDetailRunway = function () {};
 function wireDetailRunway() {
   const body = document.getElementById('detailBody');
   if (!body) return;
   let activeIdx = null;
+  resetDetailRunway = function () { activeIdx = null; };
   function setActive(idx) {
     if (idx === activeIdx) return;
     activeIdx = idx;
@@ -1790,6 +1799,7 @@ function openDetail(rig, opener, opts) {
       '<dt>Position</dt><dd>' + escapeHtml(POSITIONS[rig.position] || rig.position) + '</dd>' +
     '</dl>' + staleNote;
 
+  resetDetailRunway();
   document.getElementById('detailPanel').classList.add('open');
   document.querySelector('.main-content').classList.add('panel-open');
   const row = document.querySelector('.list-row[data-rig-id="' + rig.id + '"]');
@@ -1797,7 +1807,7 @@ function openDetail(rig, opener, opts) {
   if (!(opts && opts.noReveal)) revealBesidePanel(rig);
   updateDetailStepper();
   document.getElementById('detailBody').scrollTop = 0;
-  if (!(opts && opts.keepFocus)) document.getElementById('detailClose').focus();
+  if (!(opts && opts.keepFocus)) document.getElementById('detailClose').focus({ preventScroll: true });
   writeHash();
 }
 
@@ -2069,6 +2079,7 @@ function focusRig(rigId, opts) {
    the zoom the glide ended with, so wait for it. The marker is looked up afresh each time: a filter
    change during the glide rebuilds every marker, and one that no longer matches has none. */
 function showMarkerThenOpen(rig, opts) {
+  if (opts && opts.alreadyOpen && selectedRigId !== rig.id) return;
   const finish = function () {
     if (opts && opts.alreadyOpen) { if (selectedRigId === rig.id) highlightSelectedMarker(); }
     else openDetail(rig, null, opts);
