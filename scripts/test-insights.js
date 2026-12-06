@@ -41,6 +41,12 @@ check('firm rig-years are positive', app.firmRigYears(R) > 0, true);
 check('customer exposure is sorted, largest first', app.customerExposure(R).every((c, i, a) => !i || a[i - 1].value >= c.value), true);
 const fr = app.forwardRates(R);
 check('forward floater rates use disclosed rates only', fr.nowN > 0 && fr.fwdN > 0 && fr.now > 100000 && fr.fwd > 100000, true);
+const tr = app.rateTrend(app.rateFixtures(R));
+check('floater rate trend has chronological half-year medians', tr.length >= 3 && tr.every((p, i, a) => p.median > 100000 && (!i || p.t > a[i - 1].t)), true);
+const optRig = rig('Drillship', [k('A', 'Jan 2026', 'Jun 2027'), k('A', 'Jun 2027', 'Jun 2029', null, 'option')]);
+check('bookedWithOptionsLabel captures option tail past firm work', [optRig.derived.bookedToLabel, optRig.derived.bookedWithOptionsLabel], ['Jun 2027', 'Jun 2029']);
+const noOptRig = rig('Drillship', [k('A', 'Jan 2026', 'Jun 2027')]);
+check('bookedWithOptionsLabel is null when no options extend booked work', noOptRig.derived.bookedWithOptionsLabel, null);
 
 console.log(passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

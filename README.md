@@ -52,7 +52,7 @@ Markers are coloured by **availability** by default: open now, free within 9 mon
 
 ## Rig details
 
-Selecting a rig opens its details: the rig type's silhouette in its map colour, status, day rate, customer and booked-to date, location, specs, a contract timeline and every recorded contract with its source. The timeline puts the current and upcoming contracts on one strip against today, marked by year and looking back at most six months, so follow-on work and gaps show; a contract with no published end fades out. Beneath it, a line says how long the current contract has left and how far the booked work runs. A rig with nothing current or ahead shows when its last contract ended and for whom. If the rig changed since the previous refresh, a box under the day rate says how. Ended contracts stay in the contracts table, greyed; beyond the latest two they fold away. Previous and Next (or `[` and `]`) step through the filtered rigs without closing the panel, gliding the map to each rig when on the map view.
+Selecting a rig opens its details: the rig type's silhouette in its map colour, status, day rate, customer and booked-to date (plus full option runway where priced or unexercised options extend further), location, specs, a contract timeline and every recorded contract with its source (linked when a `sourceUrl` is recorded). The timeline puts the current and upcoming contracts on one strip against today, marked by year and looking back at most six months, so follow-on work and gaps show; a contract with no published end fades out. Pointing at or tapping a segment previews that contract and highlights its row in the table below. Beneath it, a line says how long the current contract has left and how far the booked work runs. A rig with nothing current or ahead shows when its last contract ended and for whom. If the rig changed since the previous refresh, a box under the day rate says how. Ended contracts stay in the contracts table, greyed; beyond the latest two they fold away. Previous and Next (or `[` and `]`) step through the filtered rigs without closing the panel, gliding the map to each rig when on the map view.
 
 ## Filtering
 
@@ -65,7 +65,7 @@ Every chart follows the filters and has a table view of the same numbers. Hover,
 - **Booked a year out**: the share of rigs with awarded work (firm, LOI or conditional) twelve months after the data date.
 - **How much of the fleet is booked**: rigs under contract each month for three years, layered by the firmest contract covering that month. Contracts with no published end are counted for six months.
 - **When rigs come free**: rigs by the quarter their booked work ends. Quarters starting within nine months are highlighted.
-- **Day rates by start date**: every disclosed rate period, by rig type, with a reference line for the current median floater rate. Selecting a point (or pressing Enter on a focused point) opens the rig's details.
+- **Day rates by start date**: every disclosed rate period, by rig type, with a half-year floater median trend line and a reference line for the current median floater rate. Selecting a point (or pressing Enter on a focused point) opens the rig's details.
 - **Contractor runway**: the share of each contractor's rigs with awarded work, quarter by quarter. Selecting a contractor toggles it as a filter.
 - **Who the work is for**: rig-years of awarded work after the data date, for the top ten customers. Work for undisclosed customers is listed last. Selecting a bar toggles that customer as a filter.
 - **Fleet mix**: rigs by status, type and region. Selecting a row filters by it, and selecting it again removes the filter.
@@ -158,7 +158,7 @@ Each rig in `rigs.js`:
 | `country` | Where the rig is now, or `null` if undisclosed. |
 | `lat`, `lng`, `position` | `position` is `ais`, `field` or `area` (approximate). |
 | `statusOverride` | `null`, or `Unconfirmed`. |
-| `source`, `asOf` | The latest source checked and its date (`YYYY-MM-DD` or `YYYY-MM`); `null` if not recorded. |
+| `source`, `asOf`, `sourceUrl?` | The latest source checked, its date (`YYYY-MM-DD` or `YYYY-MM`), and an optional `http(s)` link to it; `null` if not recorded. |
 | `contracts` | Ended, current and announced contracts, see below. Keep ended contracts: they are the rig's history and the day-rate record, and the change list warns if one is deleted. |
 | `note` | Free-text background. |
 
@@ -168,8 +168,8 @@ Use `null` for anything missing. The validator rejects placeholder strings such 
 
 ## Refreshing the data
 
-1. Edit `rigs.js`: update the contracts, `source`, `asOf` and `note` for each rig you checked, then set `DATA_AS_OF`. Don't delete contracts that have ended; correct or extend them in place, so the change list can match them.
-2. Run the checks (or run them all at once with `node scripts/check.js`, adding `--a11y` for Chrome accessibility checks):
+1. Run `node scripts/stale-report.js` (or `--today`) to list unconfirmed rigs, contracts ending soon and aging sources grouped by contractor, then edit `rigs.js`: update the contracts, `source`, `asOf` and `note` for each rig you checked, and set `DATA_AS_OF`. Don't delete contracts that have ended; correct or extend them in place, so the change list can match them.
+2. Run the checks (or run them all at once with `node scripts/check.js`, adding `--a11y` for Chrome smoke and accessibility checks):
    ```
    node scripts/validate.js
    node scripts/test-dates.js
@@ -187,6 +187,6 @@ Use `null` for anything missing. The validator rejects placeholder strings such 
    node scripts/stamp-assets.js
    ```
    Commit the refresh before the next one starts: the change list finds the previous refresh as the last commit with a different `DATA_AS_OF`.
-4. Open the page and spot-check a few rigs.
+4. After a major refresh or merger, regenerate the social preview card with `node scripts/build-og-image.js`, then open the page and spot-check a few rigs.
 
 The research toolkit that produces the refresh (`data-updates/`) is kept out of the repository.

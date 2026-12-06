@@ -31,7 +31,7 @@ All done in #72, except one item left on purpose: deduplicating the theme and co
 Done:
 - **#3:** the map already had a fit button, so ticking a region or country now fits the map to its rigs instead of adding another one.
 - **#5:** the Detail Panel shows "Disclosed backlog" for rigs that have one.
-- **#8:** "Show earlier contracts" is now a show/hide toggle. Tooltips on the mini timeline were not done.
+- **#8:** "Show earlier contracts" is a show/hide toggle, and hovering or tapping segments on the mini contract timeline previews the contract and cross-highlights its row in the contracts table below.
 - **#11:** History's empty state has a "Clear search and filters" button (the rig map's wording), and `/` jumps to its search.
 
 - **#2:** an **Availability** filter section heads the sidebar (open now, free within 9 months, booked 9+ months, in the map's colours), so the list and Insights can show the rigs the map highlights. This was option A of three mockups; the Coming Free tile shortcut and map key toggles were not built.

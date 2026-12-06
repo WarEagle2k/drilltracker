@@ -94,6 +94,22 @@ function rateFixtures(rigs) {
   return pts;
 }
 
+/* Half-year median floater day rates from SCATTER_FROM onward (only buckets with >= 2 fixtures) */
+function rateTrend(pts) {
+  const buckets = new Map();
+  pts.forEach(function (p) {
+    if (p.type === 'Jackup' || p.t < SCATTER_FROM) return;
+    const yr = p.t.getFullYear(), half = p.t.getMonth() < 6 ? 0 : 1;
+    const key = yr * 2 + half;
+    if (!buckets.has(key)) buckets.set(key, { t: new Date(yr, half * 6 + 3, 1), rates: [] });
+    buckets.get(key).rates.push(p.rate);
+  });
+  const out = [...buckets.entries()].sort((a, b) => a[0] - b[0])
+    .map(([, b]) => ({ t: b.t, median: median(b.rates), n: b.rates.length }))
+    .filter(b => b.n >= 2);
+  return out.length >= 3 ? out : [];
+}
+
 /* Median disclosed floater rate: contracts running now vs contracts starting later */
 function forwardRates(rigs) {
   const pts = rateFixtures(rigs).filter(p => p.type !== 'Jackup');
@@ -469,6 +485,10 @@ function drawRates(id, rigs) {
     : '';
   const placed = pts.map(p => Object.assign({}, p, { px: x(p.t.getTime()), py: y(p.rate) }))
     .sort((a, b) => a.t - b.t || a.rate - b.rate);
+  const trendPts = rateTrend(pts);
+  const trend = trendPts.length
+    ? '<path class="viz-trend" d="M' + trendPts.map(p => x(p.t.getTime()).toFixed(1) + ',' + y(p.median).toFixed(1)).join('L') + '"/>'
+    : '';
   // later points on top; the highest rate gets a direct label
   const dots = placed.map(p =>
     shapePath(p.type, p.px, p.py) + ' class="viz-dot viz-fill--' + TYPE_KEY[p.type] + '"/>').join('');
@@ -482,7 +502,7 @@ function drawRates(id, rigs) {
       : 'Highest firm rate: ' + top.rig.name + ' · ' + fmtK(top.rate) + ' from ' + top.x.k.start) + '</text>';
   plotOf(id).innerHTML = '<svg class="viz-svg viz-live" width="' + W + '" height="' + H + '" tabindex="0" role="img" aria-label="' +
     escapeHtml('Disclosed day rates by contract start date, ' + pts.length + ' rate periods. Use left and right arrows to step through rates, Enter to open rig details. Full list in the table view.') + '">' +
-    grid + now + medLine + dots + lbl + xt + '<circle class="viz-focus-ring" r="9" visibility="hidden"/>' +
+    grid + now + medLine + trend + dots + lbl + xt + '<circle class="viz-focus-ring" r="9" visibility="hidden"/>' +
     '<rect class="viz-hit" x="' + M.l + '" y="' + M.t + '" width="' + (W - M.l - M.r) + '" height="' + (H - M.t - M.b) + '"/></svg>';
 
   // the label hangs left of its point; if that runs past the axis, it hangs right instead
@@ -725,7 +745,8 @@ function renderInsights() {
     return;
   }
   const firmLegend = legend(FIRM_ORDER.map(f => ({ label: FIRMNESS[f], cls: 'viz-fill--' + f })).concat([{ label: 'Not booked', cls: 'viz-swatch--empty' }]));
-  const typeLegend = legend(TYPE_ORDER.map(t => ({ label: t, cls: 'viz-shape viz-shape--' + TYPE_KEY[t] })));
+  const typeLegend = legend(TYPE_ORDER.map(t => ({ label: t, cls: 'viz-shape viz-shape--' + TYPE_KEY[t] }))
+    .concat(rateTrend(rateFixtures(rigs)).length ? [{ label: 'Half-year floater median', cls: 'viz-swatch--trend' }] : []));
   // each step labelled with the range it covers: none booked, then fifths
   const scaleLegend = '<div class="viz-scale" aria-hidden="true"><span class="viz-scale-title">Rigs booked</span>' +
     ['None', '1–20%', '21–40%', '41–60%', '61–80%', '81–100%'].map((t, i) =>
