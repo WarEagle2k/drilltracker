@@ -56,11 +56,27 @@ html.hx-page body { min-height: 100dvh; display: flex; flex-direction: column; }
 .hx-legend-pending { stroke: var(--color-text-muted); stroke-width: 2; stroke-dasharray: 4 3; fill: none; }
 
 /* timeline */
-.hx-chart { background: var(--color-bg); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); overflow: hidden; overflow: clip; }
+.hx-chart { position: relative; background: var(--color-bg); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); overflow: hidden; overflow: clip; }
+.hx-chart::before, .hx-chart::after {
+  content: ''; position: absolute; top: 27px; bottom: 0; width: 32px; z-index: 4; pointer-events: none; opacity: 0;
+  transition: opacity 160ms ease;
+}
+.hx-chart::before { left: 0; background: linear-gradient(90deg, var(--color-bg), transparent); }
+.hx-chart::after { right: 0; background: linear-gradient(270deg, var(--color-bg), transparent); }
+.hx-chart.can-scroll-left::before, .hx-chart.can-scroll-right::after { opacity: 1; }
 .hx-axis-sticky { position: sticky; top: 0; z-index: 6; overflow: hidden; background: color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--color-divider); }
 .hx-axis-sticky[hidden] { display: none; }
 .hx-axis-track { will-change: transform; }
+.hx-scroll-btn {
+  position: absolute; top: 1px; z-index: 2; min-height: 24px; padding: 0 8px; border-radius: var(--radius-full);
+  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
+  font-size: 11px; font-weight: 600; line-height: 1; box-shadow: var(--shadow-md);
+}
+.hx-scroll-btn:hover { background: var(--color-surface-2); border-color: var(--color-text-faint); }
+.hx-scroll-btn[hidden] { display: none; }
+.hx-scroll-earlier { left: 6px; }
+.hx-scroll-today { right: 6px; }
 .hx-scroll { overflow-x: auto; overflow-y: hidden; }
 .hx-scroll:focus-visible { outline-offset: -2px; }
 .hx-canvas { position: relative; padding-bottom: var(--space-2); }
@@ -286,6 +302,7 @@ html.hx-page body { min-height: 100dvh; display: flex; flex-direction: column; }
 .hx-consol-dek { color: var(--color-text-muted); font-size: var(--text-sm); }
 .hx-consol-chart { margin-top: var(--space-3); }
 .hx-consol-svg { display: block; overflow: visible; }
+.hx-consol-svg:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
 .hx-consol-grid line { stroke: var(--viz-grid); stroke-width: 1; }
 .hx-consol-grid line.is-tick { stroke: var(--color-border); }
 .hx-consol-tick { fill: var(--color-text-faint); font: 500 11px var(--font-mono); }
@@ -340,3 +357,10 @@ html.hx-page body { min-height: 100dvh; display: flex; flex-direction: column; }
 .hx-family-acts:empty { display: none; }
 .hx-toolbar:focus { outline: none; }
 .hx-toolbar { scroll-margin-top: var(--space-2); }
+
+@media print {
+  .header-right, .hx-jump, .hx-toolbar, .hx-more, .hx-maplink, .hx-scroll-btn, .hx-panel, .hx-tip { display: none !important; }
+  .hx-axis-sticky { position: static; }
+  .hx-chart::before, .hx-chart::after { display: none; }
+  .hx-consol, .hx-card, .hx-family { break-inside: avoid; }
+}

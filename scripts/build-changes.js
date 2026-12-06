@@ -85,6 +85,7 @@ const oldRigs = byId(A.RIG_DATA), newRigs = byId(B.RIG_DATA);
 
 const rate = v => '$' + Math.round(v / 1000) + 'k/day';
 const who = c => c || 'an undisclosed customer';
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const firmName = f => f === 'loi' ? 'LOI' : A.FIRMNESS[f].toLowerCase();
 const period = k => (k.start || '?') + ' – ' + (k.end || 'end undisclosed');
 // old snapshots spelled some customers differently ("Beacon Offshore Energy"): compare the first word
@@ -116,15 +117,15 @@ function contractChanges(o, n, asOf) {
         (y.k.dayRate != null ? ', ' + rate(y.k.dayRate) : '') + (y.k.firmness !== 'firm' ? ' (' + firmName(y.k.firmness) + ')' : '') });
       return;
     }
-    const x = left.splice(i, 1)[0], name = who(y.k.customer);
+    const x = left.splice(i, 1)[0], name = who(y.k.customer), Name = cap(name);
     if (x.k.end && y.k.end && within(y.k.end, x.k.end)) { /* a more precise end ("Apr 2028" for "Q2 2028") is not news */ }
-    else if (x.k.end === null && y.k.end) lines.push({ kind: 'other', text: name + ' contract now has an end date: ' + y.k.end });
-    else if ((y.e || Infinity) > (x.e || Infinity)) lines.push({ kind: 'more', text: name + ' contract extended to ' + (y.k.end || 'an undisclosed end') + ' (was ' + x.k.end + ')' });
-    else if ((y.e || Infinity) < (x.e || Infinity)) lines.push({ kind: 'less', text: name + ' contract now ends ' + y.k.end + ' (was ' + (x.k.end || 'undisclosed') + ')' });
+    else if (x.k.end === null && y.k.end) lines.push({ kind: 'other', text: Name + ' contract now has an end date: ' + y.k.end });
+    else if ((y.e || Infinity) > (x.e || Infinity)) lines.push({ kind: 'more', text: Name + ' contract extended to ' + (y.k.end || 'an undisclosed end') + ' (was ' + x.k.end + ')' });
+    else if ((y.e || Infinity) < (x.e || Infinity)) lines.push({ kind: 'less', text: Name + ' contract now ends ' + y.k.end + ' (was ' + (x.k.end || 'undisclosed') + ')' });
     if (FIRMER[y.k.firmness] > FIRMER[x.k.firmness]) lines.push({ kind: 'more', text: (x.k.firmness === 'option' ? 'Option exercised: ' : 'Firmed up: ') + name + ', ' + period(y.k) });
-    else if (FIRMER[y.k.firmness] < FIRMER[x.k.firmness]) lines.push({ kind: 'less', text: name + ', ' + period(y.k) + ' is now ' + firmName(y.k.firmness) + ' (was ' + firmName(x.k.firmness) + ')' });
+    else if (FIRMER[y.k.firmness] < FIRMER[x.k.firmness]) lines.push({ kind: 'less', text: Name + ', ' + period(y.k) + ' is now ' + firmName(y.k.firmness) + ' (was ' + firmName(x.k.firmness) + ')' });
     if (y.k.dayRate != null && x.k.dayRate == null) lines.push({ kind: 'other', text: 'Day rate disclosed: ' + name + ', ' + rate(y.k.dayRate) });
-    else if (rateMoved(x.k.dayRate, y.k.dayRate)) lines.push({ kind: 'other', text: name + ' day rate ' + rate(y.k.dayRate) + ' (was ' + rate(x.k.dayRate) + ')' });
+    else if (rateMoved(x.k.dayRate, y.k.dayRate)) lines.push({ kind: 'other', text: Name + ' day rate ' + rate(y.k.dayRate) + ' (was ' + rate(x.k.dayRate) + ')' });
   });
   left.forEach(function (x) {
     if (x.e && x.e < asOf) warnings.push(n.name + ': the ended contract ' + who(x.k.customer) + ', ' + period(x.k) + ' was deleted. Keep ended contracts: they are the rate history.');

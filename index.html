@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" />
 <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" />
 <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" />
-<link rel="stylesheet" href="styles.css?v=d008baa7">
+<link rel="stylesheet" href="styles.css?v=f15e4b8b">
 </head>
 <body>
 
@@ -236,7 +236,7 @@
           </div>
           <div id="regionFilters" class="filter-options" role="group" aria-label="Region"></div>
         </div>
-        <div class="filter-section filter-group" data-group="country">
+        <div class="filter-section filter-group" data-group="country" data-default-closed>
           <div class="filter-section-head">
             <button type="button" class="filter-section-toggle" aria-expanded="false" aria-controls="countryFilters">
               <span class="filter-section-title">Country</span><span class="filter-summary-note" aria-live="polite"></span>
@@ -244,6 +244,24 @@
             <button type="button" class="filter-group-clear" data-action="clear-group" data-group="countryFilters" aria-label="Clear country filters" hidden>Clear</button>
           </div>
           <div id="countryFilters" class="filter-options" role="group" aria-label="Country" hidden></div>
+        </div>
+        <div class="filter-section filter-group" data-group="environment" data-default-closed>
+          <div class="filter-section-head">
+            <button type="button" class="filter-section-toggle" aria-expanded="false" aria-controls="environmentFilters">
+              <span class="filter-section-title">Environment</span><span class="filter-summary-note" aria-live="polite"></span>
+            </button>
+            <button type="button" class="filter-group-clear" data-action="clear-group" data-group="environmentFilters" aria-label="Clear environment filters" hidden>Clear</button>
+          </div>
+          <div id="environmentFilters" class="filter-options" role="group" aria-label="Environment" hidden></div>
+        </div>
+        <div class="filter-section filter-group" data-group="customer" data-default-closed>
+          <div class="filter-section-head">
+            <button type="button" class="filter-section-toggle" aria-expanded="false" aria-controls="customerFilters">
+              <span class="filter-section-title">Customer</span><span class="filter-summary-note" aria-live="polite"></span>
+            </button>
+            <button type="button" class="filter-group-clear" data-action="clear-group" data-group="customerFilters" aria-label="Clear customer filters" hidden>Clear</button>
+          </div>
+          <div id="customerFilters" class="filter-options" role="group" aria-label="Customer" hidden></div>
         </div>
 
 
@@ -389,9 +407,12 @@
 <dialog class="changes-dialog" id="changesDialog" aria-labelledby="changesTitle">
   <div class="changes-head">
     <h2 id="changesTitle">Changes</h2>
-    <button type="button" class="detail-close" data-action="close-changes" aria-label="Close changes">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
+    <div class="changes-head-actions">
+      <button type="button" class="changes-filter-btn" id="changesFilterBtn" data-action="filter-changed" hidden>Filter to changed rigs</button>
+      <button type="button" class="detail-close" data-action="close-changes" aria-label="Close changes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
   </div>
   <div class="changes-body" id="changesBody"></div>
 </dialog>
@@ -427,9 +448,9 @@
 <script src="vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="basemap.js?v=5385baf5"></script>
 <script src="rigs.js?v=5c76d1ce"></script>
-<script src="changes.js?v=c34b5489"></script>
-<script src="app.js?v=66dcb2d7"></script>
-<script src="insights.js?v=ebfaccbe"></script>
-<script src="tour.js?v=f5a6dda8"></script>
+<script src="changes.js?v=f641f894"></script>
+<script src="app.js?v=5647bc30"></script>
+<script src="insights.js?v=bb0e99bf"></script>
+<script src="tour.js?v=3134eb41"></script>
 </body>
 </html>

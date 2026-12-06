@@ -52,11 +52,11 @@ Markers are coloured by **availability** by default: open now, free within 9 mon
 
 ## Rig details
 
-Selecting a rig opens its details: the rig type's silhouette in its map colour, status, day rate, customer and booked-to date, location, specs, a contract timeline and every recorded contract with its source. The timeline puts the current and upcoming contracts on one strip against today, marked by year and looking back at most six months, so follow-on work and gaps show; a contract with no published end fades out. Beneath it, a line says how long the current contract has left and how far the booked work runs. A rig with nothing current or ahead shows when its last contract ended and for whom. If the rig changed since the previous refresh, a box under the day rate says how. Ended contracts stay in the contracts table, greyed; beyond the latest two they fold away. From the list, Previous and Next step through the rigs in the list's order without closing the panel.
+Selecting a rig opens its details: the rig type's silhouette in its map colour, status, day rate, customer and booked-to date, location, specs, a contract timeline and every recorded contract with its source. The timeline puts the current and upcoming contracts on one strip against today, marked by year and looking back at most six months, so follow-on work and gaps show; a contract with no published end fades out. Beneath it, a line says how long the current contract has left and how far the booked work runs. A rig with nothing current or ahead shows when its last contract ended and for whom. If the rig changed since the previous refresh, a box under the day rate says how. Ended contracts stay in the contracts table, greyed; beyond the latest two they fold away. Previous and Next (or `[` and `]`) step through the filtered rigs without closing the panel, gliding the map to each rig when on the map view.
 
 ## Filtering
 
-Filters start empty, and an empty group doesn't filter. Ticking options narrows the rigs shown. Options within a group combine with OR (Brazil or Guyana); groups combine with AND (and Drillship). The number beside each option is how many rigs it has within your other choices. Options that would show nothing are greyed out, so only the search can produce an empty result. Active filters appear as removable chips above the list, and as a summary over the map. Each group folds away (the browser remembers which), says how many of its options are ticked, and has its own Clear; Country starts folded. **Availability** comes first and uses the map's colours (open now, free within 9 months, booked 9+ months), so the list and Insights can show just the rigs the map highlights; ticking open now and free within 9 months gives the rigs counted in the Coming Free tile. The contractor colour dots show while the map is coloured by contractor. On a phone, the filters open over the map and a Show button closes them.
+Filters start empty, and an empty group doesn't filter. Ticking options narrows the rigs shown. Options within a group combine with OR (Brazil or Guyana); groups combine with AND (and Drillship). Search matches all space-separated words across a rig's fields and notes, ignoring accents (`var energi` finds *Vår Energi*). The number beside each option is how many rigs it has within your other choices. Options that would show nothing are greyed out, so only the search can produce an empty result. Active filters appear as removable chips above the list, and as a summary over the map. Each group folds away (the browser remembers which), says how many of its options are ticked, and has its own Clear; Country, Environment and Customer start folded. **Availability** comes first and uses the map's colours (open now, free within 9 months, booked 9+ months), so the list and Insights can show just the rigs the map highlights; ticking open now and free within 9 months gives the rigs counted in the Coming Free tile. The contractor colour dots show while the map is coloured by contractor. On a phone, the filters open over the map and a Show button closes them.
 
 ## Insights
 
@@ -64,10 +64,10 @@ Every chart follows the filters and has a table view of the same numbers. Hover,
 
 - **Booked a year out**: the share of rigs with awarded work (firm, LOI or conditional) twelve months after the data date.
 - **How much of the fleet is booked**: rigs under contract each month for three years, layered by the firmest contract covering that month. Contracts with no published end are counted for six months.
-- **When rigs come free**: rigs by the quarter their booked work ends. The next nine months are highlighted.
-- **Day rates by start date**: every disclosed rate period, by rig type.
-- **Contractor runway**: the share of each contractor's rigs with awarded work, quarter by quarter.
-- **Who the work is for**: rig-years of awarded work after the data date, for the top ten customers. Work for undisclosed customers is listed last.
+- **When rigs come free**: rigs by the quarter their booked work ends. Quarters starting within nine months are highlighted.
+- **Day rates by start date**: every disclosed rate period, by rig type, with a reference line for the current median floater rate. Selecting a point (or pressing Enter on a focused point) opens the rig's details.
+- **Contractor runway**: the share of each contractor's rigs with awarded work, quarter by quarter. Selecting a contractor toggles it as a filter.
+- **Who the work is for**: rig-years of awarded work after the data date, for the top ten customers. Work for undisclosed customers is listed last. Selecting a bar toggles that customer as a filter.
 - **Fleet mix**: rigs by status, type and region. Selecting a row filters by it, and selecting it again removes the filter.
 - **Contract timeline**: one row per rig, one bar per contract. The year axis stays in view as you scroll, and selecting a row opens the rig's details.
 
@@ -77,7 +77,7 @@ Chart and map colours follow the job they do. Availability on the map is Brick (
 
 ## Changes since the last refresh
 
-**Changes** in the header lists what the data says now that it didn't at the previous refresh, for the rigs shown, with a count of changed rigs. Rigs are grouped by whether their booked work now runs later (more work booked), earlier (less work booked) or the same (other changes, such as a rate or customer). Each line is one change, for example "Booked to: Jul 2030 (was Mar 2027)", "New contract: bp, Jun 2028 – Jun 2030, $635k/day" or "Option exercised". Selecting a rig opens its details. Rate changes under 3% (escalations) are left out, and a date that only became more precise ("2028" to "Jun 2028") is listed under other changes. So is an end date published where there was none, since that says when the work ends, not that there is less of it.
+**Changes** in the header lists what the data says now that it didn't at the previous refresh, for the rigs shown, with a count of changed rigs. Rigs are grouped by whether their booked work now runs later (more work booked), earlier (less work booked) or the same (other changes, such as a rate or customer). Each line is one change, for example "Booked to: Jul 2030 (was Mar 2027)", "New contract: bp, Jun 2028 – Jun 2030, $635k/day" or "Option exercised". Selecting a rig opens its details, and **Filter to changed rigs** narrows the map, list and Insights to just the changed rigs. Rate changes under 3% (escalations) are left out, and a date that only became more precise ("2028" to "Jun 2028") is listed under other changes. So is an end date published where there was none, since that says when the work ends, not that there is less of it.
 
 The list is built by `scripts/build-changes.js`, which compares `rigs.js` with the data at the previous refresh in git history and writes `changes.js`. The July 15, 2026 data recorded one contract per rig, so the first list compares booked-to dates, customers and rates; from the next refresh it compares contract by contract.
 
@@ -169,7 +169,7 @@ Use `null` for anything missing. The validator rejects placeholder strings such 
 ## Refreshing the data
 
 1. Edit `rigs.js`: update the contracts, `source`, `asOf` and `note` for each rig you checked, then set `DATA_AS_OF`. Don't delete contracts that have ended; correct or extend them in place, so the change list can match them.
-2. Run the checks:
+2. Run the checks (or run them all at once with `node scripts/check.js`, adding `--a11y` for Chrome accessibility checks):
    ```
    node scripts/validate.js
    node scripts/test-dates.js

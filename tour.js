@@ -39,8 +39,12 @@ const TOUR_STEPS = [
     // a folded key would leave nothing to point at, so open it for this stop
     enter: () => { if (document.getElementById('mapLegend').classList.contains('collapsed')) { toggleLegend(); tourOpenedLegend = true; } },
     title: 'Map key',
-    body: () => 'Colour the rigs by availability (open now, free within 9 months, or booked) or by contractor: ' +
-      'the eight largest contractors each have a colour and the rest share a grey. The key counts the rigs shown and folds away.'
+    body: () => {
+      const n = Object.keys(CONTRACTOR_COLORS).length;
+      const word = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || n;
+      return 'Colour the rigs by availability (open now, free within 9 months, or booked) or by contractor: ' +
+        'the ' + word + ' largest contractors each have a colour and the rest share a grey. The key counts the rigs shown and folds away.';
+    }
   },
   {
     targets: ['.view-toggle'], place: 'bottom',
@@ -53,6 +57,11 @@ const TOUR_STEPS = [
     title: 'What changed',
     body: () => 'New contracts, extensions, rigs coming free and other changes since the previous data refresh, ' +
       'each linked to its rig.'
+  },
+  {
+    targets: ['a[href="history.html"]'], place: 'bottom',
+    title: 'Driller history',
+    body: () => 'See how today\'s contractors came to be: mergers, acquisitions, spin-offs and renames on one timeline.'
   },
   {
     targets: ['#exportBtn', '#exportFooterBtn'], place: 'top', // 'top' drops below a target at the top of the page
